@@ -1,0 +1,33 @@
+{
+ "order": 12,
+ "slug": "north-east-india-bori-boot-festival",
+ "title": "North East India with the Bori Boot Festival",
+ "route": "Delhi, Haridwar, Rishikesh, Amritsar, Sibsagar, Mon, Longwa, Jorhat, Majuli Island, Ziro and North Lakhimpur",
+ "days": 18,
+ "tags": ["Fairs and festivals", "Culture", "Photography"],
+ "image": "g_1zD8Jc.jpg",
+ "intro": [
+  "Tucked between Bhutan, Myanmar and Tibet, Arunachal Pradesh is home to the Apatani, who farm a rich rice valley around Ziro. Assam brings tea, fine silks and river-island monasteries, and Nagaland the Konyak villages of the far north east.",
+  "The journey is timed for Bori Boot, the Hill Miri festival that hails spring and the harvest, when elders lead the rituals and everyone is daubed with etting, a paste of rice beer and rice flour. It begins on the sacred Ganga at Haridwar and the Golden Temple at Amritsar."
+ ],
+ "itinerary": [
+  ["1", "Arrive Delhi", "Met on arrival, with a welcome dinner at the hotel."],
+  ["2", "Haridwar", "Fly to Dehradun and drive to Haridwar for the evening Ganga Aarti."],
+  ["3", "Rishikesh", "Har ki Pauri, the temples and ashrams of Haridwar and Rishikesh, and the Aarti again at dusk."],
+  ["4", "Amritsar", "Pilgrims on the ghats at dawn, then fly to Amritsar and photograph the Golden Temple in the late afternoon."],
+  ["5", "Amritsar", "The Golden Temple at dawn, Jallianwala Bagh, and the flag ceremony at the Wagah border."],
+  ["6", "Delhi", "A last visit to the Golden Temple, then fly to Delhi."],
+  ["7", "Sibsagar", "Fly to Dibrugarh and drive to Sibsagar, old capital of the Ahom kings, with its great tank and 18th-century temples."],
+  ["8", "Mon", "Past tea gardens into Nagaland, stopping at a Naga village to meet the village king."],
+  ["9", "Longwa", "The border village whose Angh's house sits half in India and half in Myanmar, with a Konyak war dance."],
+  ["10", "Hongpoi and Old Mon", "Villages of tattooed Konyak elders and the oldest Angh of the Konyak tribes."],
+  ["11", "Jorhat", "Charaideo, burial mounds of the Ahom kings, and Sibsagar's Rang Ghar, then the tea town of Jorhat."],
+  ["12", "Majuli Island", "A private ferry to the world's largest river island, Mising villages and a Mising dance."],
+  ["13", "Majuli", "The Vaishnav satras, mask-making at Samaguri with a mask dance, and a monastic dance."],
+  ["14", "Ziro", "Two ferry crossings of the Subansiri and the drive up to the Apatani plateau."],
+  ["15-16", "Bori Boot Festival", "Two days with the Hill Miri celebrations around Ziro, plus Hong and other Apatani villages, known for facial tattoos and the women's wooden nose plugs, and an Apatani dance."],
+  ["17", "North Lakhimpur", "Drive down to the plains and visit nearby villages."],
+  ["18", "Departure", "Fly via Guwahati to Kolkata for your onward flight."]
+ ],
+ "includes": ["Hotel and lodge stays on a twin-sharing basis", "Private vehicles throughout", "English-speaking tribal specialist guide in the North East and village guides in Mon and Ziro", "Restricted Area Permits for Arunachal Pradesh", "Konyak, Mising, mask, monastic and Apatani dance performances", "Ferries to and from Majuli"]
+}

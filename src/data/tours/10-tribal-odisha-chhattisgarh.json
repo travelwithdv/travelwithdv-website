@@ -1,0 +1,32 @@
+{
+ "order": 10,
+ "slug": "tribal-odisha-chhattisgarh",
+ "title": "Tribal Odisha and Chhattisgarh",
+ "route": "Kolkata, Bhubaneswar, Pipili, Puri, Chilika Lake, Gopalpur, Rayagada, Jeypore, Jagdalpur, Kondagaon, Kanker, Bhoramdeo and Raipur",
+ "days": 17,
+ "tags": ["Culture", "Photography"],
+ "image": "",
+ "intro": [
+  "Odisha has India's greatest variety of tribal communities. Some keep a secluded, ancient way of life with their core culture intact, others are hard to tell apart from their farming neighbours, and all express their identity through language, ritual, dress, jewellery and craft.",
+  "Neighbouring Chhattisgarh adds forests, hills, ancient temples and a rich tribal heritage of its own. The route is timed around the weekly markets, where communities come down from the hills to trade."
+ ],
+ "itinerary": [
+  ["1", "Arrive Kolkata", "Met on arrival, with a welcome dinner at the hotel."],
+  ["2", "Bhubaneswar", "Fly to the Temple City, with more than 700 ancient temples including the Lingaraj."],
+  ["3", "Pipili and Puri", "The Ashokan rock edicts at Dhauli, the Chausath Yogini temple and the appliqué craft of Pipili, then the streets around Puri's Jagannath Temple."],
+  ["4", "Chilika Lake and Gopalpur", "The painters' village of Raghurajpur, a boat ride for migratory birds on Chilika Lake, and the old port of Gopalpur."],
+  ["5", "Rayagada", "Berhampur's silk weavers, then the first Saura tribal villages."],
+  ["6", "Kotagad", "The Kutia Kondh, known for full-face tattoos, at their Tuesday market and villages."],
+  ["7", "Chhatikona to Jeypore", "The Wednesday market where Dongria Kondh come down from the hills to trade, and Kondh villages on the way to Jeypore."],
+  ["8", "Onkudelli", "The Thursday market of the Bonda, Gadaba and Didayi people, then a walk to Gadaba villages with a guide who speaks their dialect, and a Dhemsa dance."],
+  ["9", "Kunduli to Jagdalpur", "The large Friday market of the Paroja, and the Kotpad weavers on the way into Bastar."],
+  ["10", "Kondagaon to Kanker", "Lost-wax metal craft at Kondagaon and a Bison Horn Maria dance, then a night in Kanker's palace."],
+  ["11", "Kanker", "Muria villages and their ghotul, the youth dormitories, with a ghotul dance."],
+  ["12", "Bhoramdeo", "Gond villages on the way to a jungle retreat, then the secluded Baiga villages."],
+  ["13", "Bhoramdeo", "More Baiga villages and a Baiga dance, and the carved Bhoramdeo temples."],
+  ["14", "Raipur to Kolkata", "Fly back to Kolkata."],
+  ["15-16", "Kolkata", "The dawn flower market and Howrah Bridge, a boat to Kumartuli's idol makers, a tram to College Street and Coffee House, Victoria Memorial, Bagh Bazar's conch-shell workers, the Jain temples and Mother House."],
+  ["17", "Departure", "Transfer to Kolkata International Airport."]
+ ],
+ "includes": ["Hotel, palace and jungle retreat stays on a twin-sharing basis", "Private air-conditioned vehicle throughout", "English-speaking guide with deep tribal knowledge", "Dhemsa, Bison Horn Maria, ghotul and Baiga dance performances", "Boat ride on Chilika Lake", "Bottled water in the vehicle"]
+}

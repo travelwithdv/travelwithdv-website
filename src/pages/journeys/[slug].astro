@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import TourCard from '../../components/TourCard.astro';
+import Enquire from '../../components/Enquire.astro';
+import { tours, ends, type Tour } from '../../data/tours';
+export function getStaticPaths() {
+  return tours.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+}
+const { t } = Astro.props as { t: Tour };
+const others = tours.filter((o) => o.slug !== t.slug && o.tags.some((g) => t.tags.includes(g))).slice(0, 3);
+const idx = (o: Tour) => tours.indexOf(o);
+---
+<Base title={t.title} description={`${t.days}-day journey: ${t.route}. ${t.intro[0]}`} image={t.image ? `/photos/${t.image}` : undefined}>
+  <section class="thero">
+    <div class="ph">{t.image && <img src={`/photos/${t.image}`} alt="" data-fallback />}</div>
+    <div class="wrap">
+      <p class="crumb"><a href="/">Home</a> / <a href="/#itineraries">Itineraries</a></p>
+      <h1>{t.title}</h1>
+      <div class="facts"><span>{t.days} days</span><span>{ends(t)}</span>{t.tags.map((g) => <span>{g}</span>)}</div>
+      <a class="btn bg" href="#enquire">Ask about this journey</a>
+    </div>
+  </section>
+
+  <section class="sec"><div class="wrap tgrid">
+    <div>
+      {t.intro.map((p, i) => <p class={i === 0 ? 'lead' : ''}>{p}</p>)}
+      <h2 style="margin-top:36px">Day by day</h2>
+      <ol class="days">
+        {t.itinerary.map(([d, place, text]) => <li><span class="n">Day {d}</span><div><b>{place}</b><p>{text}</p></div></li>)}
+      </ol>
+    </div>
+    <aside class="side">
+      <span class="price">Price on request</span>
+      <small>Quoted for your dates, group size and choice of stays.</small>
+      <h3>Usually included</h3>
+      <ul>{t.includes.map((x) => <li>{x}</li>)}</ul>
+      <p style="font-size:14px;color:var(--muted)">Route: {t.route}.</p>
+      <a class="btn bg" href="#enquire">Plan this journey</a>
+    </aside>
+  </div></section>
+
+  {others.length > 0 && <section class="sec paper"><div class="wrap">
+    <div class="shead"><div><h2>You might also like</h2></div><a class="link" href="/#itineraries">All itineraries</a></div>
+    <div class="more">{others.map((o) => <TourCard t={o} i={idx(o)} save={false} />)}</div>
+  </div></section>}
+
+  <Enquire route={t.title} />
+</Base>

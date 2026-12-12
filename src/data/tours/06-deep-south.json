@@ -1,0 +1,30 @@
+{
+ "order": 6,
+ "slug": "deep-south-tamil-nadu-kerala",
+ "title": "The Deep South: Tamil Nadu and Kerala",
+ "route": "Chennai, Mahabalipuram, Kanchipuram, Pondicherry, Tanjore, Madurai, Periyar, Kumarakom, the backwaters, Mararikulam and Cochin",
+ "days": 15,
+ "tags": ["Heritage", "Culture"],
+ "image": "g_1AjXI1.jpg",
+ "intro": [
+  "No one can travel the length of India without feeling the difference between North and South. The South has its own tropical green coast, architecture, food, languages and pace of life, and despite waves of foreign influence it has stayed at heart Dravidian.",
+  "This journey through Tamil Nadu and Kerala follows the temples and sculpture left by the Pallava, Chola and Pandya dynasties, then slows down on the backwaters, a quiet beach and the old port of Cochin."
+ ],
+ "itinerary": [
+  ["1", "Arrive Chennai", "Met on arrival and transferred to your hotel."],
+  ["2", "Chennai to Mahabalipuram", "Kapaleeshwarar Temple, Fort St George and St Thomas Cathedral, then the Shore Temple, Arjuna's Penance and the Five Rathas at Mahabalipuram."],
+  ["3", "Kanchipuram", "The 7th-century Kailasanathar and great Ekambareswarar temples of the Golden City, and the silk weavers who have worked here for 400 years."],
+  ["4", "Pondicherry", "A walk through the French heritage quarter and the sea front of this Mediterranean-feeling town."],
+  ["5", "Chidambaram and Tanjore", "Chidambaram's temples on the way, then the Chola masterpiece of Brihadeeswara Temple, magical just before sunset."],
+  ["6", "Trichy to Madurai", "The Rock Fort Temple at Trichy, then the evening ceremonies at Madurai's Meenakshi Temple."],
+  ["7", "Madurai", "Meenakshi Temple by morning, Thirumalai Nayak Palace, the Teppakulam tank and the city's bazaars."],
+  ["8", "Periyar", "Into the hills: a spice plantation and a boat ride on Periyar Lake to look for wildlife."],
+  ["9", "Kumarakom", "A backwater resort on Vembanad Lake, with Kerala home-style cooking."],
+  ["10", "The backwaters", "A private houseboat with your own cook through canals of village life, fishermen and rice barges."],
+  ["11-12", "Mararikulam", "Two free days on a quiet beach."],
+  ["13", "Cochin", "Drive to Cochin and take a sunset cruise past the Chinese fishing nets."],
+  ["14", "Cochin", "The synagogue, Dutch Palace and St Francis Church, lunch and a cooking lesson with a well-known home cook, and Kathakali in the evening."],
+  ["15", "Departure", "Transfer to Cochin airport."]
+ ],
+ "includes": ["Hotel, resort and houseboat stays on a twin-sharing basis", "Private air-conditioned car and driver throughout", "Private houseboat with cook", "Boat rides, cooking lunch and Kathakali performance as listed", "Airport assistance"]
+}

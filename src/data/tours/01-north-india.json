@@ -1,0 +1,31 @@
+{
+ "order": 1,
+ "slug": "north-india-varanasi-tigers-rajasthan",
+ "title": "North India: Varanasi, tigers and Rajasthan",
+ "route": "Delhi, Varanasi, Agra, Ranthambore, Jaipur, Thar Desert, Rohet, Jodhpur and Udaipur",
+ "days": 15,
+ "tags": ["Heritage", "Wildlife", "Photography"],
+ "image": "hero.jpg",
+ "intro": [
+  "The lands of North India have been at the centre of the nation's history for millennia, and hold many of its most exciting places to travel. Diversity is everywhere, in the scenery and in the spoken word, with a mix of cultures, peoples, faiths and languages.",
+  "This journey samples that diversity: Delhi, capital of seven empires; Varanasi, the holiest of holy cities; the Taj Mahal at sunrise; tigers in Ranthambore; then Rajasthan's forts, desert villages and the lake city of Udaipur."
+ ],
+ "itinerary": [
+  ["1", "Arrive Delhi", "Met at Delhi International Airport and transferred to your hotel."],
+  ["2", "Delhi", "New Delhi's Qutub Minar and Humayun's Tomb, a drive past India Gate and the President's Palace, and Gurudwara Bangla Sahib with its community kitchen. Late afternoon in Old Delhi: Raj Ghat, a cycle rickshaw through Chandni Chowk and the Jama Masjid."],
+  ["3", "Delhi to Varanasi", "Fly to Varanasi. In the evening, watch the ghats glow with oil lamps during the Ganga Aarti."],
+  ["4", "Varanasi and Sarnath", "A sunrise boat ride past the ghats and morning rituals, then the city's temples. In the afternoon, Sarnath, where the Buddha gave his first sermon, and its museum with the Lion Capital of Ashoka. An evening boat ride for the Aarti."],
+  ["5", "Varanasi to Agra", "A free morning on the ghats, then fly to Delhi and drive to Agra, the old Mughal capital."],
+  ["6", "Agra to Ranthambore", "The Taj Mahal at sunrise, when the marble takes on the light, then Agra Fort. Drive on to Ranthambore."],
+  ["7", "Ranthambore", "Morning and afternoon jeep safaris in the national park, home to tigers, leopards, sloth bears and hyenas."],
+  ["8", "Ranthambore to Jaipur", "One more morning safari, then drive to Jaipur and explore its old bazaars."],
+  ["9", "Jaipur", "A photo stop at the Hawa Mahal, a jeep up to Amber Fort, then the City Palace and the Jantar Mantar observatory."],
+  ["10", "Jaipur to the Thar Desert", "Fly to Jodhpur and drive to the desert at Manvar. A jeep safari to villages of camel herders, weavers and potters, then music and dance under the stars."],
+  ["11", "Jodhpur", "Mehrangarh Fort, Jaswant Thada, and a walk through the blue old city, ending with tea on a rooftop facing the fort."],
+  ["12", "Rohet", "A jeep safari to Bishnoi villages, a potter's workshop and a weavers' hamlet, with blackbuck and blue bull on the way."],
+  ["13", "Ranakpur to Udaipur", "The marble Jain temples of Ranakpur, with 1,444 pillars and no two alike, then on to Udaipur."],
+  ["14", "Udaipur", "The City Palace, Jagdish Temple and Saheliyon ki Bari garden, then a sunset boat ride on Lake Pichola."],
+  ["15", "Departure", "Fly to Delhi for your onward journey."]
+ ],
+ "includes": ["Hotel stays on a twin-sharing basis", "Private air-conditioned car and driver throughout", "Domestic flights in economy class", "Exclusive jeep safaris in Ranthambore", "Monument entrances, rickshaw, boat and jeep rides as listed", "Airport assistance"]
+}

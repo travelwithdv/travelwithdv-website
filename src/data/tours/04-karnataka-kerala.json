@@ -1,0 +1,30 @@
+{
+ "order": 4,
+ "slug": "karnataka-kerala-hampi-backwaters",
+ "title": "Karnataka and Kerala: Hampi to the Backwaters",
+ "route": "Mumbai, Hampi, Chitradurga, Chikmagalur, Belur, Halebid, Coorg, Bylakuppe, Kabini, Mysore, Kochi and the Kerala backwaters",
+ "days": 16,
+ "tags": ["Wildlife", "Heritage", "Culture"],
+ "image": "elephant.jpg",
+ "intro": [
+  "No one can travel the length of India without feeling the difference between North and South. Through Mumbai, Karnataka and Kerala, this journey follows the architecture, sculpture and living culture handed down by the great southern dynasties.",
+  "Along the way: the boulder-strewn ruins of Hampi, Hoysala temple carving, coffee country in Coorg, a Tibetan settlement, two full days in Nagarhole's forests, the palaces of Mysore, old Kochi and a day and a half drifting on the backwaters."
+ ],
+ "itinerary": [
+  ["1", "Mumbai", "A heritage walk through the Fort area, the century-old dabbawala lunch-box system at Churchgate, the Prince of Wales Museum, Mani Bhavan and an evening drive along Marine Drive."],
+  ["2", "Mumbai to Hampi", "Dadar flower market, Dhobi Ghat and a walk through the workshops of Dharavi, then fly to Hubli and drive to Hampi."],
+  ["3", "Hampi", "Vittala Temple with its musical pillars and stone chariot, the King's Balance and the Lotus Mahal."],
+  ["4", "Chitradurga to Chikmagalur", "The seven-walled fort at Chitradurga on the way to coffee country."],
+  ["5", "Belur and Halebid to Coorg", "The carved Hoysala temples of Belur and Halebid, then up into the misty hills of Coorg."],
+  ["6", "Coorg", "Birdwatching before breakfast, a jeep tour of a coffee plantation with tasting, Madikeri Fort, Omkareshwara Temple and Abbey Falls."],
+  ["7", "Bylakuppe to Kabini", "The monasteries of Bylakuppe, India's second-largest Tibetan settlement, then on to the Kabini river."],
+  ["8-9", "Nagarhole (Kabini)", "Morning and afternoon safaris and boat safaris for elephants, leopards, tigers and river birds, with nature walks and coracle rides as options."],
+  ["10", "Mysore", "Chamundi Hill and the giant Nandi, the Maharaja's Palace and the old Devaraja market."],
+  ["11", "Mysore to Kochi", "Drive to Bangalore and fly to Kochi. An evening free in Fort Kochi."],
+  ["12", "Kochi", "Paradesi Synagogue, Mattancherry Palace murals, the fishing nets and spice market, royal Tripunithura, Kathakali from make-up to performance, and dinner cooked with a Syrian Christian family."],
+  ["13-14", "The backwaters", "Fort Kochi's fish market, then a private houseboat with cook, exploring village canals by canoe."],
+  ["15", "Kochi to Mumbai", "A last short cruise, then fly to Mumbai."],
+  ["16", "Departure", "Transfer to Mumbai International Airport."]
+ ],
+ "includes": ["Hotel, resort and houseboat stays on a twin-sharing basis", "Private air-conditioned car and driver throughout", "Domestic flights in economy class", "Safaris and boat safaris in Nagarhole", "Kathakali performance and home dinner in Kochi", "Airport assistance"]
+}

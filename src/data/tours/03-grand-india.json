@@ -1,0 +1,34 @@
+{
+ "order": 3,
+ "slug": "grand-india-delhi-to-kolkata",
+ "title": "Grand India: Delhi to Kolkata",
+ "route": "Delhi, Agra, Ranthambore, Jaipur, Chhatra Sagar (Nimaj), Jodhpur, Ranakpur, Udaipur, Varanasi and Kolkata",
+ "days": 19,
+ "tags": ["Heritage", "Wildlife", "Culture"],
+ "image": "g_1tjac0.jpg",
+ "intro": [
+  "A grand sweep across northern India, from the Mughal capitals to the far bank of the Ganga. Delhi's old bazaars and Lutyens' avenues, the Taj Mahal at sunset and sunrise, three days among Ranthambore's tigers, and the palaces, forts and craft quarters of Rajasthan.",
+  "Then east to Varanasi, older than history, and Kolkata, the British capital turned city of culture, flower markets and the Howrah Bridge."
+ ],
+ "itinerary": [
+  ["1", "Arrive Delhi", "Met on arrival and transferred to your hotel."],
+  ["2", "Delhi", "A rickshaw through Chandni Chowk's silver, wedding and spice markets, a Sikh gurudwara, then New Delhi's India Gate and Humayun's Tomb."],
+  ["3", "Agra", "Agra Fort, then the Taj Mahal at sunset from the Mehtab Bagh moonlight garden across the river."],
+  ["4", "Ranthambore", "The Taj Mahal at sunrise, then drive to Ranthambore."],
+  ["5-6", "Ranthambore", "Private morning and evening jeep safaris for tigers, leopards, sloth bears and hyenas."],
+  ["7", "Jaipur", "A palace stay, and the craft of block printing, gem-setting and lac bangles in Jaipur's bazaars."],
+  ["8", "Jaipur", "Amber Fort, the Hawa Mahal, the City Palace and the Jantar Mantar observatory."],
+  ["9", "Chhatra Sagar, Nimaj", "A tented camp on a 19th-century reservoir, with visits to the farming and shepherd families who live around it."],
+  ["10", "Jodhpur", "A horse carriage to the Clock Tower bazaar, one of India's most colourful markets."],
+  ["11", "Jodhpur", "Mehrangarh Fort and Jaswant Thada, and the lanes of the blue city."],
+  ["12", "Ranakpur to Udaipur", "Ranakpur's marble Jain temple of 1,444 carved pillars, then a sunset cruise on Lake Pichola."],
+  ["13", "Udaipur", "The City Palace, Jagdish Temple and Saheliyon ki Bari, the lanes of artisans, and an evening cooking class."],
+  ["14", "Nagda and Eklingji to Varanasi", "The 10th-century Sas-Bahu temples and the Eklingji complex, then fly to Varanasi."],
+  ["15", "Varanasi", "A sunrise boat along the ghats to Manikarnika, and the evening Aarti at Dashashwamedh Ghat."],
+  ["16", "Varanasi", "A dawn walk to the Assi Ghat Aarti, the old city's lanes, and the river again at dusk."],
+  ["17", "Kolkata", "Fly to Kolkata and walk the colonial heart of Dalhousie Square."],
+  ["18", "Kolkata", "Howrah Bridge and the Mallik Ghat flower market at dawn, Victoria Memorial, and Dakshineswar Kali Temple on the Hooghly."],
+  ["19", "Kolkata and departure", "The fish and vegetable markets, then transfer to the airport."]
+ ],
+ "includes": ["Hotel, palace and camp stays on a twin-sharing basis", "Private air-conditioned car and driver throughout", "Domestic flights in economy class", "Private jeep safaris in Ranthambore", "Lake Pichola cruise and cooking class in Udaipur", "Airport assistance"]
+}

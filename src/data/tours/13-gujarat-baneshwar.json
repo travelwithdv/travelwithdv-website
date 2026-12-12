@@ -1,0 +1,35 @@
+{
+ "order": 13,
+ "slug": "gujarat-baneshwar-fair",
+ "title": "Gujarat with the Baneshwar Fair",
+ "route": "Mumbai, Chhota Udepur, Champaner, Ahmedabad, Dungarpur, Poshina, Patan, Modhera, the Little Rann of Kutch, Dholavira, Bhuj, Gondal, Junagadh, Palitana and Utelia",
+ "days": 22,
+ "tags": ["Fairs and festivals", "Culture", "Heritage"],
+ "image": "ahmedabad.jpg",
+ "intro": [
+  "Art, ancient civilisations and wildlife thrive in this north-western coastal state. Gujarat's villages are home to some of India's finest embroidery, tie-dye, block printing and silverwork, and its dry, flat countryside is dotted with temple-topped hills.",
+  "An easy step off the beaten track, this journey visits tribal markets, the Rann of Kutch and a Harappan city older than the pyramids, and is timed for the Baneshwar fair on the Rajasthan border, a great gathering of Bhil communities at the meeting of two rivers."
+ ],
+ "itinerary": [
+  ["1-2", "Mumbai", "Arrival and a free day to recover."],
+  ["3", "Chhota Udepur", "Fly to Vadodara and drive to Chhota Udepur, with its tribal museum and nearby villages."],
+  ["4-5", "Chhota Udepur", "The weekly tribal markets at Zoz and Chhota Udepur, and Rathwa villages with their Pithora wall paintings of seven horses."],
+  ["6", "Champaner to Ahmedabad", "The UNESCO-listed ruins of Champaner, then the Sidi Saiyyed mosque and its famous stone lattice, and the Jama Masjid."],
+  ["7", "Ahmedabad", "A dawn heritage walk through the old city's pols, Darpana dance academy, Gandhi's Sabarmati Ashram and the old market."],
+  ["8", "Dungarpur and Baneshwar", "The five-storey Adalaj stepwell, then a first evening at the Baneshwar fair."],
+  ["9", "Baneshwar Fair", "A full day at the fair where the Mahi and Som rivers meet, as Bhil pilgrims from three states gather at the Shiva temple."],
+  ["10", "Poshina", "Garasia villagers come to town to buy pots and the famous Poshina knives."],
+  ["11", "Poshina", "Adivasi shrines with terracotta horses and riders under the trees, colourful Garasia homes, and Rabari women with bangles to the shoulder."],
+  ["12", "Patan and Modhera", "Rani ki Vav stepwell and patola weavers at Patan, the 11th-century Sun Temple at Modhera, then Rabari villages on the edge of the Rann."],
+  ["13", "Little Rann of Kutch", "A dawn drive across the salt flats for the Asiatic wild ass and the salt pans, then Rabari and Banjara villages."],
+  ["14", "Dholavira", "The planned streets and drains of a great Harappan city on Khadir island."],
+  ["15", "Bhuj", "The walled old town, its bazaar and the Aina Mahal."],
+  ["16-17", "Bhuj villages", "The Banni grasslands and craft villages of Kutch: embroidery at Sumrasar, bell-making and lacquer at Nirona."],
+  ["18", "Gondal", "Weavers and block printers at Bhujodi and Ajrakhpur, then the royal vintage car collection at Gondal."],
+  ["19", "Junagadh to Palitana", "Gondal's Naulakha Palace, then Junagadh's Uparkot and the Ashokan edicts at the foot of Girnar."],
+  ["20", "Palitana to Utelia", "Climb Shatrunjaya Hill to 863 carved Jain temples, then a palace stay with the royal family of Utelia."],
+  ["21", "Utelia", "A jeep into the countryside to meet the Jat herders, Sufi Muslims whose ancestors came from Iran."],
+  ["22", "Departure", "Drive to Ahmedabad and fly to Mumbai for your onward flight."]
+ ],
+ "includes": ["Hotel, palace and lodge stays on a twin-sharing basis, with most meals", "Private air-conditioned car and driver throughout", "DV as your trip leader from Vadodara to Ahmedabad", "Local guides in Chhota Udepur, Ahmedabad and Bhuj", "Jeep safaris in Poshina, the Little Rann and Utelia", "Domestic flights in economy class"]
+}

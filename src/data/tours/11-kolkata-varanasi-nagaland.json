@@ -1,0 +1,27 @@
+{
+ "order": 11,
+ "slug": "kolkata-varanasi-nagaland",
+ "title": "Kolkata, Varanasi and Nagaland",
+ "route": "Kolkata, Varanasi, Sarnath, Majuli Island, Mon and Longwa",
+ "days": 12,
+ "tags": ["Culture", "Photography"],
+ "image": "g_1vJJ5_.jpg",
+ "intro": [
+  "Kolkata is a city of contrasts: a European city grafted onto an Asian landscape, once the British capital and still India's creative capital. Varanasi needs no introduction, and its ghats are endlessly photogenic.",
+  "Then the journey heads far east, to the monasteries and mask-makers of Majuli, the world's largest river island, and the Konyak Naga villages around Mon, where tattooed elders and village kings still keep old traditions."
+ ],
+ "itinerary": [
+  ["1", "Arrive Kolkata", "Met on arrival and transferred to your hotel."],
+  ["2-3", "Kolkata", "The dawn flower market by Howrah Bridge, a boat to the clay idol makers of Kumartuli, a tram to College Street's book market and Coffee House, Victoria Memorial, conch-shell workshops, the Jain temples, Mother House and the Kali temple at evening darshan."],
+  ["4", "Kolkata to Varanasi", "A walk around colonial Dalhousie Square, then fly to Varanasi to a hotel right on the ghats. An evening boat ride and the Ganga Aarti."],
+  ["5", "Varanasi", "A full day photographing life on the ghats: the sunrise boat ride, the lanes of the old city, and the ghats again from the river at sunset."],
+  ["6", "Sarnath to Kolkata", "A last morning on the ghats, Sarnath in the afternoon, then fly back to Kolkata."],
+  ["7", "Majuli Island", "Fly to Jorhat, take the ferry across the Brahmaputra to Majuli and visit Mising villages."],
+  ["8", "Majuli", "The 15th-century Vaishnav satras that keep Assamese dance, music and mask-making alive, with a monastic dance and a mask dance performance."],
+  ["9", "Majuli to Mon", "Ferry back and drive past tea gardens into Nagaland, stopping at a Naga village to meet the village king and see the morung."],
+  ["10", "Longwa", "Longwa village, which straddles the India-Myanmar border, with the Angh's house, trophy-hung morungs and a traditional gunsmith."],
+  ["11", "Hongpoi and Old Mon", "Villages of tattooed Konyak elders and a visit to the oldest Angh of the Konyak tribes."],
+  ["12", "Departure", "Drive to Dibrugarh and fly to Kolkata for your onward flight."]
+ ],
+ "includes": ["Hotel and lodge stays on a twin-sharing basis", "Private air-conditioned vehicles throughout", "English-speaking local guides, and a tribal specialist guide in Assam and Nagaland", "Boat rides in Varanasi and ferries to Majuli", "Monastic and mask dance performances in Majuli", "Bottled water in the vehicle"]
+}

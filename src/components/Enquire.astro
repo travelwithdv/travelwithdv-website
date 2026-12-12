@@ -1,0 +1,48 @@
+---
+import { site, styles } from '../data/site';
+import { tours } from '../data/tours';
+interface Props { route?: string }
+const { route = '' } = Astro.props;
+---
+<section class="sec" id="enquire"><div class="wrap">
+  <div class="cta">
+    <div>
+      <h2>Tell us where India is calling you.</h2>
+      <p>Share a few details and DV will reply personally with ideas, a draft route and a quote.</p>
+      <p>Or write directly to<br /><a class="mail" href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+    <form id="form" data-email={site.email}>
+      <label>Your name<input id="f-name" required autocomplete="name" /></label>
+      <label>Email<input id="f-email" type="email" required autocomplete="email" /></label>
+      <label>Journey of interest<select id="f-route">
+        <option value="">Not sure yet</option>
+        {tours.map((t) => <option selected={t.title === route}>{t.title}</option>)}
+      </select></label>
+      <label>Travellers<input id="f-people" type="number" min="1" value="2" /></label>
+      <label>Rough dates<input id="f-dates" placeholder="e.g. November 2027, 2 weeks" /></label>
+      <label>Main interest<select id="f-style"><option value="">A mix</option>{styles.map(([s]) => <option>{s}</option>)}</select></label>
+      <label class="full">Anything else<textarea id="f-msg" placeholder="Pace, places you'd love to see, budget, special occasions"></textarea></label>
+      <div class="full"><button class="btn bg" type="submit">Send enquiry</button></div>
+      <div class="out" id="out" role="status"></div>
+    </form>
+  </div>
+</div></section>
+<script>
+  const form = document.getElementById('form') as HTMLFormElement;
+  const v = (id: string) => (document.getElementById(id) as HTMLInputElement).value.trim();
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const to = form.dataset.email!;
+    const body = `Name: ${v('f-name')}\nEmail: ${v('f-email')}\nJourney: ${v('f-route') || 'Not sure yet'}\nTravellers: ${v('f-people')}\nDates: ${v('f-dates')}\nInterest: ${v('f-style') || 'A mix'}\n\n${v('f-msg')}`;
+    const href = `mailto:${to}?subject=${encodeURIComponent('Journey enquiry from ' + v('f-name'))}&body=${encodeURIComponent(body)}`;
+    const out = document.getElementById('out')!;
+    out.replaceChildren();
+    const p = document.createElement('p'); p.style.margin = '0 0 8px';
+    p.textContent = `Thank you. Your enquiry is ready to send by email to ${to}.`;
+    const a = document.createElement('a'); a.className = 'btn bg'; a.href = href; a.textContent = 'Open in my email app';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn bo'; b.textContent = 'Copy details';
+    b.onclick = async () => { try { await navigator.clipboard.writeText(body); b.textContent = 'Copied'; } catch { b.textContent = 'Copy not available'; } };
+    out.append(p, a, b); out.classList.add('on');
+    location.href = href;
+  });
+</script>

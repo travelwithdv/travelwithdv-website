@@ -1,0 +1,71 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+interface Props { title?: string; description?: string; image?: string }
+const { title, description = site.description, image } = Astro.props;
+const full = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline}`;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{full}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#100D2E" />
+  {canonical && <link rel="canonical" href={canonical} />}
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={full} />
+  <meta property="og:description" content={description} />
+  {image && Astro.site && <meta property="og:image" content={new URL(image, Astro.site).href} />}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Mukta:wght@400;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'TravelAgency', name: site.name, email: site.email, description: site.description, areaServed: 'India' })} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="wrap">
+    <a class="logo" href="/"><i>DV</i>Travel with DV</a>
+    <nav class="main" aria-label="Main">
+      <a href="/#journeys">Journeys</a><a href="/#itineraries">Itineraries</a><a href="/#about">About</a><a href="/#gallery">Gallery</a><a href="/#faq">Questions</a>
+    </nav>
+    <div class="hact">
+      <a class="btn bg" href="/#enquire">Plan a journey</a>
+      <button class="btn bl" id="menuBtn" type="button" aria-expanded="false" aria-controls="drawer">Menu</button>
+    </div>
+  </div></header>
+  <div class="drawer" id="drawer"><div>
+    <button class="x" type="button" id="menuX" aria-label="Close menu">×</button>
+    <a href="/#journeys">Journeys</a><a href="/#itineraries">Itineraries</a><a href="/#gallery">Gallery</a><a href="/#about">About</a><a href="/#faq">Questions</a><a href="/#enquire">Plan a journey</a>
+  </div></div>
+
+  <main id="main"><slot /></main>
+
+  <footer><div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="/"><i>DV</i>Travel with DV</a><p>Journeys through India, shaped by 22 years on the road. Designed and led by DV.</p></div>
+      <div><strong>Journeys</strong><a href="/#journeys">Ways to travel</a><a href="/#itineraries">Itineraries</a><a href="/#gallery">Gallery</a></div>
+      <div><strong>About</strong><a href="/#about">Meet DV</a><a href="/#reviews">Reviews</a><a href="/#faq">Questions</a></div>
+      <div><strong>Contact</strong><a href={`mailto:${site.email}`}>{site.email}</a><a href="/#enquire">Plan a journey</a></div>
+    </div>
+    <div class="fbot"><span>© {new Date().getFullYear()} Travel with DV</span><span>Journeys through India</span></div>
+  </div></footer>
+  <a class="btn bg float" href="#enquire">Plan a journey</a>
+
+  <script>
+    const dr = document.getElementById('drawer')!;
+    const mb = document.getElementById('menuBtn')!;
+    mb.addEventListener('click', () => { dr.classList.add('on'); mb.setAttribute('aria-expanded', 'true'); });
+    const close = () => { dr.classList.remove('on'); mb.setAttribute('aria-expanded', 'false'); };
+    document.getElementById('menuX')!.addEventListener('click', close);
+    dr.addEventListener('click', (e) => { const t = e.target as HTMLElement; if (t === dr || t.tagName === 'A') close(); });
+    document.querySelectorAll<HTMLImageElement>('img[data-fallback]').forEach((img) => {
+      const gone = () => img.remove();
+      if (img.complete && img.naturalWidth === 0) gone(); else img.addEventListener('error', gone);
+    });
+  </script>
+</body>
+</html>

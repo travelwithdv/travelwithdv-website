@@ -1,0 +1,31 @@
+{
+ "order": 7,
+ "slug": "south-india-theyyam-elephant-festival",
+ "title": "South India with Theyyam and the Elephant Festival",
+ "route": "Hyderabad, Bidar, Gulbarga, Bijapur, Badami, Pattadakal, Aihole, Hampi, Chitradurga, Hassan, Belur, Halebid, Mysore, Kannur, Cheruthuruthy and Cochin",
+ "days": 15,
+ "tags": ["Fairs and festivals", "Heritage", "Culture"],
+ "image": "theyyam.jpg",
+ "intro": [
+  "The South has its own climate, architecture, food, languages and way of life, and at its core it has stayed Dravidian through every wave of foreign influence.",
+  "This journey crosses the Deccan's sultanate cities and the cave temples of the Chalukyas, the boulder fields of Hampi and the carved Hoysala temples, then reaches north Kerala timed for two great rituals: Theyyam, the god's dance, and a temple elephant festival."
+ ],
+ "itinerary": [
+  ["1", "Arrive Hyderabad", "Met on arrival and transferred to your hotel."],
+  ["2", "Hyderabad", "Golconda Fort, where a hand clap at the gate is heard a kilometre away, the Charminar, Mecca Masjid and the Laad Bazaar."],
+  ["3", "Bidar to Gulbarga", "Medieval Bidar, once a great seat of learning and home of silver-inlaid Bidri work, then on to Gulbarga."],
+  ["4", "Gulbarga to Bijapur", "Gulbarga Fort and its Jama Masjid with 68 domes, then drive to Bijapur."],
+  ["5", "Bijapur to Badami", "The Gol Gumbaz and its whispering gallery, the Ibrahim Rauza, then the 6th-century sandstone cave temples of Badami."],
+  ["6", "Pattadakal and Aihole to Hampi", "The UNESCO-listed Chalukya temples of Pattadakal and the Durga Temple at Aihole on the way to Hampi."],
+  ["7", "Hampi", "The ruins of Vijayanagara among giant boulders: Vittala Temple with its musical pillars and stone chariot, the King's Balance and the Lotus Mahal."],
+  ["8", "Chitradurga to Hassan", "The seven-walled hill fort of Chitradurga on the drive to Hassan."],
+  ["9", "Belur, Halebid and Shravanabelagola to Mysore", "Hoysala temple carving at Belur and Halebid, the great monolithic Gomateshwara at Shravanabelagola, and Srirangapatna."],
+  ["10", "Mysore", "A sunrise walk up Chamundi Hill past the giant Nandi, the Maharaja's Palace, the Hoysala temple at Somnathpur and the old market."],
+  ["11", "Kannur", "Drive to north Kerala and, in the evening, a village temple where Theyyam is performed."],
+  ["12", "Elephant festival", "Caparisoned elephants carry deities from neighbouring temples with drummers and dancers. Then on to Cheruthuruthy."],
+  ["13", "Kalamandalam to Cochin", "A guided visit to the Kalamandalam school of Kerala's classical arts, then Fort Cochin's galleries and cafes."],
+  ["14", "Cochin", "The synagogue, Dutch Palace, Chinese fishing nets and St Francis Church, and a Kathakali performance."],
+  ["15", "Departure", "Transfer to Cochin airport."]
+ ],
+ "includes": ["Hotel stays on a twin-sharing basis", "Private air-conditioned car and driver throughout", "Theyyam and elephant festival visits with local guidance", "Kalamandalam visit and Kathakali performance", "Airport assistance"]
+}

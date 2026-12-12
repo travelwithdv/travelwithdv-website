@@ -1,0 +1,28 @@
+{
+ "order": 2,
+ "slug": "private-rajasthan-tiger-country",
+ "title": "Private Rajasthan and Tiger Country",
+ "route": "Delhi, Agra, Abhaneri, Ranthambore, Jaipur, Jodhpur and Manvar",
+ "days": 13,
+ "tags": ["Heritage", "Wildlife", "Photography"],
+ "image": "tiger.jpg",
+ "intro": [
+  "Possibly the most romantic state in India, Rajasthan is famous for its desert landscapes and colourful festivals, and steeped in tales of warriors and royalty. Jaipur and Jodhpur are crowned by forts that bear witness to the Rajputs, and palaces full of forgotten craft.",
+  "This private journey adds the Taj Mahal at sunrise and at sunset, five days around Ranthambore's tigers, and slow days in the villages and dunes of the Thar. Never a day passes without a stunning photograph."
+ ],
+ "itinerary": [
+  ["1", "Arrive Delhi", "Met on arrival and transferred to your hotel."],
+  ["2", "Delhi", "India Gate and the President's Palace, Qutub Minar and Humayun's Tomb, then a cycle rickshaw through Chandni Chowk to the Jama Masjid."],
+  ["3", "Agra", "Drive to Agra. Agra Fort and the tomb of Itmad-ud-Daulah, then the Taj Mahal in late afternoon, when it fills with visitors in bright saris."],
+  ["4", "Abhaneri to Ranthambore", "The Taj again at sunrise. On the road, the 1,300-year-old Abhaneri stepwell and painted Meena villages, then a luxury tented camp at Ranthambore."],
+  ["5-6", "Ranthambore", "Morning and afternoon private jeep safaris with a naturalist, for tigers, leopards, sloth bears and hyenas."],
+  ["7", "Ranthambore to Jaipur", "A last morning safari, then the old bazaars of Jaipur in the evening."],
+  ["8", "Jaipur", "Hawa Mahal, a jeep up to Amber Fort, the criss-cross steps of Panna Meena ka Kund, then the City Palace and Jantar Mantar."],
+  ["9", "Jaipur to Jodhpur", "Drive to Jodhpur and wander its medieval markets by tuk-tuk."],
+  ["10", "Jodhpur", "Mehrangarh Fort and its museum, Jaswant Thada, and a walk through the blue old city, with tea on a rooftop facing the fort."],
+  ["11", "Manvar", "Drive into the Thar. A jeep safari to villages of camel herders, shoemakers, weavers, potters and Bishnoi families."],
+  ["12", "Manvar", "A slow desert day by camel or jeep: chinkara on the sands, village kitchens and sunset over the dunes."],
+  ["13", "Departure", "Fly from Jodhpur to Delhi for your onward journey."]
+ ],
+ "includes": ["Hotel and camp stays on a twin-sharing basis", "Private air-conditioned car and driver throughout", "Private jeep safaris with an English-speaking naturalist in Ranthambore", "Jeep and camel safaris in the Thar", "Bottled water in the car", "Airport and hotel assistance"]
+}

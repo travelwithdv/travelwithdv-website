@@ -1,0 +1,31 @@
+{
+ "order": 5,
+ "slug": "south-india-temples-hills-backwaters",
+ "title": "South India: Temples, Hills and Backwaters",
+ "route": "Mumbai, Shravanabelagola, Hassan, Belur, Halebid, Mysore, Cochin, Kumarakom, Periyar, Madurai, Mahabalipuram and Kanchipuram",
+ "days": 15,
+ "tags": ["Heritage", "Culture"],
+ "image": "g_1ZC2Oz.jpg",
+ "intro": [
+  "Across Mumbai, Karnataka, Kerala and Tamil Nadu, this journey explores the architecture, sculpture and ancient culture left by the southern dynasties, and how India absorbed wave after wave of outside influence while staying proudly itself.",
+  "Expect cave temples in Mumbai harbour, Jain and Hoysala masterpieces, the palace city of Mysore, old Cochin, backwater sunsets, spice hills, the great temple of Madurai and the shore temples of the Coromandel coast."
+ ],
+ "itinerary": [
+  ["1", "Arrive Mumbai", "Met on arrival and transferred to your hotel."],
+  ["2", "Mumbai", "A ferry from the Gateway of India to the Elephanta Caves, then CST station, the Prince of Wales Museum and Dhobi Ghat."],
+  ["3", "Bangalore to Hassan", "Fly to Bangalore and drive to Hassan via Shravanabelagola's giant monolithic Gomateshwara."],
+  ["4", "Belur and Halebid to Mysore", "The carved Hoysala temples of Belur and Halebid on the way to Mysore."],
+  ["5", "Mysore", "Chamundi Hill and its great Nandi, the Maharaja's Palace, and the complete Hoysala temple at Somnathpur."],
+  ["6", "Cochin", "Drive to Bangalore and fly to Cochin, then a sunset harbour cruise past the Chinese fishing nets."],
+  ["7", "Cochin", "The synagogue, Dutch Palace and St Francis Church, lunch and a cooking lesson with a well-known home cook, and Kathakali in the evening."],
+  ["8", "Kumarakom", "A backwater resort on Vembanad Lake and a sunset cruise."],
+  ["9", "Kumarakom", "A free day, with the option of a four-hour lake cruise with lunch on a traditional boat."],
+  ["10", "Periyar", "Up into the Western Ghats and a spice plantation visit."],
+  ["11", "Madurai", "Drive to Madurai for the evening ceremonies at Meenakshi Temple."],
+  ["12", "Madurai", "Meenakshi Temple by morning, then the bazaars."],
+  ["13", "Mahabalipuram", "Fly to Chennai and drive to Mahabalipuram: the Shore Temple, Arjuna's Penance and the Five Rathas."],
+  ["14", "Kanchipuram", "The Golden City's ancient temples and its 400-year-old silk weaving tradition."],
+  ["15", "Departure", "Transfer to Chennai International Airport."]
+ ],
+ "includes": ["Hotel and resort stays on a twin-sharing basis", "Private air-conditioned car and driver throughout", "Domestic flights in economy class", "Ferry to Elephanta, harbour and backwater cruises", "Cooking lunch and Kathakali performance in Cochin", "Airport assistance"]
+}

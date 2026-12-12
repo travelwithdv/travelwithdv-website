@@ -1,0 +1,42 @@
+{
+ "order": 8,
+ "slug": "spiti-valley-ladakh-kashmir",
+ "title": "Spiti Valley, Ladakh and Kashmir",
+ "route": "Delhi, Shimla, Sangla, Chitkul, Kalpa, Nako, Tabo, Kaza, Kunzum La, Jispa, Sarchu, Leh, Nubra, Turtuk, Alchi, Lamayuru, Kargil, Srinagar and Pahalgam",
+ "days": 27,
+ "tags": ["Photography", "Culture", "Heritage"],
+ "image": "ladakh.jpg",
+ "intro": [
+  "Spiti, the Middle Land between Tibet and India, is a high desert valley with a Buddhist culture close to Tibet's. For mountain driving it is one of the most enthralling journeys anywhere: from green Shimla through the gorges of the Satluj to rock-cut monasteries, as Hindu temples give way to the Tibetan way of life.",
+  "Over Kunzum La and the great passes the road reaches Ladakh, a moonscape of gompas and green oases between the Himalaya and the Karakoram. It ends in the valley the emperor Jahangir called heaven on earth: Kashmir."
+ ],
+ "itinerary": [
+  ["1", "Arrive Delhi", "Met on arrival and transferred to your hotel."],
+  ["2", "Shimla", "The Shatabdi to Kalka, then the Himalayan Queen toy train through more than a hundred tunnels to the old summer capital of the Raj."],
+  ["3", "Shimla", "Jakhu Temple, the Viceregal Lodge and a wander along the Mall."],
+  ["4", "Sangla Valley", "Along the Satluj via the Bhimakali temple at Sarahan, then up the Baspa river to a mountain retreat."],
+  ["5", "Chitkul", "A picnic day at Chitkul, the last village before Tibet, and a walk to the Nagasthi border outpost."],
+  ["6", "Kalpa", "The 15th-century wooden Kamru Fort, then Kalpa facing Kinnaur Kailash, with nearby villages and monasteries."],
+  ["7", "Nako", "Past vineyard and orchard villages to Nako, its lake and its ancient temple complex."],
+  ["8", "Tabo to Kaza", "Tabo, founded in AD 996 and called the Ajanta of the Himalayas for its murals, and its cliff caves. On to Kaza."],
+  ["9", "Kaza", "Key monastery high above the valley, and the villages of Kibber and Gete."],
+  ["10", "Dhankar and Komic", "The cliff-edge citadel and monastery of Dhankar, and Tangyud gompa near Komic."],
+  ["11", "Kunzum La to Jispa", "Over Kunzum La at 15,050 feet, with Kardang monastery on the way to the Lahaul valley."],
+  ["12", "Baralacha La to Sarchu", "Over Baralacha La past Suraj Tal to a tented camp on the Sarchu plains."],
+  ["13", "Sarchu to Leh", "Across the great More plains and Tanglang La, among the highest motorable passes in the world."],
+  ["14", "Leh", "Morning prayers at Thiksey, then Hemis and the giant Buddha at Shey."],
+  ["15", "Leh", "Phyang and Spituk monasteries, Stok Palace, and sunset at Shanti Stupa."],
+  ["16", "Nubra Valley", "Over Khardung La into Nubra, the old Silk Route oasis, with Hunder monastery and village."],
+  ["17", "Turtuk", "To Turtuk near the border, opened to visitors only in 2010, and Bactrian camels on the dunes at sunset."],
+  ["18", "Leh via Wari La", "Diskit monastery and its giant Buddha, then back to Leh by the high Wari La."],
+  ["19", "Alchi", "Basgo and Likir gompas, then Alchi, with thousand-year-old murals in a riverside garden."],
+  ["20", "Lamayuru to Kargil", "Lamayuru, the Maitreya rock carving at Mulbek, and an evening in Kargil's bazaar."],
+  ["21", "Srinagar", "Through Drass and over Zoji La into the green Kashmir valley, with a stop at Sonamarg. A night on a houseboat."],
+  ["22-23", "Srinagar", "A dawn shikara to the floating market, Hazratbal and the old city shrines, the Mughal gardens, weavers' homes and dinner with a local family."],
+  ["24", "Pahalgam", "Saffron fields and a cricket bat workshop on the way to the Lidder valley."],
+  ["25", "Pahalgam", "Aru valley, Chandanwari, Betaab valley and the Baisaran meadow."],
+  ["26", "Srinagar to Delhi", "Fly back to Delhi."],
+  ["27", "Departure", "Transfer to Delhi International Airport."]
+ ],
+ "includes": ["Hotel, camp and houseboat stays", "Private car and driver throughout", "English-speaking accompanying guides in Himachal and Kashmir", "Inner line permits and environment fees", "Shatabdi train and Kalka-Shimla toy train in first class", "Emergency oxygen in the car in Ladakh"]
+}

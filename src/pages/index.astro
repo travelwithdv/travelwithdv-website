@@ -1,0 +1,136 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroArt from '../components/HeroArt.astro';
+import TourCard from '../components/TourCard.astro';
+import Enquire from '../components/Enquire.astro';
+import { styles, icons, gallery, faqs, tints } from '../data/site';
+import { tours } from '../data/tours';
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const words = ['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen','Twenty'];
+const count = words[tours.length] ?? String(tours.length);
+const slides: [string, string][] = [['hero.jpg', 'Varanasi at the river'], ['tiger.jpg', 'Tiger country'], ['ladakh.jpg', 'Ladakh']];
+---
+<Base image="/photos/hero.jpg">
+  <section class="hero">
+    <div class="hmedia">
+      <HeroArt />
+      {slides.map(([f, c]) => <div class="sl" data-src={`/photos/${f}`} data-cap={c}></div>)}
+    </div>
+    <div class="hbody"><div class="wrap"><div class="hin">
+      <p class="greet">नमस्ते, welcome to Travel with DV</p>
+      <h1>Journeys through India, <span class="g">shaped by 22 years on the road.</span></h1>
+      <p class="hsub">Photography, wildlife, heritage, culture and festivals. Designed and led by one person who has booked, organised and managed trips across the country for over two decades.</p>
+      <form class="hsearch" id="hsearch" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="hq" aria-label="Search journeys by place or interest" placeholder="Try “Ranthambore”, “Ladakh” or “Theyyam”" />
+        <button class="btn bg" type="submit">Find a journey</button>
+      </form>
+      <div class="pills" id="pills">{styles.map(([s]) => <a href="#itineraries" data-f={s}>{s}</a>)}</div>
+      <p class="cap" id="cap">Sunrise on the ghats</p>
+    </div></div></div>
+    <div class="strip4"><div class="wrap">
+      <div><small>On the road</small><b>22 years</b><span>Booking, organising, leading</span></div>
+      <div><small>Ready routes</small><b>{tours.length} journeys</b><span>Shaped around your dates</span></div>
+      <div><small>Rajasthan season</small><b>Oct to Mar</b><span>Pushkar Fair in November</span></div>
+      <div><small>Tiger reserves</small><b>Oct to Jun</b><span>Best in the drier months</span></div>
+    </div></div>
+  </section>
+
+  <section class="sec paper" id="journeys"><div class="wrap">
+    <div class="shead"><div><h2>Five ways to see India properly</h2><p>Each journey is built around the right season, the right light and enough time at every stop to look twice.</p></div><a class="link" href="#itineraries">All itineraries <Fragment set:html={arrow} /></a></div>
+    <div class="ways" id="ways">{styles.map(([s, d]) => <a class="way" href="#itineraries" data-f={s}><i set:html={icons[s]} /><b>{s}</b><span>{d}</span></a>)}</div>
+  </div></section>
+
+  <section class="sec" id="itineraries"><div class="wrap">
+    <div class="shead"><div><h2>{count} journeys, ready to shape around you</h2><p>Routes drawn from journeys planned for real travellers. Dates, stays and pace are always arranged to suit your group.</p></div><a class="link" href="#enquire">Ask about a route <Fragment set:html={arrow} /></a></div>
+    <div class="chips" id="chips" role="group" aria-label="Filter journeys">
+      {['All', 'Saved', ...styles.map(([s]) => s)].map((c) => <button type="button" aria-pressed={c === 'All' ? 'true' : 'false'}>{c}</button>)}
+    </div>
+    <p id="nores" hidden>No journey matches that yet. <a href="#enquire">Ask DV</a> and a route can be built around it.</p>
+    <div class="mosaic" id="mosaic">{tours.map((t, i) => <TourCard t={t} i={i} />)}</div>
+  </div></section>
+
+  <section class="sec night" id="gallery"><div class="wrap">
+    <div class="shead"><div><h2>Through the lens on the road</h2><p>Photographs from journeys across India, taken by DV.</p></div>
+      <div class="arrows"><button type="button" id="prev" aria-label="Previous photo">‹</button><button type="button" id="next" aria-label="Next photo">›</button></div></div>
+    <div class="gstrip" id="gstrip" tabindex="0" aria-label="Photo gallery">
+      {gallery.map(([f, c], i) => <figure class="shot"><div class="ph" style={`background:linear-gradient(160deg,${tints[i % tints.length]})`}><img src={`/photos/${f}`} alt={c} loading="lazy" data-fallback /></div><figcaption>{c}</figcaption></figure>)}
+    </div>
+  </div></section>
+
+  <section class="sec paper" id="about"><div class="wrap about">
+    <div class="portrait"><span>Portrait of DV</span><img src="/photos/dv.jpg" alt="DV, founder of Travel with DV" data-fallback /></div>
+    <div>
+      <h2>Meet DV</h2>
+      <p class="big">Twenty-two years of leading, booking and managing tours teaches you what brochures never say: which room faces the sunrise, which road to avoid, and when to simply stay another hour.</p>
+      <div class="pillars">
+        <div><b>One accountable leader</b><span>From first message to final goodbye, you deal with the same experienced person.</span></div>
+        <div><b>Unhurried by design</b><span>Fewer stops, longer stays and time to let a place settle.</span></div>
+        <div><b>Rooted in India</b><span>Local hosts, drivers and guides who have worked together for years.</span></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="reviews"><div class="wrap">
+    <div class="shead"><div><h2>Travellers on the road with DV</h2><p>Words from the people who have travelled with us.</p></div></div>
+    <div class="revs">
+      <div class="rev"><q>Review to be added.</q><div class="who"><i>P</i><div><b>Patsy</b><span>Private journey through India</span></div></div></div>
+      <div class="rev"><q>Review to be added.</q><div class="who"><i>R</i><div><b>Rick</b><span>Private journey through India</span></div></div></div>
+    </div>
+  </div></section>
+
+  <section class="sec paper" id="faq"><div class="wrap">
+    <div class="shead"><div><h2>Questions, answered</h2></div></div>
+    <div class="faq">{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+  </div></section>
+
+  <Enquire />
+
+  <section class="sec paper" style="padding:48px 0"><div class="wrap stats">
+    <div><b class="g">22</b><span>years on the road</span></div>
+    <div><b class="g">{tours.length}</b><span>ready-made routes</span></div>
+    <div><b class="g">5</b><span>ways to travel</span></div>
+    <div><b class="g">1</b><span>accountable leader</span></div>
+  </div></section>
+</Base>
+
+<script>
+  const $ = (id: string) => document.getElementById(id)!;
+  // hero slideshow, only with photos that load
+  const sl = [...document.querySelectorAll<HTMLElement>('.sl')];
+  const ok: number[] = []; let si = 0;
+  const show = (i: number) => { sl.forEach((d) => d.classList.remove('on')); sl[i].classList.add('on'); $('cap').textContent = sl[i].dataset.cap!; };
+  sl.forEach((d, i) => { const im = new Image(); im.onload = () => { d.style.backgroundImage = `url(${d.dataset.src})`; ok.push(i); if (ok.length === 1) show(i); }; im.src = d.dataset.src!; });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (ok.length > 1) { si = (si + 1) % ok.length; show(ok[si]); } }, 6000);
+
+  // filters, search and saved journeys
+  const cards = [...document.querySelectorAll<HTMLElement>('#mosaic .card')];
+  let saved: number[] = []; try { saved = JSON.parse(localStorage.getItem('dv-saved') || '[]'); } catch {}
+  cards.forEach((c, i) => c.querySelector('.save')?.setAttribute('aria-pressed', String(saved.includes(i))));
+  const apply = (f: string, q = '') => {
+    document.querySelectorAll('#chips button').forEach((b) => b.setAttribute('aria-pressed', String(b.textContent === f)));
+    let n = 0;
+    cards.forEach((c, i) => {
+      const hitF = f === 'All' || (f === 'Saved' ? saved.includes(i) : c.dataset.tags!.split('|').includes(f));
+      const hitQ = !q || c.textContent!.toLowerCase().includes(q);
+      c.hidden = !(hitF && hitQ); if (!c.hidden) n++;
+    });
+    $('nores').hidden = n > 0;
+  };
+  $('chips').addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest('button'); if (b) apply(b.textContent!); });
+  document.querySelectorAll('#pills, #ways').forEach((el) => el.addEventListener('click', (e) => { const a = (e.target as HTMLElement).closest<HTMLElement>('[data-f]'); if (a) apply(a.dataset.f!); }));
+  $('hsearch').addEventListener('submit', (e) => { e.preventDefault(); apply('All', ($('hq') as HTMLInputElement).value.trim().toLowerCase()); $('itineraries').scrollIntoView(); });
+  $('mosaic').addEventListener('click', (e) => {
+    const sv = (e.target as HTMLElement).closest('.save'); if (!sv) return;
+    const i = +sv.closest<HTMLElement>('.card')!.dataset.i!;
+    saved = saved.includes(i) ? saved.filter((n) => n !== i) : [...saved, i];
+    sv.setAttribute('aria-pressed', String(saved.includes(i)));
+    try { localStorage.setItem('dv-saved', JSON.stringify(saved)); } catch {}
+  });
+
+  // gallery
+  const gs = $('gstrip');
+  const step = (d: number) => gs.scrollBy({ left: d * ((gs.querySelector('.shot') as HTMLElement).offsetWidth + 14), behavior: 'smooth' });
+  $('prev').addEventListener('click', () => step(-1)); $('next').addEventListener('click', () => step(1));
+  gs.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { step(1); e.preventDefault(); } if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); } });
+</script>
