@@ -22,11 +22,11 @@ export const icons: Record<string, string> = {
 };
 
 export const gallery: [string, string][] = [
-  ['hero.jpg', 'Varanasi at the river'], ['g_1q88eB.jpg', 'Theyyam ritual, Kerala'], ['tiger.jpg', 'Tiger country'],
-  ['ladakh.jpg', 'Ladakh'], ['elephant.jpg', 'Elephant festival, Kerala'], ['g_1EcP3a.jpg', 'Kumbh Mela'],
-  ['theyyam.jpg', 'Theyyam performer'], ['g_1R9u5K.jpg', 'Wildlife safari'], ['ahmedabad.jpg', 'Ahmedabad'],
-  ['g_1_3G-b.jpg', 'Ladakh landscape'], ['g_1vJJ5_.jpg', 'Varanasi ghats'], ['g_1zD8Jc.jpg', 'Kumbh pilgrims'],
-  ['g_1ZC2Oz.jpg', 'Theyyam'], ['g_1tjac0.jpg', 'Tiger'], ['g_1AjXI1.jpg', 'Fishing at dawn'],
+  ['hero.jpg', 'Sunrise on the Ganges, Varanasi'], ['theyyam.jpg', 'Theyyam ritual, Kerala'], ['tiger.jpg', 'Tiger at a waterhole, Ranthambore'],
+  ['ladakh.jpg', 'Monks above the Indus valley, Ladakh'], ['elephant.jpg', 'Elephant festival, Kerala'], ['kumbh.jpg', 'Sadhu at the Kumbh Mela'],
+  ['rajasthan.jpg', 'Rajasthani portrait'], ['aarti.jpg', 'Evening aarti on the ghats'], ['gujarat-fair.jpg', 'Tribal fair, Gujarat'],
+  ['pangong.jpg', 'Pangong Lake, Ladakh'], ['kathakali.jpg', 'Kathakali dancers, Kerala'], ['camel-fair.jpg', 'Camel fair, Rajasthan'],
+  ['rann.jpg', 'Salt pans of the Rann of Kutch'], ['thiksey.jpg', 'Thiksey monastery, Ladakh'], ['fishing.jpg', 'Casting nets at dawn'],
 ];
 
 export const faqs: [string, string][] = [
@@ -38,4 +38,4 @@ export const faqs: [string, string][] = [
   ['When are tiger reserves best visited?', 'Most reserves are open from October to June, and sightings are often best in the hotter, drier months.'],
 ];
 
-export const tints = ['#2F6BF0,#100D2E', '#8A3BE0,#100D2E', '#E4187E,#1B1745', '#13C4E3,#1B1745', '#2A2560,#8A3BE0', '#1B1745,#E4187E'];
+export const tints = ['#FF6A00,#2A0E1F', '#E0115F,#2A0E1F', '#0E7C86,#3D1229', '#FFB300,#5A1A3A', '#7B1FA2,#2A0E1F', '#C2185B,#FF6A00'];
