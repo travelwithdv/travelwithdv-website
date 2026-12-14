@@ -1,0 +1,10 @@
+---
+interface Props { items: [string, string][]; title?: string; kicker?: string; id?: string }
+const { items, title = 'Questions, answered', kicker = 'Good to know', id = 'faq' } = Astro.props;
+const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+---
+<section class="sec" id={id} style="background:var(--sand)"><div class="wrap faqgrid">
+  <div><span class="hand">{kicker}</span><h2 class="h-lg">{title}</h2></div>
+  <div class="faq">{items.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+</div></section>
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

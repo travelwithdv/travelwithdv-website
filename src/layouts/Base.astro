@@ -1,10 +1,13 @@
 ---
 import '../styles/global.css';
-import { site, waLink } from '../data/site';
+import { site, waLink, org } from '../data/site';
 import { waIcon } from '../components/wa-icon';
-interface Props { title?: string; description?: string; image?: string; overlay?: boolean }
-const { title, description = site.description, image, overlay = false } = Astro.props;
-const full = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline}`;
+interface Props { title?: string; description?: string; image?: string; overlay?: boolean; type?: 'website' | 'article'; schema?: object[]; md?: string }
+const { title, description = site.description, image = '/photos/hero.jpg', overlay = false, type = 'website', schema = [], md } = Astro.props;
+const suffix = ` | ${site.name}`;
+const full = title ? (title.includes(site.name) || title.length + suffix.length > 66 ? title : title + suffix) : 'Travel with DV: Private Photography and Heritage Tours in India';
+const clip = (d: string, n = 158) => (d.length <= n ? d : d.slice(0, d.lastIndexOf(' ', n - 1)).replace(/[,;:.]$/, '') + '.');
+const desc = clip(description);
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 ---
@@ -14,19 +17,25 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{full}</title>
-  <meta name="description" content={description} />
+  <meta name="description" content={desc} />
   <meta name="theme-color" content="#2B211C" />
   {canonical && <link rel="canonical" href={canonical} />}
-  <meta property="og:type" content="website" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta property="og:type" content={type} />
+  <meta property="og:site_name" content={site.name} />
+  {canonical && <meta property="og:url" content={canonical} />}
+  <meta name="twitter:card" content="summary_large_image" />
+  {md && <link rel="alternate" type="text/markdown" href={md} title="Markdown version of this page" />}
   <meta property="og:title" content={full} />
-  <meta property="og:description" content={description} />
+  <meta property="og:description" content={desc} />
   {image && Astro.site && <meta property="og:image" content={new URL(image, Astro.site).href} />}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Hanken+Grotesk:wght@400;500&family=La+Belle+Aurore&display=swap" rel="stylesheet" />
   <script is:inline>document.documentElement.classList.add('js')</script>
-  <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'TravelAgency', name: site.name, email: site.email, telephone: site.phone, description: site.description, areaServed: 'India', ...(Astro.site ? { url: Astro.site.href } : {}) })} />
+  <script type="application/ld+json" set:html={JSON.stringify(org(Astro.site))} />
+  {schema.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -34,8 +43,8 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     <button class="mbtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"><b></b><b></b></i><span>Menu</span></button>
     <a class="wordmark" href="/">Travel with DV</a>
     <div class="hright">
-      <a class="txt" href="/#itineraries">Journeys</a>
-      <a class="btn plain" href="/#enquire">Plan a journey</a>
+      <a class="txt" href="/journeys/">Journeys</a>
+      <a class="btn plain" href="/contact/">Plan a journey</a>
     </div>
   </div></header>
 
@@ -43,17 +52,18 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     <div class="top"><button class="x" type="button" id="menuX"><span aria-hidden="true">✕</span> Close</button><a class="wordmark" href="/">Travel with DV</a><span></span></div>
     <nav>
       <div class="big">
-        <a href="/#regions">Destinations</a>
-        <a href="/#itineraries">Journeys</a>
-        <a href="/#ideas">Ways to travel</a>
-        <a href="/#about">About DV</a>
-        <a href="/#gallery">Photographs</a>
-        <a href="/#enquire">Plan a journey</a>
+        <a href="/journeys/">Journeys</a>
+        <a href="/destinations/">Destinations</a>
+        <a href="/photography-tours-india/">Photography tours</a>
+        <a href="/about/">About DV</a>
+        <a href="/journal/">Journal</a>
+        <a href="/contact/">Plan a journey</a>
       </div>
       <div class="small">
+        <b>Travel styles</b><a href="/photography-tours-india/">Photography</a><a href="/wildlife-tours-india/">Wildlife</a><a href="/heritage-tours-india/">Heritage</a><a href="/cultural-tours-india/">Culture</a><a href="/festival-tours-india/">Fairs and festivals</a>
         <b>Write to DV</b><a href={`mailto:${site.email}`}>{site.email}</a>
         <b>WhatsApp</b><a href={waLink('Hello DV, I would like to plan a journey in India.')} target="_blank" rel="noopener">{site.phone}</a>
-        <b>Good to know</b><a href="/#faq">Questions, answered</a>
+        <b>Good to know</b><a href="/faq/">Questions, answered</a>
       </div>
     </nav>
   </div>
@@ -63,14 +73,14 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
   <footer class="ftr"><div class="wrap">
     <div class="wm">Travel with DV</div>
     <div class="fgrid">
-      <div><p>Private journeys through India, shaped by 22 years on the road.</p></div>
-      <div><b>Explore</b><a href="/#regions">Destinations</a><a href="/#itineraries">Journeys</a><a href="/#ideas">Ways to travel</a></div>
-      <div><b>About</b><a href="/#about">Meet DV</a><a href="/#gallery">Photographs</a><a href="/#faq">Questions</a></div>
-      <div><b>Contact</b><a href={`mailto:${site.email}`}>{site.email}</a><a href={waLink('Hello DV, I would like to plan a journey in India.')} target="_blank" rel="noopener">WhatsApp {site.phone}</a><a href="/#enquire">Plan a journey</a></div>
+      <div><p>Private photography, heritage, wildlife and cultural journeys through India, designed and led by DV over 22 years on the road.</p></div>
+      <div><b>Journeys</b><a href="/journeys/">All journeys</a><a href="/photography-tours-india/">Photography tours</a><a href="/wildlife-tours-india/">Wildlife tours</a><a href="/heritage-tours-india/">Heritage tours</a><a href="/cultural-tours-india/">Cultural tours</a><a href="/festival-tours-india/">Festival tours</a></div>
+      <div><b>Destinations</b><a href="/destinations/rajasthan/">Rajasthan</a><a href="/destinations/udaipur/">Udaipur</a><a href="/destinations/ladakh/">Ladakh and Spiti</a><a href="/destinations/kerala/">Kerala and the South</a><a href="/destinations/varanasi/">Varanasi</a><a href="/destinations/gujarat/">Gujarat</a></div>
+      <div><b>About</b><a href="/about/">Meet DV</a><a href="/journal/">Journal</a><a href="/faq/">Questions</a><a href="/contact/">Contact</a><a href={`mailto:${site.email}`}>{site.email}</a><a href={waLink('Hello DV, I would like to plan a journey in India.')} target="_blank" rel="noopener">WhatsApp {site.phone}</a></div>
     </div>
     <div class="fbot"><span>© {new Date().getFullYear()} Travel with DV. All photographs by DV.</span><span>Prices on request</span></div>
   </div></footer>
-  <div class="mcta"><a href="/#enquire">Plan your journey <span class="ar" set:html={arrow} /></a><a class="wa" href={waLink('Hello DV, I would like to plan a journey in India.')} target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><Fragment set:html={waIcon} />WhatsApp</a></div>
+  <div class="mcta"><a href="/contact/">Plan your journey <span class="ar" set:html={arrow} /></a><a class="wa" href={waLink('Hello DV, I would like to plan a journey in India.')} target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><Fragment set:html={waIcon} />WhatsApp</a></div>
   <a class="wafloat" href={waLink('Hello DV, I would like to plan a journey in India.')} target="_blank" rel="noopener" aria-label={`Chat with DV on WhatsApp, ${site.phone}`}><Fragment set:html={waIcon} /></a>
 
   <script>

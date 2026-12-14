@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import TourCard from '../components/TourCard.astro';
+import Faq from '../components/Faq.astro';
+import Enquire from '../components/Enquire.astro';
+import { styles, destinations, destUrl, posts, postUrl } from '../data/content';
+import { tours } from '../data/tours';
+export function getStaticPaths() {
+  return styles.map((s) => ({ params: { style: s.frontmatter.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: (typeof styles)[number] };
+const fm = s.frontmatter;
+const list = tours.filter((t) => t.tags.includes(fm.tag));
+const reads = posts.filter((p) => p.frontmatter.tags.some((g) => fm.tag.startsWith(g) || (g === 'Festivals' && fm.tag === 'Fairs and festivals')));
+const destLinks = destinations.filter((d) => list.some((t) => new RegExp(d.frontmatter.match).test(t.route)));
+const base = Astro.site;
+const url = (p: string) => (base ? new URL(p, base).href : p);
+const listSchema = { '@context': 'https://schema.org', '@type': 'ItemList', name: fm.title, itemListElement: list.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: url(`/journeys/${t.slug}/`), name: t.title })) };
+---
+<Base title={fm.seoTitle} description={fm.description} image={`/photos/${fm.image}`} overlay schema={[listSchema]} md={`/${fm.slug}.md`}>
+  <PageHero image={fm.image} kicker={fm.kicker} title={fm.title} sub={`${list.length} private journeys, each shaped around your dates`} crumbs={[[fm.title, `/${fm.slug}/`]]} />
+  <section class="sec" style="padding-top:clamp(40px,5vw,72px)"><div class="wrap"><article class="prose"><s.Content /></article></div></section>
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="center" style="margin-bottom:44px"><span class="hand">Journeys</span><h2 class="h-lg">{fm.title}: the routes</h2></div>
+    <div class="trips">{list.map((t) => <TourCard t={t} i={tours.indexOf(t)} />)}</div>
+  </div></section>
+  {(destLinks.length > 0 || reads.length > 0) && <section class="sec center" style="padding-top:0"><div class="wrap">
+    <span class="hand">Read more</span><h2 class="h-md">Guides for planning</h2>
+    <div class="chiplinks">{destLinks.map((d) => <a href={destUrl(d.frontmatter.slug)}>{d.frontmatter.title}</a>)}{reads.map((p) => <a href={postUrl(p.frontmatter.slug)}>{p.frontmatter.title}</a>)}</div>
+  </div></section>}
+  <Faq items={fm.faqs} />
+  <Enquire />
+</Base>

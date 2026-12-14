@@ -4,6 +4,7 @@ import TourCard from '../components/TourCard.astro';
 import Enquire from '../components/Enquire.astro';
 import { styles, styleImages, regions, seasons, gallery, faqs, reviews } from '../data/site';
 import { tours } from '../data/tours';
+import { styleForTag, posts, postUrl, niceDate } from '../data/content';
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const back = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
 const words = ['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen','Twenty'];
@@ -18,14 +19,15 @@ const slides: [string, string, string, string][] = [
 ];
 const nFor = (s: string) => tours.filter((t) => t.tags.includes(s)).length;
 const shown = reviews.filter((r) => r.text);
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 ---
-<Base image="/photos/hero.jpg" overlay>
+<Base image="/photos/hero.jpg" overlay md="/index.md" schema={[faqSchema]}>
   <section class="hero" aria-label="Introduction">
     {slides.map(([f, c, d, m], i) => <div class={`sl${i === 0 ? ' on' : ''}`} data-cap={c}><img src={`/photos/${f}`} alt={c} style={`--d:${d};--m:${m}`} fetchpriority={i === 0 ? 'high' : 'low'} decoding="async" /></div>)}
     <div class="in">
       <div>
-        <h2 class="h-xl">India, seen <em>slowly</em>.</h2>
-        <h1>Private photography, wildlife, heritage and festival journeys through India, designed and led by DV over 22 years on the road.</h1>
+        <p class="h-xl" role="presentation">India, seen <em>slowly</em>.</p>
+        <h1>Private photography, wildlife, heritage and cultural tours in India, designed and led by DV, a tour leader with 22 years on the road.</h1>
       </div>
       <div class="cap"><span id="cap">{slides[0][1]}</span><div class="dots" id="dots">{slides.map((_, i) => <button type="button" class={i === 0 ? 'on' : ''} aria-label={`Show photo ${i + 1}`}></button>)}</div></div>
     </div>
@@ -34,7 +36,7 @@ const shown = reviews.filter((r) => r.text);
   <section class="sec center" id="intro"><div class="wrap">
     <span class="hand rv">Private journeys across India</span>
     <p class="statement rv">We plan personal, unhurried journeys for curious travellers: the right season, the right light, and the time to look twice. Every route is built around you, and led by someone who knows the road.</p>
-    <a class="btn rv" href="#about">Meet DV <span class="ar" set:html={arrow} /></a>
+    <a class="btn rv" href="/about/">Meet DV <span class="ar" set:html={arrow} /></a>
     <div class="collage" aria-hidden="true">
       <figure class="a rv"><img src="/photos/thiksey.jpg" alt="" loading="lazy" /></figure>
       <figure class="b rv"><img src="/photos/rajasthan.jpg" alt="" loading="lazy" /></figure>
@@ -45,7 +47,7 @@ const shown = reviews.filter((r) => r.text);
 
   <section class="dark" id="regions" aria-label="Destinations">
     <div class="regions">
-      {regions.map(([name, img, line, slug]) => <a class="reg" href={`/journeys/${slug}/`}><img src={`/photos/${img}`} alt="" loading="lazy" /><span>{name}</span><small>{line}</small></a>)}
+      {regions.map(([name, img, line, slug]) => <a class="reg" href={`/destinations/${slug}/`}><img src={`/photos/${img}`} alt="" loading="lazy" /><span>{name}</span><small>{line}</small></a>)}
     </div>
   </section>
 
@@ -57,7 +59,7 @@ const shown = reviews.filter((r) => r.text);
       <button type="button" role="tab" id="t-season" aria-selected="false" aria-controls="p-season">By season</button>
     </div>
     <ul class="ideas" id="p-style" role="tabpanel" aria-labelledby="t-style">
-      {styles.map(([s]) => <li><a href="#itineraries" data-f={s} data-img={`/photos/${styleImages[s]}`}>{s}<small>{nFor(s)} journeys</small></a></li>)}
+      {styles.map(([s]) => <li><a href={`/${styleForTag(s)?.frontmatter.slug}/`} data-img={`/photos/${styleImages[s]}`}>{s}<small>{nFor(s)} journeys</small></a></li>)}
     </ul>
     <ul class="ideas" id="p-season" role="tabpanel" aria-labelledby="t-season" hidden>
       {seasons.map(([when, what, slug, img]) => <li><a href={`/journeys/${slug}/`} data-img={`/photos/${img}`}>{what}<small>{when}</small></a></li>)}
@@ -76,7 +78,7 @@ const shown = reviews.filter((r) => r.text);
         <div><b>Unhurried by design</b><span>Fewer stops, longer stays and time to let a place settle.</span></div>
         <div><b>Rooted in India</b><span>Local hosts, drivers and guides who have worked together for years.</span></div>
       </div>
-      <a class="btn light" href="#enquire">Plan with DV <span class="ar" set:html={arrow} /></a>
+      <a class="btn light" href="/about/">Meet DV <span class="ar" set:html={arrow} /></a>
     </div>
   </div></section>
 
@@ -109,9 +111,15 @@ const shown = reviews.filter((r) => r.text);
     <div class="arrows"><button type="button" id="prev" aria-label="Previous photographs" set:html={back} /><button type="button" id="next" aria-label="Next photographs" set:html={arrow} /></div>
   </section>
 
+  <section class="sec" id="journal" style="padding-top:0"><div class="wrap">
+    <div class="center" style="margin-bottom:44px"><span class="hand rv">From the journal</span><h2 class="h-lg rv">Guides from the road</h2></div>
+    <div class="cards3">{posts.slice(0, 3).map((p) => <a class="pcard rv" href={postUrl(p.frontmatter.slug)}><figure><img src={`/photos/${p.frontmatter.image}`} alt="" loading="lazy" /></figure><small>{niceDate(p.frontmatter.date)}</small><h3>{p.frontmatter.title}</h3><p>{p.frontmatter.description}</p></a>)}</div>
+    <div class="center" style="margin-top:40px"><a class="btn" href="/journal/">All guides <span class="ar" set:html={arrow} /></a></div>
+  </div></section>
+
   <section class="sec" id="faq" style="background:var(--sand)"><div class="wrap faqgrid">
     <div class="rv"><span class="hand">Good to know</span><h2 class="h-lg">Questions, answered</h2></div>
-    <div class="faq">{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    <div class="faq">{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}<p style="margin-top:24px"><a class="mail" href="/faq/">More questions about travelling in India</a></p></div>
   </div></section>
 
   <Enquire />

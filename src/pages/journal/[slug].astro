@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import TourCard from '../../components/TourCard.astro';
+import Enquire from '../../components/Enquire.astro';
+import { posts, isoDate, niceDate } from '../../data/content';
+import { tours } from '../../data/tours';
+export function getStaticPaths() {
+  return posts.map((p) => ({ params: { slug: p.frontmatter.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: (typeof posts)[number] };
+const fm = p.frontmatter;
+const rel = tours.filter((t) => fm.related.includes(t.slug));
+const words = p.rawContent().split(/\s+/).length;
+const base = Astro.site;
+const url = (x: string) => (base ? new URL(x, base).href : x);
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: fm.title, description: fm.description, image: url(`/photos/${fm.image}`), datePublished: isoDate(fm.date), dateModified: isoDate(fm.date), author: { '@type': 'Person', '@id': url('/about/#dv'), name: 'DV', url: url('/about/') }, publisher: { '@id': url('/#organization') }, mainEntityOfPage: url(`/journal/${fm.slug}/`), wordCount: words, keywords: fm.tags.join(', ') };
+---
+<Base title={fm.title} description={fm.description} image={`/photos/${fm.image}`} overlay type="article" schema={[article]} md={`/journal/${fm.slug}.md`}>
+  <PageHero image={fm.image} kicker="From the journal" title={fm.title} crumbs={[['Journal', '/journal/'], [fm.title, `/journal/${fm.slug}/`]]}>
+    <div class="byline"><span>By <a href="/about/" style="color:inherit">DV</a></span><span>·</span><time datetime={isoDate(fm.date)}>{niceDate(fm.date)}</time><span>·</span><span>{Math.max(3, Math.round(words / 220))} min read</span></div>
+  </PageHero>
+  <section class="sec" style="padding-top:clamp(40px,5vw,72px)"><div class="wrap"><article class="prose"><p.Content /></article></div></section>
+  {rel.length > 0 && <section class="sec" style="background:var(--sand)"><div class="wrap">
+    <div class="center" style="margin-bottom:44px"><span class="hand">Travel it with DV</span><h2 class="h-lg">Related journeys</h2></div>
+    <div class="more">{rel.map((t) => <TourCard t={t} i={tours.indexOf(t)} />)}</div>
+  </div></section>}
+  <Enquire />
+</Base>

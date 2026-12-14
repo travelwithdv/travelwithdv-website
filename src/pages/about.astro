@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Enquire from '../components/Enquire.astro';
+import Faq from '../components/Faq.astro';
+import { site, waLink } from '../data/site';
+import { destinations, destUrl, styles } from '../data/content';
+import { tours } from '../data/tours';
+const base = Astro.site;
+const url = (p: string) => (base ? new URL(p, base).href : p);
+const person = {
+  '@context': 'https://schema.org', '@type': 'Person', '@id': url('/about/#dv'), name: 'DV',
+  jobTitle: 'Founder, tour leader and travel photographer', worksFor: { '@id': url('/#organization') },
+  url: url('/about/'), email: site.email, telephone: site.phone, nationality: { '@type': 'Country', name: 'India' },
+  knowsAbout: ['Photography tours in India', 'Rajasthan', 'Udaipur', 'Ladakh', 'Kerala', 'Varanasi', 'Gujarat', 'Wildlife safaris', 'Indian festivals', 'Heritage travel', 'Cultural and tribal travel'],
+};
+const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@id': url('/about/#dv') }, url: url('/about/') };
+const faqs: [string, string][] = [
+  ['Who is DV?', 'DV is the founder of Travel with DV: a tour leader and travel photographer who has spent more than twenty-two years booking, organising and leading journeys across India.'],
+  ['Does DV lead the journeys personally?', 'DV designs every journey and stays your single point of contact before and during the trip. On some departures DV leads in person; if that matters to you, say so when you enquire.'],
+  ['What kinds of tours does DV specialise in?', 'Photography, wildlife, heritage, cultural and festival journeys across India, from Rajasthan and Udaipur to Ladakh, Kerala, Varanasi, Gujarat and the North East.'],
+  ['How do I contact DV?', `By email at ${site.email}, on WhatsApp at ${site.phone}, or through the enquiry form on this site. Replies come from DV, not a sales desk.`],
+];
+---
+<Base title="About DV: Tour Leader and Travel Photographer in India" description="Meet DV, founder of Travel with DV: a tour leader and travel photographer with 22 years of experience designing and leading private photography, heritage, wildlife and cultural journeys across India." image="/photos/moustache.jpg" schema={[person, profile]} md="/about.md">
+  <PageHero kicker="Meet the founder" title="DV, tour leader and photographer" sub="Twenty-two years of booking, organising and leading journeys across India." crumbs={[['About DV', '/about/']]} />
+
+  <section class="sec" style="padding-top:clamp(32px,4vw,56px)"><div class="wrap about" style="align-items:start">
+    <figure class="rv" style="margin:0;aspect-ratio:4/5;overflow:hidden;background:var(--sand)"><img src="/photos/moustache.jpg" alt="Portrait of a Rajasthani elder, photographed by DV" style="width:100%;height:100%;object-fit:cover" /><figcaption class="muted" style="font-size:13.5px;margin-top:10px">Rajasthan, photographed by DV.</figcaption></figure>
+    <article class="prose" style="margin:0">
+      <p>Travel with DV began with a simple belief: India is best seen slowly, with someone who knows the road.</p>
+      <h2>Twenty-two years on the road</h2>
+      <p>For more than twenty-two years DV has booked, organised, managed and led journeys across India. That is long enough to have learned what no guidebook says: which road floods after the monsoon, which hotel room faces the sunrise, which village welcomes visitors on market day, and when a group simply needs to stay another hour.</p>
+      <p>Over those years DV has built a network of drivers, guides, naturalists and hosts across the country who have worked together for a long time. It is that network, more than any single hotel, that makes a journey run smoothly.</p>
+      <h2>A photographer's eye</h2>
+      <p>DV is also a travel photographer, and every photograph on this website was taken by DV on the road: the Kumbh Mela, Theyyam in North Kerala, the monasteries of Ladakh, the tigers of Ranthambore, the faces of Rajasthan. That is why the journeys are planned around the light, and why photographers of every level feel at home on them.</p>
+      <h2>How DV works</h2>
+      <ul>
+        <li><strong>One accountable person.</strong> From your first message to the final goodbye, you deal with DV directly, on email or WhatsApp.</li>
+        <li><strong>Every route designed personally.</strong> No templates. Each journey starts with your interests, your dates and your pace.</li>
+        <li><strong>Local experts on the ground.</strong> Licensed guides at the major sites, naturalists in the reserves, and specialist guides in tribal regions.</li>
+        <li><strong>Respect first.</strong> For the places and people you visit, and for the ceremonies where cameras are not welcome.</li>
+      </ul>
+      <h2>Where DV travels</h2>
+      <p>DV's journeys cover the whole country, with particular depth in {destinations.map((d, i) => <><a href={destUrl(d.frontmatter.slug)}>{d.frontmatter.title}</a>{i < destinations.length - 2 ? ', ' : i === destinations.length - 2 ? ' and ' : ''}</>)}. There are currently <a href="/journeys/">{tours.length} detailed itineraries</a> across {styles.map((s, i) => <><a href={`/${s.frontmatter.slug}/`}>{s.frontmatter.tag.toLowerCase()}</a>{i < styles.length - 2 ? ', ' : i === styles.length - 2 ? ' and ' : ''}</>)} travel.</p>
+      <h2>Talk to DV</h2>
+      <p>Write to <a href={`mailto:${site.email}`}>{site.email}</a> or message on <a href={waLink('Hello DV, I would like to plan a journey in India.')} target="_blank" rel="noopener">WhatsApp {site.phone}</a>. Tell DV where India is calling you, and a route will follow.</p>
+    </article>
+  </div></section>
+  <Faq items={faqs} title="About DV" kicker="In brief" />
+  <Enquire />
+</Base>

@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import TourCard from '../../components/TourCard.astro';
+import Faq from '../../components/Faq.astro';
+import Enquire from '../../components/Enquire.astro';
+import { destinations, posts, postUrl } from '../../data/content';
+import { tours } from '../../data/tours';
+export function getStaticPaths() {
+  return destinations.map((d) => ({ params: { slug: d.frontmatter.slug }, props: { d } }));
+}
+const { d } = Astro.props as { d: (typeof destinations)[number] };
+const fm = d.frontmatter;
+const re = new RegExp(fm.match);
+const list = tours.filter((t) => re.test(t.route));
+const reads = posts.filter((p) => p.frontmatter.related.some((s) => list.some((t) => t.slug === s)));
+const base = Astro.site;
+const url = (p: string) => (base ? new URL(p, base).href : p);
+const place = { '@context': 'https://schema.org', '@type': 'TouristDestination', name: fm.title, description: fm.description, url: url(`/destinations/${fm.slug}/`), image: url(`/photos/${fm.image}`), containedInPlace: { '@type': 'Country', name: 'India' } };
+---
+<Base title={fm.seoTitle} description={fm.description} image={`/photos/${fm.image}`} overlay schema={[place]} md={`/destinations/${fm.slug}.md`}>
+  <PageHero image={fm.image} kicker={fm.kicker} title={fm.title} sub={`Travel guide and private journeys`} crumbs={[['Destinations', '/destinations/'], [fm.title, `/destinations/${fm.slug}/`]]} />
+  <div class="facts-row" style="margin-top:28px"><div><b>Best time to visit</b><span>{fm.bestTime}</span></div></div>
+  <section class="sec" style="padding-top:clamp(40px,5vw,72px)"><div class="wrap"><article class="prose"><d.Content /></article></div></section>
+  {list.length > 0 && <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="center" style="margin-bottom:44px"><span class="hand">Journeys</span><h2 class="h-lg">Journeys that include {fm.title}</h2></div>
+    <div class="trips">{list.map((t) => <TourCard t={t} i={tours.indexOf(t)} />)}</div>
+  </div></section>}
+  {reads.length > 0 && <section class="sec center" style="padding-top:0"><div class="wrap"><span class="hand">From the journal</span><div class="chiplinks">{reads.map((p) => <a href={postUrl(p.frontmatter.slug)}>{p.frontmatter.title}</a>)}</div></div></section>}
+  <Faq items={fm.faqs} title={`${fm.title}: questions, answered`} />
+  <Enquire />
+</Base>

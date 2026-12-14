@@ -2,8 +2,10 @@
 import Base from '../../layouts/Base.astro';
 import TourCard from '../../components/TourCard.astro';
 import Enquire from '../../components/Enquire.astro';
-import { tours, ends, type Tour } from '../../data/tours';
-import { focusOf } from '../../data/site';
+import Faq from '../../components/Faq.astro';
+import { tours, ends, stopsOf, tourFaqs, type Tour } from '../../data/tours';
+import { focusOf, waLink } from '../../data/site';
+import { styleForTag, destinations, destUrl, posts, postUrl } from '../../data/content';
 export function getStaticPaths() {
   return tours.map((t) => ({ params: { slug: t.slug }, props: { t } }));
 }
@@ -12,9 +14,22 @@ const others = tours.filter((o) => o.slug !== t.slug && o.tags.some((g) => t.tag
 const idx = (o: Tour) => tours.indexOf(o);
 const pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-6-5.3-6-11a6 6 0 0 1 12 0c0 5.7-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg>';
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-const stops = t.route.split(/, | and /).length;
+const stops = stopsOf(t);
+const faqs = tourFaqs(t);
+const styleLinks = t.tags.map(styleForTag).filter(Boolean);
+const destLinks = destinations.filter((d) => new RegExp(d.frontmatter.match).test(t.route));
+const reads = posts.filter((p) => p.frontmatter.related?.includes(t.slug));
+const base = Astro.site;
+const url = (p: string) => (base ? new URL(p, base).href : p);
+const trip = {
+  '@context': 'https://schema.org', '@type': 'TouristTrip', name: t.title,
+  description: t.intro.join(' '), url: url(`/journeys/${t.slug}/`), image: t.image ? url(`/photos/${t.image}`) : undefined,
+  touristType: t.tags, provider: { '@id': url('/#organization') },
+  itinerary: { '@type': 'ItemList', numberOfItems: t.itinerary.length, itemListElement: t.itinerary.map(([d, place, text], i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'TouristAttraction', name: `Day ${d}: ${place}`, description: text } })) },
+};
+const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Journeys', '/journeys/'], [t.title, `/journeys/${t.slug}/`]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: url(u) })) };
 ---
-<Base title={t.title} description={`${t.days}-day journey: ${t.route}. ${t.intro[0]}`} image={t.image ? `/photos/${t.image}` : undefined} overlay>
+<Base title={`${t.title}, ${t.days}-Day Private Tour`} description={`${t.days}-day private journey from ${ends(t).replace(' to ', ' to ')} via ${stops.slice(1, 4).join(', ')}. Day-by-day itinerary, best time to go and FAQs. ${t.intro[0]}`} image={t.image ? `/photos/${t.image}` : undefined} overlay schema={[trip, crumbs]} md={`/journeys/${t.slug}.md`}>
   <section class="thero">
     {t.image && <img src={`/photos/${t.image}`} style={`--m:${focusOf(t.image)}`} alt="" fetchpriority="high" data-fallback />}
     <div class="in">
@@ -25,7 +40,7 @@ const stops = t.route.split(/, | and /).length;
     </div>
   </section>
 
-  <div class="wrap"><p class="crumb"><a href="/">Home</a> / <a href="/#itineraries">Journeys</a> / {t.title}</p></div>
+  <div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/journeys/">Journeys</a> / <span>{t.title}</span></nav></div>
 
   <section class="sec" style="padding-top:clamp(48px,6vw,80px)"><div class="wrap">
     <div class="center"><span class="hand rv">The journey</span></div>
@@ -33,22 +48,45 @@ const stops = t.route.split(/, | and /).length;
     <div class="intro2 rv">{t.intro.slice(1).map((p) => <p>{p}</p>)}</div>
   </div></section>
 
-  <section class="sec" style="padding-top:0"><div class="wrap tgrid">
+  <div class="facts-row rv">
+    <div><b>Length</b><span>{t.days} days, {stops.length} places</span></div>
+    <div><b>Best time</b><span>{t.bestTime.split('. ')[0].replace(/\.$/, '')}.</span></div>
+    <div><b>Style</b><span>{t.tags.join(', ')}</span></div>
+    <div><b>Price</b><span>On request, quoted for your dates</span></div>
+  </div>
+
+  <section class="sec"><div class="wrap tgrid">
     <div>
       <span class="hand">Day by day</span>
       <h2 class="h-md">Your route, at a glance</h2>
       <ol class="days">
-        {t.itinerary.map(([d, place, text]) => <li class="rv"><span class="n"><small>Day</small>{d}</span><div><b>{place}</b><p>{text}</p></div></li>)}
+        {t.itinerary.map(([d, place, text]) => <li class="rv"><span class="n"><small>Day</small>{d}</span><div><h3 class="dayh">{place}</h3><p>{text}</p></div></li>)}
       </ol>
+      <p class="muted" style="margin-top:28px">Route: {t.route}. Every journey is private, so the order, pace and length can all be changed.</p>
     </div>
     <aside class="side">
       <span class="price">Price on request</span>
       <small>Quoted for your dates, group size and choice of stays.</small>
-      <div class="facts"><div><b>{t.days}</b><span>days</span></div><div><b>{stops}</b><span>places</span></div></div>
+      <div class="facts"><div><b>{t.days}</b><span>days</span></div><div><b>{stops.length}</b><span>places</span></div></div>
       <h3>Usually included</h3>
       <ul>{t.includes.map((x) => <li>{x}</li>)}</ul>
+      <h3>When to go</h3>
+      <p style="font-size:15.5px">{t.bestTime}</p>
       <a class="btn solid" href="#enquire">Plan this journey <span class="ar" set:html={arrow} /></a>
+      <p style="margin:14px 0 0"><a class="mail" href={waLink(`Hello DV, I am interested in the ${t.title} journey.`)} target="_blank" rel="noopener">Or ask on WhatsApp</a></p>
     </aside>
+  </div></section>
+
+  <Faq items={faqs} title={`About the ${t.title} journey`} />
+
+  <section class="sec center"><div class="wrap">
+    <span class="hand">Explore further</span>
+    <h2 class="h-md">Related guides</h2>
+    <div class="chiplinks">
+      {styleLinks.map((s) => <a href={`/${s!.frontmatter.slug}/`}>{s!.frontmatter.title}</a>)}
+      {destLinks.map((d) => <a href={destUrl(d.frontmatter.slug)}>{d.frontmatter.title} travel guide</a>)}
+      {reads.map((p) => <a href={postUrl(p.frontmatter.slug)}>{p.frontmatter.title}</a>)}
+    </div>
   </div></section>
 
   {others.length > 0 && <section class="sec" style="background:var(--sand)"><div class="wrap">

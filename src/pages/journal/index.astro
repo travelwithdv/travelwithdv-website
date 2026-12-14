@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { posts, postUrl, niceDate } from '../../data/content';
+---
+<Base title="Journal: India Travel and Photography Guides" description="Practical, honest guides to travelling and photographing India: when to go, tiger safaris, Theyyam, Varanasi, Ladakh and how to choose a tour leader. Written by DV." md="/journal.md">
+  <PageHero kicker="Stories and guides" title="Journal" sub="Practical guides to travelling and photographing India, from the road." crumbs={[['Journal', '/journal/']]} />
+  <section class="sec" style="padding-top:24px"><div class="wrap cards3">
+    {posts.map((p) => <a class="pcard rv" href={postUrl(p.frontmatter.slug)}><figure><img src={`/photos/${p.frontmatter.image}`} alt="" loading="lazy" /></figure><small>{niceDate(p.frontmatter.date)}</small><h3>{p.frontmatter.title}</h3><p>{p.frontmatter.description}</p></a>)}
+  </div></section>
+</Base>

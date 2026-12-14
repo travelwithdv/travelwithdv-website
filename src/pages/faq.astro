@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Enquire from '../components/Enquire.astro';
+import { faqGroups, allFaqs } from '../data/faqs';
+const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: allFaqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+---
+<Base title="India Travel FAQ: Planning, Visas, Safety and Photography" description="Answers for travellers from around the world planning a private journey in India: booking, prices, visas, safety, health, packing, photography and the best time to visit." schema={[schema]} md="/faq.md">
+  <PageHero kicker="Good to know" title="Questions, answered" sub="Everything travellers usually ask before a journey to India. If yours isn't here, ask DV directly." crumbs={[['Questions', '/faq/']]} />
+  {faqGroups.map((g, i) => <section class="sec" style={i % 2 ? 'background:var(--sand)' : 'padding-top:clamp(32px,4vw,56px)'}><div class="wrap faqgrid">
+    <div><h2 class="h-md">{g.title}</h2></div>
+    <div class="faq">{g.items.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+  </div></section>)}
+  <Enquire />
+</Base>

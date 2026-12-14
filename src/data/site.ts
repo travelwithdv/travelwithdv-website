@@ -39,13 +39,13 @@ export const styleImages: Record<string, string> = {
   Photography: 'kumbh.jpg', Wildlife: 'tiger.jpg', Heritage: 'thiksey.jpg', Culture: 'gavri.jpg', 'Fairs and festivals': 'gujarat-fair.jpg',
 };
 
-// [name, photo, line, journey slug]
+// [name, photo, line, destination slug]
 export const regions: [string, string, string, string][] = [
-  ['Rajasthan', 'camel-sunset.jpg', 'Desert forts, camel fairs and tiger country.', 'private-rajasthan-tiger-country'],
-  ['Ladakh', 'pangong.jpg', 'High passes, monasteries and lakes the colour of sky.', 'spiti-valley-ladakh-kashmir'],
-  ['Kerala', 'elephant.jpg', 'Temple festivals, Theyyam nights and slow backwaters.', 'south-india-theyyam-elephant-festival'],
-  ['Varanasi', 'aarti.jpg', 'Lamps on the river and dawn on the ghats.', 'kolkata-varanasi-nagaland'],
-  ['Gujarat', 'rann.jpg', 'Salt flats, step wells and tribal fairs.', 'gujarat-baneshwar-fair'],
+  ['Rajasthan', 'camel-sunset.jpg', 'Desert forts, camel fairs and tiger country.', 'rajasthan'],
+  ['Ladakh', 'pangong.jpg', 'High passes, monasteries and lakes the colour of sky.', 'ladakh'],
+  ['Kerala', 'elephant.jpg', 'Temple festivals, Theyyam nights and slow backwaters.', 'kerala'],
+  ['Varanasi', 'aarti.jpg', 'Lamps on the river and dawn on the ghats.', 'varanasi'],
+  ['Gujarat', 'rann.jpg', 'Salt flats, step wells and tribal fairs.', 'gujarat'],
 ];
 
 // [when, what, journey slug, photo]
@@ -72,3 +72,24 @@ export const focus: Record<string, string> = {
 };
 export const focusOf = (f: string) => focus[f] ?? '50% 50%';
 export const waLink = (text = '') => `https://wa.me/${site.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
+
+/** Organisation and founder, shared across every page. Only facts confirmed by DV belong here. */
+export const org = (base?: URL) => {
+  const u = (p: string) => (base ? new URL(p, base).href : p);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'TravelAgency',
+    '@id': u('/#organization'),
+    name: site.name,
+    url: u('/'),
+    logo: u('/favicon.svg'),
+    image: u('/photos/hero.jpg'),
+    description: site.description,
+    email: site.email,
+    telephone: site.phone,
+    areaServed: { '@type': 'Country', name: 'India' },
+    knowsAbout: ['Photography tours in India', 'Wildlife and tiger safaris', 'Heritage tours of Rajasthan', 'Cultural and tribal tours', 'Indian fairs and festivals'],
+    founder: { '@type': 'Person', '@id': u('/about/#dv'), name: 'DV', jobTitle: 'Founder, tour leader and travel photographer', url: u('/about/') },
+    contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: site.email, telephone: site.phone, availableLanguage: ['English'] },
+  };
+};
