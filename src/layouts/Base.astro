@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
-import { site, waLink, org } from '../data/site';
-import { waIcon } from '../components/wa-icon';
+import { site, waLink, org, founder } from '../data/site';
+import { waIcon, igIcon, fbIcon } from '../components/wa-icon';
 interface Props { title?: string; description?: string; image?: string; overlay?: boolean; type?: 'website' | 'article'; schema?: object[]; md?: string }
 const { title, description = site.description, image = '/photos/hero.jpg', overlay = false, type = 'website', schema = [], md } = Astro.props;
 const suffix = ` | ${site.name}`;
@@ -44,6 +44,7 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     <a class="wordmark" href="/">Travel with DV</a>
     <div class="hright">
       <a class="txt" href="/journeys/">Journeys</a>
+      <a class="ig" href={founder.instagram} target="_blank" rel="noopener me" aria-label="DV on Instagram" title="Follow DV on Instagram"><Fragment set:html={igIcon} /></a>
       <a class="btn plain" href="/contact/">Plan a journey</a>
     </div>
   </div></header>
@@ -63,6 +64,7 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
         <b>Travel styles</b><a href="/photography-tours-india/">Photography</a><a href="/wildlife-tours-india/">Wildlife</a><a href="/heritage-tours-india/">Heritage</a><a href="/cultural-tours-india/">Culture</a><a href="/festival-tours-india/">Fairs and festivals</a>
         <b>Write to DV</b><a href={`mailto:${site.email}`}>{site.email}</a>
         <b>WhatsApp</b><a href={waLink('Hello DV, I would like to plan a journey in India.')} target="_blank" rel="noopener">{site.phone}</a>
+        <b>Follow DV</b><a href={founder.instagram} target="_blank" rel="noopener me">Instagram</a><a href={founder.facebook} target="_blank" rel="noopener me">Facebook</a>
         <b>Good to know</b><a href="/faq/">Questions, answered</a>
       </div>
     </nav>
@@ -78,9 +80,11 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
       <div><b>Destinations</b><a href="/destinations/rajasthan/">Rajasthan</a><a href="/destinations/udaipur/">Udaipur</a><a href="/destinations/ladakh/">Ladakh and Spiti</a><a href="/destinations/kerala/">Kerala and the South</a><a href="/destinations/varanasi/">Varanasi</a><a href="/destinations/gujarat/">Gujarat</a></div>
       <div><b>About</b><a href="/about/">Meet DV</a><a href="/journal/">Journal</a><a href="/faq/">Questions</a><a href="/contact/">Contact</a><a href={`mailto:${site.email}`}>{site.email}</a><a href={waLink('Hello DV, I would like to plan a journey in India.')} target="_blank" rel="noopener">WhatsApp {site.phone}</a></div>
     </div>
+    <div class="social"><a href={founder.instagram} target="_blank" rel="noopener me"><Fragment set:html={igIcon} />Instagram</a><a href={founder.facebook} target="_blank" rel="noopener me"><Fragment set:html={fbIcon} />Facebook</a><a href={waLink('Hello DV, I would like to plan a journey in India.')} target="_blank" rel="noopener"><Fragment set:html={waIcon} />WhatsApp</a></div>
     <div class="fbot"><span>© {new Date().getFullYear()} Travel with DV. All photographs by DV.</span><span>Prices on request</span></div>
   </div></footer>
-  <div class="mcta"><a href="/contact/">Plan your journey <span class="ar" set:html={arrow} /></a><a class="wa" href={waLink('Hello DV, I would like to plan a journey in India.')} target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><Fragment set:html={waIcon} />WhatsApp</a></div>
+  <div class="mcta"><a href="/contact/">Plan your journey <span class="ar" set:html={arrow} /></a><a class="wa" href={waLink('Hello DV, I would like to plan a journey in India.')} target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><Fragment set:html={waIcon} />WhatsApp</a><a class="igm" href={founder.instagram} target="_blank" rel="noopener me" aria-label="DV on Instagram"><Fragment set:html={igIcon} /></a></div>
+  <a class="igfloat" href={founder.instagram} target="_blank" rel="noopener me" aria-label="Follow DV on Instagram"><Fragment set:html={igIcon} /></a>
   <a class="wafloat" href={waLink('Hello DV, I would like to plan a journey in India.')} target="_blank" rel="noopener" aria-label={`Chat with DV on WhatsApp, ${site.phone}`}><Fragment set:html={waIcon} /></a>
 
   <script>

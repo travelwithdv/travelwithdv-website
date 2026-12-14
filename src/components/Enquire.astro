@@ -1,5 +1,5 @@
 ---
-import { site, styles, waLink } from '../data/site';
+import { site, styles, waLink, founder } from '../data/site';
 import { waIcon } from './wa-icon';
 import { tours } from '../data/tours';
 interface Props { route?: string }
@@ -9,7 +9,7 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 <section class="sec cta" id="enquire"><div class="wrap">
   <span class="hand">Choose your journey</span>
   <h2 class="h-lg">Where will India take you?</h2>
-  <p class="muted" style="max-width:36em;margin:22px auto 0">Share a few details and DV will reply personally with ideas, a draft route and a quote. Or write directly to <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>, or message DV on <a class="mail" href={waLink(route ? `Hello DV, I am interested in ${route}.` : 'Hello DV, I would like to plan a journey in India.')} target="_blank" rel="noopener">WhatsApp {site.phone}</a>.</p>
+  <p class="muted" style="max-width:36em;margin:22px auto 0">Share a few details and DV will reply personally with ideas, a draft route and a quote. Or write directly to <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>, or message DV on <a class="mail" href={waLink(route ? `Hello DV, I am interested in ${route}.` : 'Hello DV, I would like to plan a journey in India.')} target="_blank" rel="noopener">WhatsApp {site.phone}</a>. See where DV has been lately on <a class="mail" href={founder.instagram} target="_blank" rel="noopener me">Instagram</a>.</p>
   <form class="form" id="form" data-email={site.email} data-wa={site.whatsapp}>
     <label>Your name<input id="f-name" required autocomplete="name" /></label>
     <label>Email<input id="f-email" type="email" required autocomplete="email" /></label>

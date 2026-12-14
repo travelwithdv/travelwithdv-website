@@ -2,13 +2,13 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Enquire from '../components/Enquire.astro';
-import { site, waLink } from '../data/site';
+import { site, waLink, founder } from '../data/site';
 const base = Astro.site;
 const schema = { '@context': 'https://schema.org', '@type': 'ContactPage', url: base ? new URL('/contact/', base).href : '/contact/', about: { '@id': base ? new URL('/#organization', base).href : '/#organization' } };
 ---
 <Base title="Contact DV: Plan a Private Journey in India" description={`Plan a private photography, heritage, wildlife or cultural journey in India with DV. Email ${site.email} or WhatsApp ${site.phone}.`} schema={[schema]} md="/contact.md">
   <PageHero kicker="Let's start planning" title="Plan your journey" sub="Tell DV a little about your trip. You will get a personal reply with ideas, a draft route and a quote." crumbs={[['Contact', '/contact/']]}>
-    <div class="chiplinks"><a href={`mailto:${site.email}`}>{site.email}</a><a href={waLink('Hello DV, I would like to plan a journey in India.')} target="_blank" rel="noopener">WhatsApp {site.phone}</a></div>
+    <div class="chiplinks"><a href={`mailto:${site.email}`}>{site.email}</a><a href={waLink('Hello DV, I would like to plan a journey in India.')} target="_blank" rel="noopener">WhatsApp {site.phone}</a><a href={founder.instagram} target="_blank" rel="noopener me">Instagram</a><a href={founder.facebook} target="_blank" rel="noopener me">Facebook</a></div>
   </PageHero>
   <Enquire />
 </Base>

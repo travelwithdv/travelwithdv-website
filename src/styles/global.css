@@ -204,10 +204,16 @@ em{font-style:italic}
 /* sticky mobile CTA + WhatsApp */
 .mcta{display:none}
 .wafloat{position:fixed;right:24px;bottom:24px;z-index:35;width:58px;height:58px;border-radius:50%;background:#157A43;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -12px rgba(0,0,0,.45);transition:transform .2s}
-.wafloat:hover{transform:scale(1.06)}.wafloat svg{width:30px;height:30px}
-@media(max-width:760px){.wafloat{display:none}.mcta{display:flex;position:fixed;inset:auto 0 0;z-index:35;background:var(--sindoor);padding-bottom:env(safe-area-inset-bottom)}
+.wafloat:hover{transform:scale(1.06)}
+.igfloat{position:fixed;right:31px;bottom:94px;z-index:35;width:44px;height:44px;border-radius:50%;background:linear-gradient(45deg,#F5A524,#E1306C 50%,#833AB4);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(0,0,0,.45);transition:transform .2s}
+.igfloat:hover{transform:scale(1.08)}.igfloat svg{width:22px;height:22px}
+.hright a.ig{display:grid;place-items:center;width:34px;height:34px}.hright a.ig svg{width:20px;height:20px}
+.ftr .social{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.ftr .social a{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid currentColor;border-radius:999px;text-decoration:none;font-size:14px;opacity:.9}
+.ftr .social a:hover{opacity:1}.ftr .social svg{width:18px;height:18px}.wafloat svg{width:30px;height:30px}
+@media(max-width:760px){.wafloat,.igfloat{display:none}.mcta{display:flex;position:fixed;inset:auto 0 0;z-index:35;background:var(--sindoor);padding-bottom:env(safe-area-inset-bottom)}
 .mcta a{flex:1;display:flex;justify-content:center;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:15px;min-height:54px}
-.mcta a.wa{flex:0 0 auto;padding:0 18px;background:#157A43;gap:8px}.mcta a.wa svg{width:20px;height:20px}
+.mcta a.wa{flex:0 0 auto;padding:0 18px;background:#157A43;gap:8px}.mcta a.igm{flex:0 0 54px;background:linear-gradient(45deg,#F5A524,#E1306C 50%,#833AB4)}.mcta a.igm svg{width:22px;height:22px}.mcta a.wa svg{width:20px;height:20px}
 .mcta .ar{display:grid;place-items:center;width:28px;height:28px;border:1px solid #ffffffa6;border-radius:50%}.mcta .ar svg{width:12px;height:12px}body{padding-bottom:54px}}
 
 /* journey page */
@@ -280,3 +286,4 @@ em{font-style:italic}
 .chiplinks a:hover{border-color:var(--sindoor);color:var(--sindoor)}
 .byline{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;color:#ffffffd9;font-size:14.5px}
 .phero .byline{color:var(--muted)}
+.ftr .fgrid a{overflow-wrap:anywhere}
