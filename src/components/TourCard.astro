@@ -1,13 +1,14 @@
 ---
 import type { Tour } from '../data/tours';
 import { ends } from '../data/tours';
+import { focusOf } from '../data/site';
 interface Props { t: Tour; i: number; eager?: boolean }
 const { t, i, eager = false } = Astro.props;
 const pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-6-5.3-6-11a6 6 0 0 1 12 0c0 5.7-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg>';
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 ---
 <article class="trip rv" data-i={i} data-tags={t.tags.join('|')} data-text={`${t.title} ${t.route} ${t.tags.join(' ')}`.toLowerCase()}>
-  {t.image && <img src={`/photos/${t.image}`} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" data-fallback />}
+  {t.image && <img src={`/photos/${t.image}`} style={`--m:${focusOf(t.image)}`} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" data-fallback />}
   <span class="loc"><Fragment set:html={pin} />{ends(t)}</span>
   <h3>{t.title}</h3>
   <span class="meta">{t.days} days · {t.tags[0]} · Price on request</span>

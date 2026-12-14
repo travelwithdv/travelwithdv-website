@@ -1,5 +1,6 @@
 ---
-import { site, styles } from '../data/site';
+import { site, styles, waLink } from '../data/site';
+import { waIcon } from './wa-icon';
 import { tours } from '../data/tours';
 interface Props { route?: string }
 const { route = '' } = Astro.props;
@@ -8,8 +9,8 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 <section class="sec cta" id="enquire"><div class="wrap">
   <span class="hand">Choose your journey</span>
   <h2 class="h-lg">Where will India take you?</h2>
-  <p class="muted" style="max-width:36em;margin:22px auto 0">Share a few details and DV will reply personally with ideas, a draft route and a quote. Or write directly to <a class="mail" href={`mailto:${site.email}`}>{site.email}</a></p>
-  <form class="form" id="form" data-email={site.email}>
+  <p class="muted" style="max-width:36em;margin:22px auto 0">Share a few details and DV will reply personally with ideas, a draft route and a quote. Or write directly to <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>, or message DV on <a class="mail" href={waLink(route ? `Hello DV, I am interested in ${route}.` : 'Hello DV, I would like to plan a journey in India.')} target="_blank" rel="noopener">WhatsApp {site.phone}</a>.</p>
+  <form class="form" id="form" data-email={site.email} data-wa={site.whatsapp}>
     <label>Your name<input id="f-name" required autocomplete="name" /></label>
     <label>Email<input id="f-email" type="email" required autocomplete="email" /></label>
     <label>Journey of interest<select id="f-route">
@@ -20,7 +21,7 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     <label>Rough dates<input id="f-dates" placeholder="e.g. November 2027, two weeks" /></label>
     <label>Main interest<select id="f-style"><option value="">A mix</option>{styles.map(([s]) => <option>{s}</option>)}</select></label>
     <label class="full">Anything else<textarea id="f-msg" placeholder="Pace, places you'd love to see, budget, special occasions"></textarea></label>
-    <div class="full send"><button class="btn solid" type="submit">Let's start planning <span class="ar" set:html={arrow} /></button></div>
+    <div class="full send"><button class="btn solid" type="submit" value="email">Send by email <span class="ar" set:html={arrow} /></button><button class="btn wabtn" type="submit" value="wa"><Fragment set:html={waIcon} />Send on WhatsApp</button></div>
     <div class="out" id="out" role="status"></div>
   </form>
 </div></section>
@@ -30,7 +31,9 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const to = form.dataset.email!;
+    const viaWa = ((e as SubmitEvent).submitter as HTMLButtonElement | null)?.value === 'wa';
     const body = `Name: ${v('f-name')}\nEmail: ${v('f-email')}\nJourney: ${v('f-route') || 'Not sure yet'}\nTravellers: ${v('f-people')}\nDates: ${v('f-dates')}\nInterest: ${v('f-style') || 'A mix'}\n\n${v('f-msg')}`;
+    if (viaWa) { window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent('Hello DV, a journey enquiry:\n\n' + body)}`, '_blank', 'noopener'); return; }
     const href = `mailto:${to}?subject=${encodeURIComponent('Journey enquiry from ' + v('f-name'))}&body=${encodeURIComponent(body)}`;
     const out = document.getElementById('out')!;
     out.replaceChildren();

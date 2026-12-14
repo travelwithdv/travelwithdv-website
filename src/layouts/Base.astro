@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-import { site } from '../data/site';
+import { site, waLink } from '../data/site';
+import { waIcon } from '../components/wa-icon';
 interface Props { title?: string; description?: string; image?: string; overlay?: boolean }
 const { title, description = site.description, image, overlay = false } = Astro.props;
 const full = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline}`;
@@ -25,7 +26,7 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Hanken+Grotesk:wght@400;500&family=La+Belle+Aurore&display=swap" rel="stylesheet" />
   <script is:inline>document.documentElement.classList.add('js')</script>
-  <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'TravelAgency', name: site.name, email: site.email, description: site.description, areaServed: 'India', ...(Astro.site ? { url: Astro.site.href } : {}) })} />
+  <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'TravelAgency', name: site.name, email: site.email, telephone: site.phone, description: site.description, areaServed: 'India', ...(Astro.site ? { url: Astro.site.href } : {}) })} />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -51,6 +52,7 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
       </div>
       <div class="small">
         <b>Write to DV</b><a href={`mailto:${site.email}`}>{site.email}</a>
+        <b>WhatsApp</b><a href={waLink('Hello DV, I would like to plan a journey in India.')} target="_blank" rel="noopener">{site.phone}</a>
         <b>Good to know</b><a href="/#faq">Questions, answered</a>
       </div>
     </nav>
@@ -64,11 +66,12 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
       <div><p>Private journeys through India, shaped by 22 years on the road.</p></div>
       <div><b>Explore</b><a href="/#regions">Destinations</a><a href="/#itineraries">Journeys</a><a href="/#ideas">Ways to travel</a></div>
       <div><b>About</b><a href="/#about">Meet DV</a><a href="/#gallery">Photographs</a><a href="/#faq">Questions</a></div>
-      <div><b>Contact</b><a href={`mailto:${site.email}`}>{site.email}</a><a href="/#enquire">Plan a journey</a></div>
+      <div><b>Contact</b><a href={`mailto:${site.email}`}>{site.email}</a><a href={waLink('Hello DV, I would like to plan a journey in India.')} target="_blank" rel="noopener">WhatsApp {site.phone}</a><a href="/#enquire">Plan a journey</a></div>
     </div>
     <div class="fbot"><span>© {new Date().getFullYear()} Travel with DV. All photographs by DV.</span><span>Prices on request</span></div>
   </div></footer>
-  <a class="mcta" href="/#enquire">Plan your journey <span class="ar" set:html={arrow} /></a>
+  <div class="mcta"><a href="/#enquire">Plan your journey <span class="ar" set:html={arrow} /></a><a class="wa" href={waLink('Hello DV, I would like to plan a journey in India.')} target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><Fragment set:html={waIcon} />WhatsApp</a></div>
+  <a class="wafloat" href={waLink('Hello DV, I would like to plan a journey in India.')} target="_blank" rel="noopener" aria-label={`Chat with DV on WhatsApp, ${site.phone}`}><Fragment set:html={waIcon} /></a>
 
   <script>
     const menu = document.getElementById('menu')!;

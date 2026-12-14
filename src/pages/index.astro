@@ -8,13 +8,20 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const back = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
 const words = ['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen','Twenty'];
 const count = words[tours.length] ?? String(tours.length);
-const slides: [string, string][] = [['hero.jpg', 'Sunrise on the Ganges, Varanasi'], ['ladakh.jpg', 'Above the Indus valley, Ladakh'], ['theyyam.jpg', 'Theyyam, North Kerala'], ['tiger.jpg', 'Ranthambore'], ['aarti.jpg', 'Evening aarti, Varanasi']];
+// [photo, caption, focus on wide screens, focus on phones]
+const slides: [string, string, string, string][] = [
+  ['hero.jpg', 'Sunrise on the Ganges, Varanasi', '50% 50%', '34% 50%'],
+  ['ladakh.jpg', 'Above the Indus valley, Ladakh', '50% 50%', '58% 50%'],
+  ['theyyam.jpg', 'Theyyam, North Kerala', '50% 35%', '50% 30%'],
+  ['tiger.jpg', 'Tiger at a waterhole, Ranthambore', '50% 50%', '76% 50%'],
+  ['aarti.jpg', 'Evening aarti, Varanasi', '50% 40%', '74% 40%'],
+];
 const nFor = (s: string) => tours.filter((t) => t.tags.includes(s)).length;
 const shown = reviews.filter((r) => r.text);
 ---
 <Base image="/photos/hero.jpg" overlay>
   <section class="hero" aria-label="Introduction">
-    {slides.map(([f, c], i) => <div class={`sl${i === 0 ? ' on' : ''}`} style={i === 0 ? `background-image:url(/photos/${f})` : undefined} data-src={`/photos/${f}`} data-cap={c}></div>)}
+    {slides.map(([f, c, d, m], i) => <div class={`sl${i === 0 ? ' on' : ''}`} data-cap={c}><img src={`/photos/${f}`} alt={c} style={`--d:${d};--m:${m}`} fetchpriority={i === 0 ? 'high' : 'low'} decoding="async" /></div>)}
     <div class="in">
       <div>
         <h2 class="h-xl">India, seen <em>slowly</em>.</h2>
@@ -112,18 +119,22 @@ const shown = reviews.filter((r) => r.text);
 
 <script>
   const $ = (id: string) => document.getElementById(id)!;
-  // hero slideshow (preloads each photo before showing it)
+  // hero slideshow
   const sl = [...document.querySelectorAll<HTMLElement>('.hero .sl')];
   const dots = [...document.querySelectorAll<HTMLButtonElement>('#dots button')];
   let si = 0;
+  const ready = (i: number) => { const im = sl[i].querySelector('img')!; return im.complete && im.naturalWidth > 0; };
   const show = (i: number) => {
-    const d = sl[i];
-    const go = () => { sl.forEach((x) => x.classList.remove('on')); dots.forEach((x) => x.classList.remove('on')); d.classList.add('on'); dots[i].classList.add('on'); $('cap').textContent = d.dataset.cap!; si = i; };
-    if (d.style.backgroundImage) return go();
-    const im = new Image(); im.onload = () => { d.style.backgroundImage = `url(${d.dataset.src})`; go(); }; im.src = d.dataset.src!;
+    sl.forEach((x, k) => x.classList.toggle('on', k === i)); dots.forEach((x, k) => x.classList.toggle('on', k === i));
+    $('cap').textContent = sl[i].dataset.cap!; si = i;
   };
   dots.forEach((b, i) => b.addEventListener('click', () => show(i)));
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (!document.hidden) show((si + 1) % sl.length); }, 6500);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
+    if (document.hidden) return;
+    let n = (si + 1) % sl.length; let tries = 0;
+    while (!ready(n) && tries++ < sl.length) n = (n + 1) % sl.length;
+    if (n !== si) show(n);
+  }, 6500);
 
   // ideas tabs + image peek
   const tabs = [$('t-style'), $('t-season')];

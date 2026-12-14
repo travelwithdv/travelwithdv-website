@@ -1,6 +1,8 @@
 export const site = {
   name: 'Travel with DV',
-  email: 'dv.jagat@gmail.com',
+  email: 'travelwithdv@gmail.com',
+  whatsapp: '919982007779',
+  phone: '+91 99820 07779',
   tagline: 'Journeys through India, shaped by 22 years on the road',
   description: 'Photography, wildlife, heritage, culture and festival journeys through India, designed and led by DV, with 22 years of experience on the road.',
 };
@@ -60,3 +62,13 @@ export const reviews: { text: string; name: string; when: string }[] = [
   { text: '', name: 'Patsy', when: '' },
   { text: '', name: 'Rick', when: '' },
 ];
+
+// Where to centre each photo when it is cropped to a tall shape on phones (x% y%).
+export const focus: Record<string, string> = {
+  'hero.jpg': '34% 50%', 'tiger.jpg': '76% 50%', 'aarti.jpg': '74% 40%', 'ladakh.jpg': '58% 50%',
+  'camel-sunset.jpg': '34% 60%', 'camel-fair.jpg': '78% 50%', 'fishing.jpg': '42% 50%', 'kathakali.jpg': '35% 40%',
+  'moustache.jpg': '45% 50%', 'kumbh.jpg': '30% 40%', 'rann.jpg': '42% 50%', 'tribal.jpg': '45% 45%',
+  'theyyam.jpg': '50% 30%', 'kashmir.jpg': '50% 30%',
+};
+export const focusOf = (f: string) => focus[f] ?? '50% 50%';
+export const waLink = (text = '') => `https://wa.me/${site.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
