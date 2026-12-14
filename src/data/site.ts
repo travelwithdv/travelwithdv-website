@@ -13,8 +13,12 @@ export const founder = {
   short: 'DV',
   home: 'Udaipur, Rajasthan',
   clients: '1,800',
-  instagram: 'https://www.instagram.com/dvdigvijaysingjagat/',
-  facebook: 'https://www.facebook.com/dvdigvijaysingjagat/',
+  instagram: 'https://www.instagram.com/dv_digvijay_singh/',
+  igHandle: '@dv_digvijay_singh',
+  facebook: 'https://www.facebook.com/dv.singhjagat',
+  camp: 'https://shadesofudaipur.com/camping-in-udaipur.html',
+  hotel: 'https://thejagathotel.com/',
+  shades: 'https://shadesofudaipur.com/',
   timeline: [
     ['2002', 'Begins an MBA in Tourism at FMS Udaipur.'],
     ['2004', 'Completes the MBA and starts work as a tour guide.'],
@@ -56,14 +60,14 @@ export const founderSchema = (u: (p: string) => string) => ({
   memberOf: [
     { '@type': 'OrganizationRole', roleName: 'President (six years)', memberOf: { '@type': 'Organization', name: 'Guide Association of Udaipur' } },
     { '@type': 'OrganizationRole', roleName: 'Vice President', memberOf: { '@type': 'Organization', name: 'Tourist Guide Federation of India' } },
-    { '@type': 'Organization', name: 'Shades of Udaipur' },
+    { '@type': 'Organization', name: 'Shades of Udaipur', url: founder.shades },
   ],
   owns: [
-    { '@type': 'LodgingBusiness', name: 'Sajjanbagh Camp Jagat', address: { '@type': 'PostalAddress', addressLocality: 'Udaipur', addressRegion: 'Rajasthan', addressCountry: 'IN' } },
+    { '@type': 'LodgingBusiness', name: 'Sajjanbagh Camp Jagat', url: founder.camp, address: { '@type': 'PostalAddress', addressLocality: 'Jagat, Udaipur district', addressRegion: 'Rajasthan', addressCountry: 'IN' } },
   ],
   worksFor: [
     { '@id': u('/#organization') },
-    { '@type': 'Hotel', name: 'The Jagat Hotel', address: { '@type': 'PostalAddress', addressLocality: 'Udaipur', addressRegion: 'Rajasthan', addressCountry: 'IN' } },
+    { '@type': 'Hotel', name: 'The Jagat Hotel', url: founder.hotel, address: { '@type': 'PostalAddress', addressLocality: 'Udaipur', addressRegion: 'Rajasthan', addressCountry: 'IN' } },
   ],
   knowsAbout: ['Photography tours in India', 'Street and people photography', 'Wildlife safaris', 'Heritage tours of Rajasthan', 'Udaipur', 'Cultural and tribal India', 'Indian festivals', 'Trekking and camping'],
 });

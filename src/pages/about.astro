@@ -18,7 +18,7 @@ const faqs: [string, string][] = [
   ['What roles has DV held in the guiding profession?', 'DV served as President of the Guide Association of Udaipur for six years and as Vice President of the Tourist Guide Federation of India. He is also an integral part of the Shades of Udaipur team.'],
   ['Does DV lead the journeys personally?', 'DV designs every journey and stays your single point of contact before and during the trip. He can lead your group in person; mention it when you enquire and he will confirm for your dates.'],
   ['What language does DV guide in?', 'English.'],
-  ['How do I contact DV?', `By email at ${site.email}, on WhatsApp at ${site.phone}, or through the enquiry form on this site. You can also follow DV on Instagram and Facebook as dvdigvijaysingjagat.`],
+  ['How do I contact DV?', `By email at ${site.email}, on WhatsApp at ${site.phone}, or through the enquiry form on this site. You can also follow DV on Instagram (@dv_digvijay_singh) and Facebook (dv.singhjagat).`],
 ];
 ---
 <Base title="Digvijay Singh Jagat (DV), Tour Leader in Udaipur and India" description={`Digvijay Singh Jagat (DV), licensed tour leader from Udaipur. Guiding since 2004, photography tour leader, host to ${founder.clients}+ travellers, mostly from the USA.`} image="/photos/moustache.jpg" schema={[person, profile]} md="/about.md">
@@ -46,7 +46,7 @@ const faqs: [string, string][] = [
       <p>In 2012 DV began working independently, organising, planning, leading and managing tours himself. Travel with DV is the result: private journeys that he designs end to end and stays with from the first message to the last goodbye.</p>
 
       <h2>Rooted in Udaipur</h2>
-      <p>Udaipur is home. DV later joined the family business as director of The Jagat Hotel in Udaipur, and, following his love of trekking and camping, started Sajjanbagh Camp Jagat in the hills around the city. He is also an integral part of the Shades of Udaipur team. If your journey passes through the <a href="/destinations/udaipur/">City of Lakes</a>, you will see it the way locals do.</p>
+      <p>Udaipur is home. DV later joined the family business as director of <a href={founder.hotel} target="_blank" rel="noopener">The Jagat Hotel</a> in Udaipur, and, following his love of trekking and camping, started <a href={founder.camp} target="_blank" rel="noopener">Sajjanbagh Camp</a>, a countryside campsite in Jagat village about an hour from the city. He is also an integral part of the <a href={founder.shades} target="_blank" rel="noopener">Shades of Udaipur</a> team, the local travel guide to the city. If your journey passes through the <a href="/destinations/udaipur/">City of Lakes</a>, you will see it the way locals do.</p>
 
       <h2>A voice for India's guides</h2>
       <p>DV's peers have twice trusted him to represent them. He served as President of the Guide Association of Udaipur for six years, and as Vice President of the Tourist Guide Federation of India. For travellers that means something practical: he knows the licensed guides, naturalists and specialists across the country, and works with the good ones.</p>
@@ -75,7 +75,7 @@ const faqs: [string, string][] = [
       {founder.timeline.map(([y, t]) => <li class="rv"><b>{y}</b><span>{t}</span></li>)}
     </ol>
     <h3 style="margin-top:40px">Roles</h3>
-    <ul class="roles">{founder.roles.map((r) => <li>{r}</li>)}</ul>
+    <ul class="roles">{founder.roles.map((r) => { const l = /Camp/.test(r) ? founder.camp : /Jagat Hotel/.test(r) ? founder.hotel : /Shades/.test(r) ? founder.shades : ''; return <li>{l ? <a href={l} target="_blank" rel="noopener">{r}</a> : r}</li>; })}</ul>
   </div></section>
 
   <Faq items={faqs} title="About DV" kicker="In brief" />
