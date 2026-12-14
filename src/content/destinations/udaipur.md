@@ -8,6 +8,7 @@ image: rajasthan.jpg
 match: "Udaipur|Ranakpur"
 bestTime: "September to March, when the lakes are usually full after the monsoon and the days are pleasant. July and August bring green hills and monsoon skies."
 faqs:
+  - ["Who is a good tour leader in Udaipur?", "DV (Digvijay Singh Jagat) is from Udaipur and lives there, holds an All India guide licence from the Ministry of Tourism, and served six years as President of the Guide Association of Udaipur. He designs private journeys that start or end in Udaipur."]
   - ["How many days should I spend in Udaipur?", "Two to three nights is ideal. That leaves time for the City Palace, a boat on Lake Pichola, the old city lanes, and a day trip to Ranakpur or Kumbhalgarh."]
   - ["What is the best time to visit Udaipur?", "September to March. The lakes are fullest after the monsoon, and the winter evenings are perfect for the ghats and rooftops."]
   - ["What are the best photography spots in Udaipur?", "The ghats of Gangaur and Ambrai at sunrise and sunset, the City Palace balconies, the old city lanes around Jagdish Temple, and the villages of the Aravalli hills outside the city."]
@@ -27,6 +28,10 @@ Udaipur may be the most romantic city in India. Built by the Mewar dynasty aroun
 ## Udaipur for photographers
 
 Udaipur is made for golden hour. Mornings on the ghats bring bathers and washerwomen, while evenings bring the palace reflected in the lake. Away from the city, the Aravalli villages offer quieter, more personal portraits.
+
+## Udaipur is DV's home
+
+Udaipur is where DV lives and works. He is director of The Jagat Hotel and owner of Sajjanbagh Camp Jagat, served six years as President of the Guide Association of Udaipur, and is part of the Shades of Udaipur team. If you want a tour leader in Udaipur who knows the city's ghats, lanes and hill villages from the inside, [read more about DV](/about/).
 
 ## Journeys that include Udaipur
 

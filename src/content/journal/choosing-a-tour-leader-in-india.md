@@ -18,7 +18,7 @@ Many agencies pass your enquiry to a junior sales desk that stitches together a 
 
 ## 2. How long have they been doing this, on the ground?
 
-Experience in India is not about years in an office. It is about knowing which road floods in August, which hotel room faces the sunrise, and which village welcomes visitors on market day. DV has spent more than twenty-two years booking, organising and leading journeys across the country, and that knowledge shapes every route.
+Experience in India is not about years in an office. It is about knowing which road floods in August, which hotel room faces the sunrise, and which village welcomes visitors on market day. DV (Digvijay Singh Jagat) started guiding in 2004 after an MBA in Tourism at FMS Udaipur, holds an All India guide licence from the Ministry of Tourism, and has looked after more than 1,800 travellers, most from the USA. That knowledge shapes every route.
 
 ## 3. Will there be one person accountable from start to finish?
 

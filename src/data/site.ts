@@ -4,8 +4,69 @@ export const site = {
   whatsapp: '919982007779',
   phone: '+91 99820 07779',
   tagline: 'Journeys through India, shaped by 22 years on the road',
-  description: 'Photography, wildlife, heritage, culture and festival journeys through India, designed and led by DV, with 22 years of experience on the road.',
+  description: 'Photography, wildlife, heritage, culture and festival journeys through India, designed and led by Digvijay Singh Jagat (DV), a licensed tour leader from Udaipur with 22 years of experience.',
 };
+
+/** Founder facts, as confirmed by DV on 14 December 2026. Never add anything here that DV has not confirmed. */
+export const founder = {
+  name: 'Digvijay Singh Jagat',
+  short: 'DV',
+  home: 'Udaipur, Rajasthan',
+  clients: '1,800',
+  instagram: 'https://www.instagram.com/dvdigvijaysingjagat/',
+  facebook: 'https://www.facebook.com/dvdigvijaysingjagat/',
+  timeline: [
+    ['2002', 'Begins an MBA in Tourism at FMS Udaipur.'],
+    ['2004', 'Completes the MBA and starts work as a tour guide.'],
+    ['2004 onwards', 'Leads photography tours across cultural, people and street, wildlife and heritage subjects, working with well-known photographers, media and gallery owners and freelance photographers.'],
+    ['2012', 'Begins organising, planning, leading and managing tours independently.'],
+    ['Later', 'Joins the family business as director of The Jagat Hotel in Udaipur, and starts Sajjanbagh Camp Jagat for trekking and camping.'],
+  ] as [string, string][],
+  roles: [
+    'Founder, Travel with DV',
+    'Owner, Sajjanbagh Camp Jagat, Udaipur',
+    'Director, The Jagat Hotel, Udaipur',
+    'Member of the Shades of Udaipur team',
+    'President, Guide Association of Udaipur, for six years',
+    'Vice President, Tourist Guide Federation of India',
+  ],
+};
+
+/** Founder Person schema, shared by the organisation and the About page. */
+export const founderSchema = (u: (p: string) => string) => ({
+  '@type': 'Person',
+  '@id': u('/about/#dv'),
+  name: founder.name,
+  alternateName: founder.short,
+  jobTitle: 'Founder and tour leader',
+  description: `${founder.name} (${founder.short}) is a tour leader from Udaipur, India. He has guided since 2004, led photography tours across India, and has looked after more than ${founder.clients} travellers, most of them from the USA.`,
+  url: u('/about/'),
+  image: u('/photos/moustache.jpg'),
+  email: site.email,
+  telephone: site.phone,
+  sameAs: [founder.instagram, founder.facebook],
+  homeLocation: { '@type': 'Place', name: 'Udaipur, Rajasthan, India' },
+  nationality: { '@type': 'Country', name: 'India' },
+  knowsLanguage: ['English'],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Faculty of Management Studies (FMS), Udaipur' },
+  hasCredential: [
+    { '@type': 'EducationalOccupationalCredential', name: 'MBA in Tourism', credentialCategory: 'degree', recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Faculty of Management Studies (FMS), Udaipur' } },
+    { '@type': 'EducationalOccupationalCredential', name: 'All India tourist guide licence', credentialCategory: 'licence', recognizedBy: { '@type': 'GovernmentOrganization', name: 'Ministry of Tourism, Government of India' } },
+  ],
+  memberOf: [
+    { '@type': 'OrganizationRole', roleName: 'President (six years)', memberOf: { '@type': 'Organization', name: 'Guide Association of Udaipur' } },
+    { '@type': 'OrganizationRole', roleName: 'Vice President', memberOf: { '@type': 'Organization', name: 'Tourist Guide Federation of India' } },
+    { '@type': 'Organization', name: 'Shades of Udaipur' },
+  ],
+  owns: [
+    { '@type': 'LodgingBusiness', name: 'Sajjanbagh Camp Jagat', address: { '@type': 'PostalAddress', addressLocality: 'Udaipur', addressRegion: 'Rajasthan', addressCountry: 'IN' } },
+  ],
+  worksFor: [
+    { '@id': u('/#organization') },
+    { '@type': 'Hotel', name: 'The Jagat Hotel', address: { '@type': 'PostalAddress', addressLocality: 'Udaipur', addressRegion: 'Rajasthan', addressCountry: 'IN' } },
+  ],
+  knowsAbout: ['Photography tours in India', 'Street and people photography', 'Wildlife safaris', 'Heritage tours of Rajasthan', 'Udaipur', 'Cultural and tribal India', 'Indian festivals', 'Trekking and camping'],
+});
 
 export const styles: [string, string][] = [
   ['Photography', 'Sunrise on the ghats, portraits in desert villages and forts at golden hour, with guidance for every skill level.'],
@@ -89,7 +150,8 @@ export const org = (base?: URL) => {
     telephone: site.phone,
     areaServed: { '@type': 'Country', name: 'India' },
     knowsAbout: ['Photography tours in India', 'Wildlife and tiger safaris', 'Heritage tours of Rajasthan', 'Cultural and tribal tours', 'Indian fairs and festivals'],
-    founder: { '@type': 'Person', '@id': u('/about/#dv'), name: 'DV', jobTitle: 'Founder, tour leader and travel photographer', url: u('/about/') },
+    founder: founderSchema(u),
+    address: { '@type': 'PostalAddress', addressLocality: 'Udaipur', addressRegion: 'Rajasthan', addressCountry: 'IN' },
     contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: site.email, telephone: site.phone, availableLanguage: ['English'] },
   };
 };
