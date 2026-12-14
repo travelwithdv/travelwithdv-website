@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Enquire from '../../components/Enquire.astro';
+import Faq from '../../components/Faq.astro';
+import { experiences, tourLeader } from '../../data/experiences';
+const base = Astro.site;
+const url = (p: string) => (base ? new URL(p, base).href : p);
+const src = (i: string) => (i.startsWith('http') ? i : `/photos/${i}`);
+const all = [...experiences, tourLeader];
+const listSchema = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Experiences in Udaipur with DV', itemListElement: all.map((e, i) => ({ '@type': 'ListItem', position: i + 1, url: url(e.path), name: e.name })) };
+const faqs: [string, string][] = [
+  ['What can I do in Udaipur with a local guide?', 'Walk the old city on the heritage walk, eat your way through seven breakfast stops on the food walk, trek in the Aravalli hills, or hire DV as a private guide for the palaces, lakes and day trips.'],
+  ['Are these experiences private?', 'Yes. Each walk, trek and guided day is private for your group, and the timing is set around you.'],
+  ['How do I book?', 'Message DV on WhatsApp or email with your dates and group size. Prices are quoted on request.'],
+];
+---
+<Base title="Things to Do in Udaipur with a Local Guide: Walks, Treks, Guiding" description="Heritage walk, breakfast food walk, Aravalli treks and private guiding in Udaipur with DV, a licensed tour leader since 2004. Private and planned around you." image="/photos/rajasthan.jpg" schema={[listSchema]} md="/experiences.md">
+  <PageHero image="rajasthan.jpg" kicker="Udaipur, on foot and off the map" title="Experiences in Udaipur with DV" sub="Short, private experiences for travellers in Udaipur, led by a licensed local tour leader." crumbs={[['Experiences', '/experiences/']]} />
+  <section class="sec" style="padding-top:clamp(32px,4vw,56px)"><div class="wrap">
+    <div class="cards3">{all.map((e) => <a class="pcard rv" href={e.path} style="text-decoration:none;color:inherit"><figure><img src={src(e.image)} alt={e.name} loading="lazy" /></figure><h3>{e.name}</h3><p>{e.description}</p></a>)}</div>
+  </div></section>
+  <Faq items={faqs} />
+  <Enquire />
+</Base>

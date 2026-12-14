@@ -1,0 +1,5 @@
+---
+import ExperiencePage from '../components/ExperiencePage.astro';
+import { tourLeader } from '../data/experiences';
+---
+<ExperiencePage e={tourLeader} crumbs={[[tourLeader.name, tourLeader.path]]} />

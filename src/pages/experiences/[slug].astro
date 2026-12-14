@@ -1,0 +1,9 @@
+---
+import ExperiencePage from '../../components/ExperiencePage.astro';
+import { experiences, type Experience } from '../../data/experiences';
+export function getStaticPaths() {
+  return experiences.map((e) => ({ params: { slug: e.slug }, props: { e } }));
+}
+const { e } = Astro.props as { e: Experience };
+---
+<ExperiencePage e={e} crumbs={[['Experiences', '/experiences/'], [e.name, e.path]]} />

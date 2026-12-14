@@ -37,6 +37,10 @@ Udaipur is where DV lives and works. He is director of [The Jagat Hotel](https:/
 
 For a night away from the city, [Sajjanbagh Camp](/sajjanbagh-camp-udaipur/) in Jagat village is about an hour by road: tents or open-air cots, a bonfire dinner, a sunrise farm walk and the 10th-century Ambika Mata temple next morning.
 
+## Walks, treks and a guide in Udaipur
+
+If you have a day or two in the city, DV runs short private experiences: a [heritage walk](/experiences/udaipur-heritage-walk/) from Ghanta Ghar to the City Palace and Jagdish Chowk, a [breakfast food walk](/experiences/udaipur-food-walk/) to seven local favourites, [treks in the Aravalli hills](/experiences/treks-near-udaipur/) near Jagat, Kumbhalgarh and Eklingji, and [private guiding](/experiences/udaipur-private-guide/) for the palaces, lakes and day trips. See [all Udaipur experiences](/experiences/).
+
 ## Journeys that include Udaipur
 
 Udaipur features on DV's North India and Grand India journeys, usually as the graceful finale to a Rajasthan circuit. It can be added to almost any Rajasthan route, or used as the starting point for a journey into southern Rajasthan and Gujarat.
