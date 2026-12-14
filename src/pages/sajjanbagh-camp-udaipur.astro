@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Enquire from '../components/Enquire.astro';
+import Faq from '../components/Faq.astro';
+import { waLink, founder, site } from '../data/site';
+import { waIcon } from '../components/wa-icon';
+import { camp, campImg } from '../data/camp';
+const base = Astro.site;
+const url = (p: string) => (base ? new URL(p, base).href : p);
+const wa = waLink('Hello DV, I would like to book Sajjanbagh Camp. Date: , people: ');
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Campground', '@id': url(camp.path + '#camp'), name: camp.name, alternateName: 'Sajjanbagh Camp Jagat',
+  description: camp.description, url: url(camp.path), image: [campImg('fire-circle'), campImg('tents'), campImg('open-air-cots')],
+  telephone: site.phone, hasMap: camp.maps,
+  address: { '@type': 'PostalAddress', addressLocality: 'Jagat', addressRegion: 'Rajasthan', addressCountry: 'IN' },
+  containedInPlace: { '@type': 'City', name: 'Udaipur' },
+  amenityFeature: ['Tents', 'Open-air cots', 'Bonfire area', 'Swimming pool', 'Farm walks', 'Rock-top lounge'].map((n) => ({ '@type': 'LocationFeatureSpecification', name: n, value: true })),
+  founder: { '@id': url('/about/#dv') }, owner: { '@id': url('/about/#dv') }, sameAs: [camp.source],
+};
+---
+<Base title={camp.seoTitle} description={camp.description} image={campImg('fire-circle')} schema={[schema]} md="/sajjanbagh-camp-udaipur.md">
+  <PageHero image={campImg('fire-circle')} kicker="Camping near Udaipur" title={camp.title} sub="Tents and open-air cots, a bonfire under the stars and slow mornings on the farm, an hour from the City of Lakes." crumbs={[['Udaipur', '/destinations/udaipur/'], ['Sajjanbagh Camp', camp.path]]} />
+
+  <section class="sec" style="padding-top:clamp(32px,4vw,56px)"><div class="wrap about" style="align-items:start">
+    <article class="prose" style="margin:0">
+      {camp.intro.map((p) => <p>{p}</p>)}
+      <p><a class="btn wabtn" href={wa} target="_blank" rel="noopener"><Fragment set:html={waIcon} />Book on WhatsApp</a></p>
+      <h2>Why stay at Sajjanbagh</h2>
+      <ul>{camp.why.map(([b, t]) => <li><strong>{b}.</strong> {t}</li>)}</ul>
+    </article>
+    <aside class="campfacts rv">
+      <h2 class="h-md">Quick facts</h2>
+      <dl>{camp.facts.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+      <p><a href={camp.maps} target="_blank" rel="noopener">Open in Google Maps</a></p>
+    </aside>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <span class="hand">Where you sleep</span>
+    <h2 class="h-lg" style="margin:10px 0 28px">Tents, cots and a rock with a view</h2>
+    <div class="cards3">{camp.sleep.map(([h, t, img]) => <div class="pcard rv"><figure><img src={campImg(img)} alt={`${h} at Sajjanbagh Camp, Jagat`} loading="lazy" data-fallback /></figure><h3>{h}</h3><p>{t}</p></div>)}</div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <span class="hand">At the camp</span>
+    <h2 class="h-lg" style="margin:10px 0 28px">From bonfire to breakfast</h2>
+    <div class="cards3">{camp.day.map(([h, t, img]) => <div class="pcard rv"><figure><img src={campImg(img)} alt={`${h} at Sajjanbagh Camp`} loading="lazy" data-fallback /></figure><h3>{h}</h3><p>{t}</p></div>)}</div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <span class="hand">Overnight from Udaipur</span>
+    <h2 class="h-lg" style="margin:10px 0 12px">How a camp night runs</h2>
+    <p class="muted" style="max-width:40em;margin-bottom:24px">Group overnight trips leave Udaipur on set dates and include the drive both ways. Message DV on WhatsApp for the next date and price.</p>
+    <ol class="tline">{camp.trip.map(([t, x]) => <li class="rv"><b>{t}</b><span>{x}</span></li>)}</ol>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <span class="hand">Photos</span>
+    <div class="campgal">{camp.gallery.map(([img, cap]) => <figure class="rv"><img src={campImg(img)} alt={`${cap}, Sajjanbagh Camp`} loading="lazy" data-fallback /><figcaption>{cap}</figcaption></figure>)}</div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="narrow prose">
+    <h2>Your host</h2>
+    <p>The camp is hosted by <a href="/about/">{founder.name}, known as DV</a>, a licensed tour leader from Udaipur who has led cultural and photography tours since 2004 and looked after more than {founder.clients} travellers. He also runs <a href={founder.hotel} target="_blank" rel="noopener">The Jagat Hotel</a> in Udaipur.</p>
+    <h2>Getting there</h2>
+    <p>Jagat is a village in Udaipur district, about an hour by road from the city. The overnight trips include transport from Udaipur. Coming on your own? <a href={camp.maps} target="_blank" rel="noopener">Open the camp in Google Maps</a> or call {site.phone} for directions.</p>
+    <p>Spending longer in the area? Read the <a href="/destinations/udaipur/">Udaipur guide</a> or see the <a href="/destinations/rajasthan/">Rajasthan journeys</a>; a camp night slots neatly into any route through Udaipur.</p>
+    <p class="muted" style="font-size:14px">Sajjanbagh Camp is also featured on <a href={camp.source} target="_blank" rel="noopener">Shades of Udaipur</a>, the local guide DV is part of.</p>
+  </div></section>
+
+  <Faq items={camp.faqs} title="Camping near Udaipur" kicker="Quick answers" />
+  <Enquire />
+</Base>
+<style>
+  .campfacts{background:var(--sand,#ECE4D4);padding:28px}
+  .campfacts dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:16px 0}
+  .campfacts dt{font-weight:600}
+  .campfacts dd{margin:0}
+  .tline{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .tline li{display:grid;grid-template-columns:minmax(110px,180px) 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .tline b{font-family:var(--serif);font-size:22px;font-weight:400;color:var(--sindoor)}
+  .campgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:16px}
+  .campgal figure{margin:0}.campgal img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;background:var(--sand)}
+  .campgal figcaption{font-size:13.5px;color:var(--muted,#86786B);margin-top:6px}
+  @media (max-width:700px){.tline li{grid-template-columns:1fr;gap:4px}}
+</style>

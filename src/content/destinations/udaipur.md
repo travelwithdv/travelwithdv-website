@@ -31,7 +31,11 @@ Udaipur is made for golden hour. Mornings on the ghats bring bathers and washerw
 
 ## Udaipur is DV's home
 
-Udaipur is where DV lives and works. He is director of [The Jagat Hotel](https://thejagathotel.com/) and owner of [Sajjanbagh Camp](https://shadesofudaipur.com/camping-in-udaipur.html) in Jagat village, served six years as President of the Guide Association of Udaipur, and is part of the [Shades of Udaipur](https://shadesofudaipur.com/) team. If you want a tour leader in Udaipur who knows the city's ghats, lanes and hill villages from the inside, [read more about DV](/about/).
+Udaipur is where DV lives and works. He is director of [The Jagat Hotel](https://thejagathotel.com/) and owner of [Sajjanbagh Camp](/sajjanbagh-camp-udaipur/) in Jagat village, served six years as President of the Guide Association of Udaipur, and is part of the [Shades of Udaipur](https://shadesofudaipur.com/) team. If you want a tour leader in Udaipur who knows the city's ghats, lanes and hill villages from the inside, [read more about DV](/about/).
+
+## Camping near Udaipur
+
+For a night away from the city, [Sajjanbagh Camp](/sajjanbagh-camp-udaipur/) in Jagat village is about an hour by road: tents or open-air cots, a bonfire dinner, a sunrise farm walk and the 10th-century Ambika Mata temple next morning.
 
 ## Journeys that include Udaipur
 
