@@ -9,39 +9,50 @@ export function getStaticPaths() {
 const { t } = Astro.props as { t: Tour };
 const others = tours.filter((o) => o.slug !== t.slug && o.tags.some((g) => t.tags.includes(g))).slice(0, 3);
 const idx = (o: Tour) => tours.indexOf(o);
+const pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-6-5.3-6-11a6 6 0 0 1 12 0c0 5.7-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg>';
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const stops = t.route.split(/, | and /).length;
 ---
-<Base title={t.title} description={`${t.days}-day journey: ${t.route}. ${t.intro[0]}`} image={t.image ? `/photos/${t.image}` : undefined}>
+<Base title={t.title} description={`${t.days}-day journey: ${t.route}. ${t.intro[0]}`} image={t.image ? `/photos/${t.image}` : undefined} overlay>
   <section class="thero">
-    <div class="ph">{t.image && <img src={`/photos/${t.image}`} alt="" data-fallback />}</div>
-    <div class="wrap">
-      <p class="crumb"><a href="/">Home</a> / <a href="/#itineraries">Itineraries</a></p>
+    {t.image && <img src={`/photos/${t.image}`} alt="" data-fallback />}
+    <div class="in">
+      <span class="loc"><Fragment set:html={pin} />{ends(t)}</span>
       <h1>{t.title}</h1>
-      <div class="facts"><span>{t.days} days</span><span>{ends(t)}</span>{t.tags.map((g) => <span>{g}</span>)}</div>
-      <a class="btn bg" href="#enquire">Ask about this journey</a>
+      <p class="meta">{t.days} days · {t.tags.join(' · ')} · Price on request</p>
+      <a class="btn light" href="#enquire">Ask about this journey <span class="ar" set:html={arrow} /></a>
     </div>
   </section>
 
-  <section class="sec"><div class="wrap tgrid">
+  <div class="wrap"><p class="crumb"><a href="/">Home</a> / <a href="/#itineraries">Journeys</a> / {t.title}</p></div>
+
+  <section class="sec" style="padding-top:clamp(48px,6vw,80px)"><div class="wrap">
+    <div class="center"><span class="hand rv">The journey</span></div>
+    <p class="lead rv">{t.intro[0]}</p>
+    <div class="intro2 rv">{t.intro.slice(1).map((p) => <p>{p}</p>)}</div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap tgrid">
     <div>
-      {t.intro.map((p, i) => <p class={i === 0 ? 'lead' : ''}>{p}</p>)}
-      <h2 style="margin-top:36px">Day by day</h2>
+      <span class="hand">Day by day</span>
+      <h2 class="h-md">Your route, at a glance</h2>
       <ol class="days">
-        {t.itinerary.map(([d, place, text]) => <li><span class="n">Day {d}</span><div><b>{place}</b><p>{text}</p></div></li>)}
+        {t.itinerary.map(([d, place, text]) => <li class="rv"><span class="n"><small>Day</small>{d}</span><div><b>{place}</b><p>{text}</p></div></li>)}
       </ol>
     </div>
     <aside class="side">
       <span class="price">Price on request</span>
       <small>Quoted for your dates, group size and choice of stays.</small>
+      <div class="facts"><div><b>{t.days}</b><span>days</span></div><div><b>{stops}</b><span>places</span></div></div>
       <h3>Usually included</h3>
       <ul>{t.includes.map((x) => <li>{x}</li>)}</ul>
-      <p style="font-size:14px;color:var(--muted)">Route: {t.route}.</p>
-      <a class="btn bg" href="#enquire">Plan this journey</a>
+      <a class="btn solid" href="#enquire">Plan this journey <span class="ar" set:html={arrow} /></a>
     </aside>
   </div></section>
 
-  {others.length > 0 && <section class="sec paper"><div class="wrap">
-    <div class="shead"><div><h2>You might also like</h2></div><a class="link" href="/#itineraries">All itineraries</a></div>
-    <div class="more">{others.map((o) => <TourCard t={o} i={idx(o)} save={false} />)}</div>
+  {others.length > 0 && <section class="sec" style="background:var(--sand)"><div class="wrap">
+    <div class="center" style="margin-bottom:44px"><span class="hand">You might also like</span><h2 class="h-lg">More journeys</h2></div>
+    <div class="more">{others.map((o) => <TourCard t={o} i={idx(o)} />)}</div>
   </div></section>}
 
   <Enquire route={t.title} />

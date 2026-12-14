@@ -1,20 +1,16 @@
 ---
 import type { Tour } from '../data/tours';
 import { ends } from '../data/tours';
-import { tints } from '../data/site';
-interface Props { t: Tour; i: number; save?: boolean }
-const { t, i, save = true } = Astro.props;
+interface Props { t: Tour; i: number; eager?: boolean }
+const { t, i, eager = false } = Astro.props;
+const pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-6-5.3-6-11a6 6 0 0 1 12 0c0 5.7-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg>';
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 ---
-<article class="card" data-i={i} data-tags={t.tags.join('|')}>
-  <div class="ph" style={`background:linear-gradient(150deg,${tints[i % tints.length]})`}>
-    {t.image && <img src={`/photos/${t.image}`} alt="" loading="lazy" data-fallback />}
-  </div>
+<article class="trip rv" data-i={i} data-tags={t.tags.join('|')} data-text={`${t.title} ${t.route} ${t.tags.join(' ')}`.toLowerCase()}>
+  {t.image && <img src={`/photos/${t.image}`} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" data-fallback />}
+  <span class="loc"><Fragment set:html={pin} />{ends(t)}</span>
+  <h3>{t.title}</h3>
+  <span class="meta">{t.days} days · {t.tags[0]} · Price on request</span>
+  <span class="btn">More info <span class="ar" set:html={arrow} /></span>
   <a class="open" href={`/journeys/${t.slug}/`} aria-label={`${t.title}, ${t.days} days`}></a>
-  <span class="tag">{t.days} days · {t.tags[0]}</span>
-  {save && <button class="save" type="button" aria-pressed="false" aria-label={`Save ${t.title}`}><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>}
-  <div class="cbody">
-    <h3>{t.title}</h3>
-    <span class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.3-6-11a6 6 0 0 1 12 0c0 5.7-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg>{ends(t)}</span>
-    <p>{t.route}.</p>
-  </div>
 </article>

@@ -1,19 +1,20 @@
 ---
 import '../styles/global.css';
 import { site } from '../data/site';
-interface Props { title?: string; description?: string; image?: string }
-const { title, description = site.description, image } = Astro.props;
+interface Props { title?: string; description?: string; image?: string; overlay?: boolean }
+const { title, description = site.description, image, overlay = false } = Astro.props;
 const full = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline}`;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class={overlay ? 'over' : ''}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{full}</title>
   <meta name="description" content={description} />
-  <meta name="theme-color" content="#2A0E1F" />
+  <meta name="theme-color" content="#2B211C" />
   {canonical && <link rel="canonical" href={canonical} />}
   <meta property="og:type" content="website" />
   <meta property="og:title" content={full} />
@@ -22,50 +23,76 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Mukta:wght@400;600&display=swap" rel="stylesheet" />
-  <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'TravelAgency', name: site.name, email: site.email, description: site.description, areaServed: 'India' })} />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Hanken+Grotesk:wght@400;500&family=La+Belle+Aurore&display=swap" rel="stylesheet" />
+  <script is:inline>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'TravelAgency', name: site.name, email: site.email, description: site.description, areaServed: 'India', ...(Astro.site ? { url: Astro.site.href } : {}) })} />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header><div class="wrap">
-    <a class="logo" href="/"><i>DV</i>Travel with DV</a>
-    <nav class="main" aria-label="Main">
-      <a href="/#journeys">Journeys</a><a href="/#itineraries">Itineraries</a><a href="/#about">About</a><a href="/#gallery">Gallery</a><a href="/#faq">Questions</a>
-    </nav>
-    <div class="hact">
-      <a class="btn bg" href="/#enquire">Plan a journey</a>
-      <button class="btn bl" id="menuBtn" type="button" aria-expanded="false" aria-controls="drawer">Menu</button>
+  <header class="hdr" id="hdr"><div class="wrap">
+    <button class="mbtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"><b></b><b></b></i><span>Menu</span></button>
+    <a class="wordmark" href="/">Travel with DV</a>
+    <div class="hright">
+      <a class="txt" href="/#itineraries">Journeys</a>
+      <a class="btn plain" href="/#enquire">Plan a journey</a>
     </div>
   </div></header>
-  <div class="drawer" id="drawer"><div>
-    <button class="x" type="button" id="menuX" aria-label="Close menu">×</button>
-    <a href="/#journeys">Journeys</a><a href="/#itineraries">Itineraries</a><a href="/#gallery">Gallery</a><a href="/#about">About</a><a href="/#faq">Questions</a><a href="/#enquire">Plan a journey</a>
-  </div></div>
+
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="top"><button class="x" type="button" id="menuX"><span aria-hidden="true">✕</span> Close</button><a class="wordmark" href="/">Travel with DV</a><span></span></div>
+    <nav>
+      <div class="big">
+        <a href="/#regions">Destinations</a>
+        <a href="/#itineraries">Journeys</a>
+        <a href="/#ideas">Ways to travel</a>
+        <a href="/#about">About DV</a>
+        <a href="/#gallery">Photographs</a>
+        <a href="/#enquire">Plan a journey</a>
+      </div>
+      <div class="small">
+        <b>Write to DV</b><a href={`mailto:${site.email}`}>{site.email}</a>
+        <b>Good to know</b><a href="/#faq">Questions, answered</a>
+      </div>
+    </nav>
+  </div>
 
   <main id="main"><slot /></main>
 
-  <footer><div class="wrap">
+  <footer class="ftr"><div class="wrap">
+    <div class="wm">Travel with DV</div>
     <div class="fgrid">
-      <div><a class="logo" href="/"><i>DV</i>Travel with DV</a><p>Journeys through India, shaped by 22 years on the road. Designed and led by DV.</p></div>
-      <div><strong>Journeys</strong><a href="/#journeys">Ways to travel</a><a href="/#itineraries">Itineraries</a><a href="/#gallery">Gallery</a></div>
-      <div><strong>About</strong><a href="/#about">Meet DV</a><a href="/#reviews">Reviews</a><a href="/#faq">Questions</a></div>
-      <div><strong>Contact</strong><a href={`mailto:${site.email}`}>{site.email}</a><a href="/#enquire">Plan a journey</a></div>
+      <div><p>Private journeys through India, shaped by 22 years on the road.</p></div>
+      <div><b>Explore</b><a href="/#regions">Destinations</a><a href="/#itineraries">Journeys</a><a href="/#ideas">Ways to travel</a></div>
+      <div><b>About</b><a href="/#about">Meet DV</a><a href="/#gallery">Photographs</a><a href="/#faq">Questions</a></div>
+      <div><b>Contact</b><a href={`mailto:${site.email}`}>{site.email}</a><a href="/#enquire">Plan a journey</a></div>
     </div>
-    <div class="fbot"><span>© {new Date().getFullYear()} Travel with DV</span><span>Journeys through India</span></div>
+    <div class="fbot"><span>© {new Date().getFullYear()} Travel with DV. All photographs by DV.</span><span>Prices on request</span></div>
   </div></footer>
-  <a class="btn bg float" href="#enquire">Plan a journey</a>
+  <a class="mcta" href="/#enquire">Plan your journey <span class="ar" set:html={arrow} /></a>
 
   <script>
-    const dr = document.getElementById('drawer')!;
+    const menu = document.getElementById('menu')!;
     const mb = document.getElementById('menuBtn')!;
-    mb.addEventListener('click', () => { dr.classList.add('on'); mb.setAttribute('aria-expanded', 'true'); });
-    const close = () => { dr.classList.remove('on'); mb.setAttribute('aria-expanded', 'false'); };
+    const close = () => { menu.classList.remove('on'); mb.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
+    mb.addEventListener('click', () => { menu.classList.add('on'); mb.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; (document.getElementById('menuX') as HTMLElement).focus(); });
     document.getElementById('menuX')!.addEventListener('click', close);
-    dr.addEventListener('click', (e) => { const t = e.target as HTMLElement; if (t === dr || t.tagName === 'A') close(); });
+    menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+
+    const hdr = document.getElementById('hdr')!;
+    const onScroll = () => hdr.classList.toggle('solid', scrollY > window.innerHeight * 0.6);
+    onScroll(); addEventListener('scroll', onScroll, { passive: true });
+
     document.querySelectorAll<HTMLImageElement>('img[data-fallback]').forEach((img) => {
       const gone = () => img.remove();
       if (img.complete && img.naturalWidth === 0) gone(); else img.addEventListener('error', gone);
     });
+
+    const els = document.querySelectorAll('.rv');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
+      els.forEach((el) => io.observe(el));
+    } else els.forEach((el) => el.classList.add('in'));
   </script>
 </body>
 </html>

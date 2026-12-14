@@ -1,136 +1,156 @@
 ---
 import Base from '../layouts/Base.astro';
-import HeroArt from '../components/HeroArt.astro';
 import TourCard from '../components/TourCard.astro';
 import Enquire from '../components/Enquire.astro';
-import { styles, icons, gallery, faqs, tints } from '../data/site';
+import { styles, styleImages, regions, seasons, gallery, faqs, reviews } from '../data/site';
 import { tours } from '../data/tours';
-const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const back = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
 const words = ['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen','Twenty'];
 const count = words[tours.length] ?? String(tours.length);
-const slides: [string, string][] = [['hero.jpg', 'Sunrise on the Ganges, Varanasi'], ['aarti.jpg', 'Evening aarti, Varanasi'], ['tiger.jpg', 'Tiger country'], ['ladakh.jpg', 'Ladakh'], ['theyyam.jpg', 'Theyyam, Kerala']];
+const slides: [string, string][] = [['hero.jpg', 'Sunrise on the Ganges, Varanasi'], ['ladakh.jpg', 'Above the Indus valley, Ladakh'], ['theyyam.jpg', 'Theyyam, North Kerala'], ['tiger.jpg', 'Ranthambore'], ['aarti.jpg', 'Evening aarti, Varanasi']];
+const nFor = (s: string) => tours.filter((t) => t.tags.includes(s)).length;
+const shown = reviews.filter((r) => r.text);
 ---
-<Base image="/photos/hero.jpg">
-  <section class="hero">
-    <div class="hmedia">
-      <HeroArt />
-      {slides.map(([f, c]) => <div class="sl" data-src={`/photos/${f}`} data-cap={c}></div>)}
+<Base image="/photos/hero.jpg" overlay>
+  <section class="hero" aria-label="Introduction">
+    {slides.map(([f, c], i) => <div class={`sl${i === 0 ? ' on' : ''}`} style={i === 0 ? `background-image:url(/photos/${f})` : undefined} data-src={`/photos/${f}`} data-cap={c}></div>)}
+    <div class="in">
+      <div>
+        <h2 class="h-xl">India, seen <em>slowly</em>.</h2>
+        <h1>Private photography, wildlife, heritage and festival journeys through India, designed and led by DV over 22 years on the road.</h1>
+      </div>
+      <div class="cap"><span id="cap">{slides[0][1]}</span><div class="dots" id="dots">{slides.map((_, i) => <button type="button" class={i === 0 ? 'on' : ''} aria-label={`Show photo ${i + 1}`}></button>)}</div></div>
     </div>
-    <div class="hbody"><div class="wrap"><div class="hin">
-      <p class="greet">नमस्ते, welcome to Travel with DV</p>
-      <h1>Journeys through India, <span class="g">shaped by 22 years on the road.</span></h1>
-      <p class="hsub">Photography, wildlife, heritage, culture and festivals. Designed and led by one person who has booked, organised and managed trips across the country for over two decades.</p>
-      <form class="hsearch" id="hsearch" role="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="hq" aria-label="Search journeys by place or interest" placeholder="Try “Ranthambore”, “Ladakh” or “Theyyam”" />
-        <button class="btn bg" type="submit">Find a journey</button>
-      </form>
-      <div class="pills" id="pills">{styles.map(([s]) => <a href="#itineraries" data-f={s}>{s}</a>)}</div>
-      <p class="cap" id="cap">Sunrise on the ghats</p>
-    </div></div></div>
-    <div class="strip4"><div class="wrap">
-      <div><small>On the road</small><b>22 years</b><span>Booking, organising, leading</span></div>
-      <div><small>Ready routes</small><b>{tours.length} journeys</b><span>Shaped around your dates</span></div>
-      <div><small>Rajasthan season</small><b>Oct to Mar</b><span>Pushkar Fair in November</span></div>
-      <div><small>Tiger reserves</small><b>Oct to Jun</b><span>Best in the drier months</span></div>
-    </div></div>
   </section>
 
-  <section class="sec paper" id="journeys"><div class="wrap">
-    <div class="shead"><div><h2>Five ways to see India properly</h2><p>Each journey is built around the right season, the right light and enough time at every stop to look twice.</p></div><a class="link" href="#itineraries">All itineraries <Fragment set:html={arrow} /></a></div>
-    <div class="ways" id="ways">{styles.map(([s, d]) => <a class="way" href="#itineraries" data-f={s}><i set:html={icons[s]} /><b>{s}</b><span>{d}</span></a>)}</div>
-  </div></section>
-
-  <section class="sec" id="itineraries"><div class="wrap">
-    <div class="shead"><div><h2>{count} journeys, ready to shape around you</h2><p>Routes drawn from journeys planned for real travellers. Dates, stays and pace are always arranged to suit your group.</p></div><a class="link" href="#enquire">Ask about a route <Fragment set:html={arrow} /></a></div>
-    <div class="chips" id="chips" role="group" aria-label="Filter journeys">
-      {['All', 'Saved', ...styles.map(([s]) => s)].map((c) => <button type="button" aria-pressed={c === 'All' ? 'true' : 'false'}>{c}</button>)}
+  <section class="sec center" id="intro"><div class="wrap">
+    <span class="hand rv">Private journeys across India</span>
+    <p class="statement rv">We plan personal, unhurried journeys for curious travellers: the right season, the right light, and the time to look twice. Every route is built around you, and led by someone who knows the road.</p>
+    <a class="btn rv" href="#about">Meet DV <span class="ar" set:html={arrow} /></a>
+    <div class="collage" aria-hidden="true">
+      <figure class="a rv"><img src="/photos/thiksey.jpg" alt="" loading="lazy" /></figure>
+      <figure class="b rv"><img src="/photos/rajasthan.jpg" alt="" loading="lazy" /></figure>
+      <figure class="c rv"><img src="/photos/kathakali.jpg" alt="" loading="lazy" /></figure>
     </div>
-    <p id="nores" hidden>No journey matches that yet. <a href="#enquire">Ask DV</a> and a route can be built around it.</p>
-    <div class="mosaic" id="mosaic">{tours.map((t, i) => <TourCard t={t} i={i} />)}</div>
+    <div class="award rv"><div><b>22</b>years on the road</div><div><b>{tours.length}</b>ready routes</div><div><b>1</b>accountable leader</div></div>
   </div></section>
 
-  <section class="sec night" id="gallery"><div class="wrap">
-    <div class="shead"><div><h2>Through the lens on the road</h2><p>Photographs from journeys across India, taken by DV.</p></div>
-      <div class="arrows"><button type="button" id="prev" aria-label="Previous photo">‹</button><button type="button" id="next" aria-label="Next photo">›</button></div></div>
-    <div class="gstrip" id="gstrip" tabindex="0" aria-label="Photo gallery">
-      {gallery.map(([f, c], i) => <figure class="shot"><div class="ph" style={`background:linear-gradient(160deg,${tints[i % tints.length]})`}><img src={`/photos/${f}`} alt={c} loading="lazy" data-fallback /></div><figcaption>{c}</figcaption></figure>)}
+  <section class="dark" id="regions" aria-label="Destinations">
+    <div class="regions">
+      {regions.map(([name, img, line, slug]) => <a class="reg" href={`/journeys/${slug}/`}><img src={`/photos/${img}`} alt="" loading="lazy" /><span>{name}</span><small>{line}</small></a>)}
     </div>
+  </section>
+
+  <section class="sec center" id="ideas"><div class="wrap">
+    <span class="hand rv">Your next journey</span>
+    <h2 class="h-lg rv">Where to begin</h2>
+    <div class="tabs rv" role="tablist" aria-label="Browse ideas">
+      <button type="button" role="tab" id="t-style" aria-selected="true" aria-controls="p-style">By interest</button>
+      <button type="button" role="tab" id="t-season" aria-selected="false" aria-controls="p-season">By season</button>
+    </div>
+    <ul class="ideas" id="p-style" role="tabpanel" aria-labelledby="t-style">
+      {styles.map(([s]) => <li><a href="#itineraries" data-f={s} data-img={`/photos/${styleImages[s]}`}>{s}<small>{nFor(s)} journeys</small></a></li>)}
+    </ul>
+    <ul class="ideas" id="p-season" role="tabpanel" aria-labelledby="t-season" hidden>
+      {seasons.map(([when, what, slug, img]) => <li><a href={`/journeys/${slug}/`} data-img={`/photos/${img}`}>{what}<small>{when}</small></a></li>)}
+    </ul>
+    <div class="peek" id="peek" aria-hidden="true"></div>
   </div></section>
 
-  <section class="sec paper" id="about"><div class="wrap about">
-    <div class="portrait"><span>Portrait of DV</span><img src="/photos/dv.jpg" alt="DV, founder of Travel with DV" data-fallback /></div>
-    <div>
-      <h2>Meet DV</h2>
-      <p class="big">Twenty-two years of leading, booking and managing tours teaches you what brochures never say: which room faces the sunrise, which road to avoid, and when to simply stay another hour.</p>
+  <section class="sec dark" id="about"><div class="wrap about">
+    <figure class="rv"><img src="/photos/moustache.jpg" alt="Portrait of a Rajasthani elder, photographed by DV" loading="lazy" /></figure>
+    <div class="rv">
+      <span class="hand">Be our guest</span>
+      <h2 class="h-lg">Twenty-two years of knowing which room faces the sunrise.</h2>
+      <p style="margin-top:24px;max-width:34em">DV has booked, organised and led journeys across India for more than two decades. That means knowing which road to avoid, which festival day is worth the crowd, and when to simply stay another hour.</p>
       <div class="pillars">
-        <div><b>One accountable leader</b><span>From first message to final goodbye, you deal with the same experienced person.</span></div>
+        <div><b>One accountable leader</b><span>From first message to final goodbye, you deal with the same person.</span></div>
         <div><b>Unhurried by design</b><span>Fewer stops, longer stays and time to let a place settle.</span></div>
         <div><b>Rooted in India</b><span>Local hosts, drivers and guides who have worked together for years.</span></div>
       </div>
+      <a class="btn light" href="#enquire">Plan with DV <span class="ar" set:html={arrow} /></a>
     </div>
   </div></section>
 
-  <section class="sec" id="reviews"><div class="wrap">
-    <div class="shead"><div><h2>Travellers on the road with DV</h2><p>Words from the people who have travelled with us.</p></div></div>
-    <div class="revs">
-      <div class="rev"><q>Review to be added.</q><div class="who"><i>P</i><div><b>Patsy</b><span>Private journey through India</span></div></div></div>
-      <div class="rev"><q>Review to be added.</q><div class="who"><i>R</i><div><b>Rick</b><span>Private journey through India</span></div></div></div>
+  <section class="sec" id="itineraries"><div class="wrap">
+    <div class="center">
+      <span class="hand rv">Get inspired</span>
+      <h2 class="h-lg rv">{count} journeys, drawn from real roads</h2>
+      <p class="muted rv" style="max-width:36em;margin:18px auto 0">Each one began as a journey planned for real travellers. Dates, stays and pace are always reshaped around you.</p>
+      <div class="ftabs"><div class="tabs" id="chips" role="group" aria-label="Filter journeys">
+        {['All', ...styles.map(([s]) => s)].map((c) => <button type="button" aria-pressed={c === 'All' ? 'true' : 'false'} aria-selected={c === 'All' ? 'true' : 'false'}>{c}</button>)}
+      </div></div>
     </div>
+    <p id="nores" hidden>No journey matches that yet. <a href="#enquire">Ask DV</a> and a route can be built around it.</p>
+    <div class="trips" id="trips">{tours.map((t, i) => <TourCard t={t} i={i} />)}</div>
   </div></section>
 
-  <section class="sec paper" id="faq"><div class="wrap">
-    <div class="shead"><div><h2>Questions, answered</h2></div></div>
+  {shown.length > 0 && <section aria-label="Traveller reviews" style="padding-bottom:clamp(72px,10vw,140px)"><div class="band">
+    <span class="hand" style="color:#fff">In your words</span>
+    {shown.map((r, i) => <div class="rq" hidden={i > 0}><q>{r.text}</q><cite>{r.name}{r.when && ` (${r.when})`}</cite></div>)}
+  </div></section>}
+
+  <section class="sec" id="gallery" style="padding-top:0">
+    <div class="wrap center">
+      <span class="hand rv">On the road</span>
+      <h2 class="h-lg rv" style="margin-bottom:clamp(36px,5vw,64px)">Through DV's lens</h2>
+    </div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Photographs by DV">
+      {gallery.map(([f, c]) => <figure><img src={`/photos/${f}`} alt={c} loading="lazy" decoding="async" data-fallback /><figcaption>{c}</figcaption></figure>)}
+    </div>
+    <div class="arrows"><button type="button" id="prev" aria-label="Previous photographs" set:html={back} /><button type="button" id="next" aria-label="Next photographs" set:html={arrow} /></div>
+  </section>
+
+  <section class="sec" id="faq" style="background:var(--sand)"><div class="wrap faqgrid">
+    <div class="rv"><span class="hand">Good to know</span><h2 class="h-lg">Questions, answered</h2></div>
     <div class="faq">{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
   </div></section>
 
   <Enquire />
-
-  <section class="sec paper" style="padding:48px 0"><div class="wrap stats">
-    <div><b class="g">22</b><span>years on the road</span></div>
-    <div><b class="g">{tours.length}</b><span>ready-made routes</span></div>
-    <div><b class="g">5</b><span>ways to travel</span></div>
-    <div><b class="g">1</b><span>accountable leader</span></div>
-  </div></section>
 </Base>
 
 <script>
   const $ = (id: string) => document.getElementById(id)!;
-  // hero slideshow, only with photos that load
-  const sl = [...document.querySelectorAll<HTMLElement>('.sl')];
-  const ok: number[] = []; let si = 0;
-  const show = (i: number) => { sl.forEach((d) => d.classList.remove('on')); sl[i].classList.add('on'); $('cap').textContent = sl[i].dataset.cap!; };
-  sl.forEach((d, i) => { const im = new Image(); im.onload = () => { d.style.backgroundImage = `url(${d.dataset.src})`; ok.push(i); if (ok.length === 1) show(i); }; im.src = d.dataset.src!; });
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (ok.length > 1) { si = (si + 1) % ok.length; show(ok[si]); } }, 6000);
+  // hero slideshow (preloads each photo before showing it)
+  const sl = [...document.querySelectorAll<HTMLElement>('.hero .sl')];
+  const dots = [...document.querySelectorAll<HTMLButtonElement>('#dots button')];
+  let si = 0;
+  const show = (i: number) => {
+    const d = sl[i];
+    const go = () => { sl.forEach((x) => x.classList.remove('on')); dots.forEach((x) => x.classList.remove('on')); d.classList.add('on'); dots[i].classList.add('on'); $('cap').textContent = d.dataset.cap!; si = i; };
+    if (d.style.backgroundImage) return go();
+    const im = new Image(); im.onload = () => { d.style.backgroundImage = `url(${d.dataset.src})`; go(); }; im.src = d.dataset.src!;
+  };
+  dots.forEach((b, i) => b.addEventListener('click', () => show(i)));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (!document.hidden) show((si + 1) % sl.length); }, 6500);
 
-  // filters, search and saved journeys
-  const cards = [...document.querySelectorAll<HTMLElement>('#mosaic .card')];
-  let saved: number[] = []; try { saved = JSON.parse(localStorage.getItem('dv-saved') || '[]'); } catch {}
-  cards.forEach((c, i) => c.querySelector('.save')?.setAttribute('aria-pressed', String(saved.includes(i))));
-  const apply = (f: string, q = '') => {
-    document.querySelectorAll('#chips button').forEach((b) => b.setAttribute('aria-pressed', String(b.textContent === f)));
+  // ideas tabs + image peek
+  const tabs = [$('t-style'), $('t-season')];
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', String(on)); $(x.getAttribute('aria-controls')!).hidden = !on; });
+  }));
+  const peek = $('peek');
+  document.querySelectorAll<HTMLElement>('.ideas a').forEach((a) => {
+    a.addEventListener('mouseenter', () => { peek.style.backgroundImage = `url(${a.dataset.img})`; peek.classList.add('on'); });
+    a.addEventListener('mouseleave', () => peek.classList.remove('on'));
+    a.addEventListener('mousemove', (e) => { peek.style.left = e.clientX + 170 + 'px'; peek.style.top = e.clientY + 'px'; });
+  });
+
+  // itinerary filter
+  const cards = [...document.querySelectorAll<HTMLElement>('#trips .trip')];
+  const apply = (f: string) => {
+    document.querySelectorAll('#chips button').forEach((b) => { const on = b.textContent === f; b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-selected', String(on)); });
     let n = 0;
-    cards.forEach((c, i) => {
-      const hitF = f === 'All' || (f === 'Saved' ? saved.includes(i) : c.dataset.tags!.split('|').includes(f));
-      const hitQ = !q || c.textContent!.toLowerCase().includes(q);
-      c.hidden = !(hitF && hitQ); if (!c.hidden) n++;
-    });
+    cards.forEach((c) => { c.hidden = !(f === 'All' || c.dataset.tags!.split('|').includes(f)); if (!c.hidden) { n++; c.classList.add('in'); } });
     $('nores').hidden = n > 0;
   };
   $('chips').addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest('button'); if (b) apply(b.textContent!); });
-  document.querySelectorAll('#pills, #ways').forEach((el) => el.addEventListener('click', (e) => { const a = (e.target as HTMLElement).closest<HTMLElement>('[data-f]'); if (a) apply(a.dataset.f!); }));
-  $('hsearch').addEventListener('submit', (e) => { e.preventDefault(); apply('All', ($('hq') as HTMLInputElement).value.trim().toLowerCase()); $('itineraries').scrollIntoView(); });
-  $('mosaic').addEventListener('click', (e) => {
-    const sv = (e.target as HTMLElement).closest('.save'); if (!sv) return;
-    const i = +sv.closest<HTMLElement>('.card')!.dataset.i!;
-    saved = saved.includes(i) ? saved.filter((n) => n !== i) : [...saved, i];
-    sv.setAttribute('aria-pressed', String(saved.includes(i)));
-    try { localStorage.setItem('dv-saved', JSON.stringify(saved)); } catch {}
-  });
+  $('p-style').addEventListener('click', (e) => { const a = (e.target as HTMLElement).closest<HTMLElement>('[data-f]'); if (a) { peek.classList.remove('on'); apply(a.dataset.f!); } });
 
   // gallery
-  const gs = $('gstrip');
-  const step = (d: number) => gs.scrollBy({ left: d * ((gs.querySelector('.shot') as HTMLElement).offsetWidth + 14), behavior: 'smooth' });
+  const gal = $('gal');
+  const step = (d: number) => gal.scrollBy({ left: d * gal.clientWidth * 0.7, behavior: 'smooth' });
   $('prev').addEventListener('click', () => step(-1)); $('next').addEventListener('click', () => step(1));
-  gs.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { step(1); e.preventDefault(); } if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); } });
+  gal.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { step(1); e.preventDefault(); } if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); } });
 </script>

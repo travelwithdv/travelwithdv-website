@@ -13,14 +13,6 @@ export const styles: [string, string][] = [
   ['Fairs and festivals', 'Pushkar, Holi, Diwali and regional melas, with the right vantage point and the right guide.'],
 ];
 
-export const icons: Record<string, string> = {
-  Photography: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/></svg>',
-  Wildlife: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="9" r="2"/><circle cx="10" cy="5" r="2"/><circle cx="15" cy="5" r="2"/><circle cx="19" cy="9" r="2"/><path d="M12.5 11c-3 0-5.5 4-5.5 6.5 0 1.7 1.5 2.5 3 2.5 1 0 1.7-.5 2.5-.5s1.5.5 2.5.5c1.5 0 3-.8 3-2.5 0-2.5-2.5-6.5-5.5-6.5z"/></svg>',
-  Heritage: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V11h14v10M12 3l7 8H5z"/><path d="M9 21v-5h6v5"/></svg>',
-  Culture: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12c0 4.4 3.6 8 8 8s8-3.6 8-8H4z"/><path d="M12 12c0-3 1.5-5 4-6M9 12c0-2 .5-3.5 1.5-4.5"/></svg>',
-  'Fairs and festivals': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c2 3 3 5 3 7a3 3 0 0 1-6 0c0-2 1-4 3-7z"/><path d="M5 15h14l-2 5H7z"/></svg>',
-};
-
 export const gallery: [string, string][] = [
   ['hero.jpg', 'Sunrise on the Ganges, Varanasi'], ['theyyam.jpg', 'Theyyam ritual, Kerala'], ['tiger.jpg', 'Tiger at a waterhole, Ranthambore'],
   ['ladakh.jpg', 'Monks above the Indus valley, Ladakh'], ['elephant.jpg', 'Elephant festival, Kerala'], ['kumbh.jpg', 'Sadhu at the Kumbh Mela'],
@@ -38,4 +30,33 @@ export const faqs: [string, string][] = [
   ['When are tiger reserves best visited?', 'Most reserves are open from October to June, and sightings are often best in the hotter, drier months.'],
 ];
 
+// kept for card fallbacks
 export const tints = ['#FF6A00,#2A0E1F', '#E0115F,#2A0E1F', '#0E7C86,#3D1229', '#FFB300,#5A1A3A', '#7B1FA2,#2A0E1F', '#C2185B,#FF6A00'];
+
+export const styleImages: Record<string, string> = {
+  Photography: 'kumbh.jpg', Wildlife: 'tiger.jpg', Heritage: 'thiksey.jpg', Culture: 'gavri.jpg', 'Fairs and festivals': 'gujarat-fair.jpg',
+};
+
+// [name, photo, line, journey slug]
+export const regions: [string, string, string, string][] = [
+  ['Rajasthan', 'camel-sunset.jpg', 'Desert forts, camel fairs and tiger country.', 'private-rajasthan-tiger-country'],
+  ['Ladakh', 'pangong.jpg', 'High passes, monasteries and lakes the colour of sky.', 'spiti-valley-ladakh-kashmir'],
+  ['Kerala', 'elephant.jpg', 'Temple festivals, Theyyam nights and slow backwaters.', 'south-india-theyyam-elephant-festival'],
+  ['Varanasi', 'aarti.jpg', 'Lamps on the river and dawn on the ghats.', 'kolkata-varanasi-nagaland'],
+  ['Gujarat', 'rann.jpg', 'Salt flats, step wells and tribal fairs.', 'gujarat-baneshwar-fair'],
+];
+
+// [when, what, journey slug, photo]
+export const seasons: [string, string, string, string][] = [
+  ['October to March', 'Rajasthan and the Golden Triangle', 'north-india-varanasi-tigers-rajasthan', 'camel-fair.jpg'],
+  ['December to March', 'Theyyam season in North Kerala', 'south-india-theyyam-elephant-festival', 'theyyam.jpg'],
+  ['January and February', 'Gujarat and the Baneshwar Fair', 'gujarat-baneshwar-fair', 'gujarat-fair.jpg'],
+  ['March to June', 'Tiger reserves at their best', 'private-rajasthan-tiger-country', 'tiger.jpg'],
+  ['June to September', 'Ladakh, Spiti and Kashmir', 'spiti-valley-ladakh-kashmir', 'ladakh.jpg'],
+];
+
+// Add real traveller words here; the reviews band only shows when at least one has text.
+export const reviews: { text: string; name: string; when: string }[] = [
+  { text: '', name: 'Patsy', when: '' },
+  { text: '', name: 'Rick', when: '' },
+];
