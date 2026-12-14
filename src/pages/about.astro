@@ -21,11 +21,11 @@ const faqs: [string, string][] = [
   ['How do I contact DV?', `By email at ${site.email}, on WhatsApp at ${site.phone}, or through the enquiry form on this site. You can also follow DV on Instagram (@dv_digvijay_singh) and Facebook (dv.singhjagat).`],
 ];
 ---
-<Base title="Digvijay Singh Jagat (DV), Tour Leader in Udaipur and India" description={`Digvijay Singh Jagat (DV), licensed tour leader from Udaipur. Guiding since 2004, photography tour leader, host to ${founder.clients}+ travellers, mostly from the USA.`} image="/photos/moustache.jpg" schema={[person, profile]} md="/about.md">
-  <PageHero kicker="Meet the founder" title="Digvijay Singh Jagat, known as DV" sub={`Tour leader from Udaipur. Guiding since 2004, and host to more than ${founder.clients} travellers from around the world.`} crumbs={[['About DV', '/about/']]} />
+<Base title="Digvijay Singh Jagat (DV), Tour Leader in Udaipur and India" description={`Digvijay Singh Jagat (DV), licensed tour leader from Udaipur. Guiding since 2004, photography tour leader, host to ${founder.clients}+ travellers, mostly from the USA.`} image="/photos/dv-mural.jpg" schema={[person, profile]} md="/about.md">
+  <PageHero image="dv-mural.jpg" kicker="Meet the founder" title="Digvijay Singh Jagat, known as DV" sub={`Tour leader from Udaipur. Guiding since 2004, and host to more than ${founder.clients} travellers from around the world.`} crumbs={[['About DV', '/about/']]} />
 
   <section class="sec" style="padding-top:clamp(32px,4vw,56px)"><div class="wrap about" style="align-items:start">
-    <figure class="rv" style="margin:0;aspect-ratio:4/5;overflow:hidden;background:var(--sand)"><img src="/photos/moustache.jpg" alt="Portrait of a Rajasthani elder, photographed by DV" style="width:100%;height:100%;object-fit:cover" /><figcaption class="muted" style="font-size:13.5px;margin-top:10px">Rajasthan, photographed by DV.</figcaption></figure>
+    <figure class="rv" style="margin:0;aspect-ratio:4/5;overflow:hidden;background:var(--sand)"><img src={`/photos/${founder.photo}`} alt="Digvijay Singh Jagat (DV), tour leader from Udaipur, with his camera" style="width:100%;height:100%;object-fit:cover" /></figure>
     <article class="prose" style="margin:0">
       <p>Most people who travel with DV first know him as a voice on WhatsApp, answering a question about the best week for the camel fair or whether a tiger safari fits between two cities. By the end of the journey he is usually the person they recommend to their friends.</p>
 
@@ -78,6 +78,12 @@ const faqs: [string, string][] = [
     <ul class="roles">{founder.roles.map((r) => { const l = /Camp/.test(r) ? '/sajjanbagh-camp-udaipur/' : /Jagat Hotel/.test(r) ? founder.hotel : /Shades/.test(r) ? founder.shades : ''; return <li>{l ? <a href={l} {...(l.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{r}</a> : r}</li>; })}</ul>
   </div></section>
 
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <span class="hand">On the road</span>
+    <h2 class="h-lg" style="margin:10px 0 28px">DV in the field</h2>
+    <div class="roadgal">{founder.road.map(([f, c]) => <figure class="rv"><img src={`/photos/${f}`} alt={`DV (Digvijay Singh Jagat): ${c}`} loading="lazy" /><figcaption>{c}</figcaption></figure>)}</div>
+  </div></section>
+
   <Faq items={faqs} title="About DV" kicker="In brief" />
   <Enquire />
 </Base>
@@ -87,5 +93,8 @@ const faqs: [string, string][] = [
   .tline b{font-family:var(--serif,'Cormorant Garamond',serif);font-size:24px;font-weight:400;color:var(--sindoor,#B8401F)}
   .roles{columns:2;column-gap:40px;padding-left:18px;margin-top:12px}
   .roles li{margin:0 0 8px;break-inside:avoid}
+  .roadgal{columns:3 260px;column-gap:16px}
+  .roadgal figure{margin:0 0 16px;break-inside:avoid}.roadgal img{width:100%;display:block;background:var(--sand)}
+  .roadgal figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
   @media (max-width:700px){.tline li{grid-template-columns:1fr;gap:4px}.roles{columns:1}}
 </style>

@@ -18,7 +18,7 @@ const article = { '@context': 'https://schema.org', '@type': 'Article', headline
 ---
 <Base title={fm.title} description={fm.description} image={`/photos/${fm.image}`} overlay type="article" schema={[article]} md={`/journal/${fm.slug}.md`}>
   <PageHero image={fm.image} kicker="From the journal" title={fm.title} crumbs={[['Journal', '/journal/'], [fm.title, `/journal/${fm.slug}/`]]}>
-    <div class="byline"><span>By <a href="/about/" style="color:inherit">DV</a></span><span>·</span><time datetime={isoDate(fm.date)}>{niceDate(fm.date)}</time><span>·</span><span>{Math.max(3, Math.round(words / 220))} min read</span></div>
+    <div class="byline"><span style="display:inline-flex;align-items:center;gap:8px"><img src="/photos/dv-portrait.jpg" alt="" width="28" height="28" style="width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 15%" />By <a href="/about/" style="color:inherit">Digvijay Singh Jagat (DV)</a></span><span>·</span><time datetime={isoDate(fm.date)}>{niceDate(fm.date)}</time><span>·</span><span>{Math.max(3, Math.round(words / 220))} min read</span></div>
   </PageHero>
   <section class="sec" style="padding-top:clamp(40px,5vw,72px)"><div class="wrap"><article class="prose"><p.Content /></article></div></section>
   {rel.length > 0 && <section class="sec" style="background:var(--sand)"><div class="wrap">

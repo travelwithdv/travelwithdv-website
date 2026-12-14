@@ -12,6 +12,18 @@ export const founder = {
   name: 'Digvijay Singh Jagat',
   short: 'DV',
   home: 'Udaipur, Rajasthan',
+  photo: 'dv-portrait.jpg',
+  road: [
+    ['dv-leading-ladakh.jpg', 'A photography group DV led in Ladakh, photographed by DV'],
+    ['dv-nubra.jpg', 'Among the mountains of Ladakh'],
+    ['dv-pangong.jpg', 'At Pangong Tso, Ladakh'],
+    ['dv-monastery.jpg', 'At a monastery in Ladakh'],
+    ['dv-jaipur.jpg', 'In a palace courtyard in Rajasthan'],
+    ['dv-rann.jpg', 'Out on the salt pans'],
+    ['dv-temple.jpg', 'In an ancient temple hall'],
+    ['dv-colonnade.jpg', 'Walking a temple colonnade, camera in hand'],
+    ['dv-fatehpur.jpg', 'Against carved stone, with his camera'],
+  ] as [string, string][],
   clients: '1,800',
   instagram: 'https://www.instagram.com/dv_digvijay_singh/',
   igHandle: '@dv_digvijay_singh',
@@ -45,7 +57,7 @@ export const founderSchema = (u: (p: string) => string) => ({
   jobTitle: 'Founder and tour leader',
   description: `${founder.name} (${founder.short}) is a tour leader from Udaipur, India. He has guided since 2004, led photography tours across India, and has looked after more than ${founder.clients} travellers, most of them from the USA.`,
   url: u('/about/'),
-  image: u('/photos/moustache.jpg'),
+  image: u('/photos/dv-portrait.jpg'),
   email: site.email,
   telephone: site.phone,
   sameAs: [founder.instagram, founder.facebook],
@@ -130,6 +142,7 @@ export const reviews: { text: string; name: string; when: string }[] = [
 
 // Where to centre each photo when it is cropped to a tall shape on phones (x% y%).
 export const focus: Record<string, string> = {
+  'dv-mural.jpg': '30% 50%',
   'hero.jpg': '34% 50%', 'tiger.jpg': '76% 50%', 'aarti.jpg': '74% 40%', 'ladakh.jpg': '58% 50%',
   'camel-sunset.jpg': '34% 60%', 'camel-fair.jpg': '78% 50%', 'fishing.jpg': '42% 50%', 'kathakali.jpg': '35% 40%',
   'moustache.jpg': '45% 50%', 'kumbh.jpg': '30% 40%', 'rann.jpg': '42% 50%', 'tribal.jpg': '45% 45%',
