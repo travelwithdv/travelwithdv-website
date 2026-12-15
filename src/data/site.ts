@@ -148,7 +148,7 @@ export const focus: Record<string, string> = {
   'dv-mural.jpg': '30% 50%',
   'hero.jpg': '34% 50%', 'tiger.jpg': '76% 50%', 'aarti.jpg': '74% 40%', 'ladakh.jpg': '58% 50%',
   'camel-sunset.jpg': '34% 60%', 'camel-fair.jpg': '78% 50%', 'fishing.jpg': '42% 50%', 'kathakali.jpg': '35% 40%',
-  'moustache.jpg': '45% 50%', 'kumbh.jpg': '30% 40%', 'rann.jpg': '42% 50%', 'tribal.jpg': '45% 45%', 'o-market-women-beads.jpg': '50% 30%', 'n-elder-spear.jpg': '45% 35%', 'n-three-elders.jpg': '50% 35%',
+  'moustache.jpg': '45% 50%', 'kumbh.jpg': '30% 40%', 'rann.jpg': '42% 50%', 'tribal.jpg': '45% 45%', 'o-market-women-beads.jpg': '50% 30%', 'n-elder-spear.jpg': '45% 35%', 'n-three-elders.jpg': '50% 35%', 'h-kochi-nets.jpg': '45% 40%',
   'theyyam.jpg': '50% 30%', 'kashmir.jpg': '50% 30%',
 };
 export const focusOf = (f: string) => focus[f] ?? '50% 50%';
