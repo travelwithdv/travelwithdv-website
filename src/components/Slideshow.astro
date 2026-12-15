@@ -1,0 +1,84 @@
+---
+// A light photo slideshow with optional background music. Music never autoplays; the visitor turns it on.
+import { captions } from '../data/slideshows';
+interface Props { photos: string[]; title: string }
+const { photos, title } = Astro.props;
+const id = 'ss' + Math.abs([...title].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7));
+---
+{photos.length >= 3 && <section class="sec slides-sec" style="padding-top:0"><div class="wrap">
+  <span class="hand">In pictures</span>
+  <h2 class="h-md" style="margin:6px 0 22px">Moments from this journey</h2>
+  <div class="slides" id={id} data-n={photos.length}>
+    {photos.map((p, i) => (
+      <figure class={i === 0 ? 'slide on' : 'slide'} aria-hidden={i === 0 ? 'false' : 'true'}>
+        <div class="bg" style={`background-image:url(/photos/${p})`}></div>
+        <img src={`/photos/${p}`} alt={captions[p] ?? `A photograph from the ${title} journey`} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+        <figcaption>{captions[p] ?? ''}</figcaption>
+      </figure>
+    ))}
+    <div class="ctrl">
+      <button type="button" class="b prev" aria-label="Previous photo">‹</button>
+      <button type="button" class="b play" aria-label="Pause slideshow">❚❚</button>
+      <button type="button" class="b next" aria-label="Next photo">›</button>
+      <button type="button" class="b music" aria-pressed="false">♪ Play with music</button>
+    </div>
+    <span class="count" aria-live="polite">1 / {photos.length}</span>
+    <div class="bar"><i></i></div>
+  </div>
+  <p class="muted credit">Photographs by DV. Music: an original raga-style piece made for Travel with DV.</p>
+</div></section>}
+<script>
+  const audio = (() => { let a: HTMLAudioElement | null = null; return () => (a ??= Object.assign(new Audio('/journey-music.mp3'), { loop: true, volume: 0.55 })); })();
+  document.querySelectorAll<HTMLElement>('.slides').forEach((root) => {
+    const slides = [...root.querySelectorAll<HTMLElement>('.slide')];
+    const count = root.querySelector('.count')!, bar = root.querySelector<HTMLElement>('.bar i')!;
+    const playBtn = root.querySelector<HTMLButtonElement>('.play')!, musicBtn = root.querySelector<HTMLButtonElement>('.music')!;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let i = 0, timer = 0, playing = !still;
+    const show = (n: number) => {
+      slides[i].classList.remove('on'); slides[i].setAttribute('aria-hidden', 'true');
+      i = (n + slides.length) % slides.length;
+      slides[i].classList.add('on'); slides[i].setAttribute('aria-hidden', 'false');
+      count.textContent = `${i + 1} / ${slides.length}`;
+      bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = playing ? '' : 'none';
+    };
+    const tick = () => { clearInterval(timer); if (playing) timer = window.setInterval(() => show(i + 1), 4500); };
+    const setPlay = (p: boolean) => { playing = p; playBtn.textContent = p ? '❚❚' : '▶'; playBtn.setAttribute('aria-label', p ? 'Pause slideshow' : 'Play slideshow'); root.classList.toggle('paused', !p); show(i); tick(); };
+    root.querySelector('.prev')!.addEventListener('click', () => { show(i - 1); tick(); });
+    root.querySelector('.next')!.addEventListener('click', () => { show(i + 1); tick(); });
+    playBtn.addEventListener('click', () => setPlay(!playing));
+    musicBtn.addEventListener('click', async () => {
+      const a = audio(), on = musicBtn.getAttribute('aria-pressed') !== 'true';
+      if (on) { try { await a.play(); } catch { return; } if (!playing) setPlay(true); } else a.pause();
+      musicBtn.setAttribute('aria-pressed', String(on)); musicBtn.textContent = on ? '♪ Music off' : '♪ Play with music';
+    });
+    let x0 = 0; root.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    root.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { show(i + (dx < 0 ? 1 : -1)); tick(); } });
+    // Only run while visible.
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting) clearInterval(timer); else tick(); }).observe(root);
+    setPlay(playing);
+  });
+</script>
+<style>
+  .slides{position:relative;aspect-ratio:16/9;background:#1b1512;overflow:hidden}
+  .slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.2s ease}
+  .slide.on{opacity:1}
+  .slide .bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(26px) brightness(.55)}
+  .slide img{position:relative;width:100%;height:100%;object-fit:contain;transform:scale(1);transition:transform 6s ease-out}
+  .slide.on img{transform:scale(1.06)}
+  .slides.paused .slide.on img{transform:scale(1.03)}
+  .slide figcaption{position:absolute;left:20px;bottom:64px;color:#fff;font-size:15px;text-shadow:0 1px 6px rgba(0,0,0,.7);max-width:70%}
+  .ctrl{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;align-items:center;padding:12px 16px;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+  .ctrl .b{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;min-width:40px;height:40px;padding:0 14px;font:500 15px var(--sans,sans-serif);cursor:pointer}
+  .ctrl .b:hover,.ctrl .b:focus-visible{background:rgba(255,255,255,.3)}
+  .ctrl .music{margin-left:auto;margin-right:56px}
+  .slides .count{position:absolute;top:12px;right:14px;color:#fff;font-size:13px;background:rgba(0,0,0,.35);padding:3px 9px;border-radius:999px}
+  .bar{position:absolute;left:0;right:0;top:0;height:3px;background:rgba(255,255,255,.15)}
+  .bar i{display:block;height:100%;width:100%;background:var(--marigold,#E39B1B);transform-origin:left;animation:ssbar 4.5s linear}
+  .slides.paused .bar i{animation:none;transform:scaleX(0)}
+  @keyframes ssbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .credit{font-size:13px;margin-top:10px}
+  @media(max-width:700px){.slides{aspect-ratio:4/5}.slide figcaption{bottom:58px;left:12px;font-size:13.5px;max-width:92%}.ctrl .music{margin-right:0}.ctrl .b{height:36px;min-width:36px;padding:0 10px}.ctrl{padding:10px}}
+  @media(prefers-reduced-motion:reduce){.slide,.slide img{transition:none}.slide.on img{transform:none}}
+  @media print{.slides-sec{display:none}}
+</style>

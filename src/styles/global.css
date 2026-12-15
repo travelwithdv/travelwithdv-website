@@ -86,7 +86,7 @@ em{font-style:italic}
 .collage .a{left:0;top:0;width:46%;height:72%}
 .collage .b{left:31%;top:18%;width:40%;height:76%;z-index:2;box-shadow:0 30px 60px -30px rgba(43,33,28,.45)}
 .collage .c{right:0;top:6%;width:30%;height:50%}
-.award{display:inline-flex;gap:28px;margin-top:40px;flex-wrap:wrap;justify-content:center;color:var(--muted);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.award{display:flex;width:fit-content;margin:56px auto 0;gap:28px;flex-wrap:wrap;justify-content:center;color:var(--muted);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
 .award b{display:block;font:300 44px/1 var(--serif);color:var(--text);letter-spacing:0;text-transform:none;margin-bottom:6px}
 
 /* regions: expanding panels */
@@ -287,3 +287,26 @@ em{font-style:italic}
 .byline{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;color:#ffffffd9;font-size:14.5px}
 .phero .byline{color:var(--muted)}
 .ftr .fgrid a{overflow-wrap:anywhere}
+
+/* Tables inside articles */
+.prose table{width:100%;border-collapse:collapse;margin:24px 0;font-size:15.5px}
+.prose th,.prose td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+.prose th{font-weight:600;border-bottom:2px solid var(--line)}
+@media(max-width:700px){.prose table{display:block;overflow-x:auto}}
+
+/* Journey map, print button and print layout */
+.mapgrid{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:900px){.mapgrid{grid-template-columns:1fr}}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-size:15px;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media print{
+  header,footer,nav,.cta,.more,.chiplinks,.noprint,.btn,.wabtn,.ledby a,.thero img,[class*="float"]{display:none!important}
+  body{background:#fff;color:#000}
+  .thero{height:auto!important;min-height:0!important;background:none!important;color:#000!important;display:block}
+  .thero::after{display:none}
+  .thero .in{padding:0 0 12px}
+  .thero .in,.thero h1{color:#000!important}
+  .side{position:static;background:none;padding:0}
+  .tgrid{display:block}
+  .rv{opacity:1!important;transform:none!important}
+  .sec{padding:16px 0!important}
+}
