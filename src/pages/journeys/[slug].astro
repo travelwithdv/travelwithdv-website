@@ -3,10 +3,6 @@ import Base from '../../layouts/Base.astro';
 import TourCard from '../../components/TourCard.astro';
 import Enquire from '../../components/Enquire.astro';
 import Faq from '../../components/Faq.astro';
-import RouteMap from '../../components/RouteMap.astro';
-import LedBy from '../../components/LedBy.astro';
-import Slideshow from '../../components/Slideshow.astro';
-import { slideshows } from '../../data/slideshows';
 import { tours, ends, stopsOf, tourFaqs, type Tour } from '../../data/tours';
 import { focusOf, waLink } from '../../data/site';
 import { styleForTag, destinations, destUrl, posts, postUrl } from '../../data/content';
@@ -59,8 +55,6 @@ const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', it
     <div><b>Price</b><span>On request, quoted for your dates</span></div>
   </div>
 
-  <Slideshow photos={slideshows[t.slug] ?? []} title={t.title} />
-
   <section class="sec"><div class="wrap tgrid">
     <div>
       <span class="hand">Day by day</span>
@@ -80,21 +74,8 @@ const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', it
       <p style="font-size:15.5px">{t.bestTime}</p>
       <a class="btn solid" href="#enquire">Plan this journey <span class="ar" set:html={arrow} /></a>
       <p style="margin:14px 0 0"><a class="mail" href={waLink(`Hello DV, I am interested in the ${t.title} journey.`)} target="_blank" rel="noopener">Or ask on WhatsApp</a></p>
-      <p class="noprint" style="margin:10px 0 0"><button type="button" class="linkbtn" onclick="window.print()">Print or save this itinerary as PDF</button></p>
     </aside>
   </div></section>
-
-  <section class="sec" style="padding-top:0"><div class="wrap mapgrid">
-    <div>
-      <span class="hand">On the map</span>
-      <h2 class="h-md">Where this journey goes</h2>
-      <p>{t.days} days across {stops.length} places, starting in {stops[0]} and ending in {stops[stops.length - 1]}. Because the trip is private, any stop can be dropped, added or given an extra night.</p>
-      <p class="muted" style="font-size:15px">Route: {t.route}.</p>
-    </div>
-    <RouteMap stops={stops} title={t.title} />
-  </div></section>
-
-  <LedBy />
 
   <Faq items={faqs} title={`About the ${t.title} journey`} />
 
