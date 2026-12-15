@@ -67,10 +67,20 @@ em{font-style:italic}
 
 /* hero */
 .hero{position:relative;height:100svh;min-height:560px;background:var(--ink2);color:#fff;overflow:hidden}
-.hero .sl{position:absolute;inset:0;opacity:0;transform:scale(1.06);transition:opacity 1.6s ease,transform 7s ease}
-.hero .sl img{width:100%;height:100%;object-fit:cover;object-position:var(--d,50% 50%)}
-@media(max-width:760px){.hero{height:calc(100svh - 54px);min-height:520px}.hero .sl img{object-position:var(--m,50% 50%)}.hero .in{padding-bottom:28px}.hero .cap{width:100%;justify-content:space-between}}
-.hero .sl.on{opacity:1;transform:scale(1)}
+.hero .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.8s cubic-bezier(.4,0,.2,1);overflow:hidden}
+.hero .sl img{position:absolute;inset:0;width:100%;height:100%}
+.hero .sl .bg{object-fit:cover;filter:blur(26px) brightness(.55) saturate(1.2);transform:scale(1.2)}
+.hero .sl .fg{object-fit:contain;object-position:50% 50%}
+.hero .sl.on{opacity:1;z-index:1}.hero .sl.was{z-index:0}
+.hero .sl.on .fg{animation:kb 8s ease-out both}
+.hero .sl.k1.on .fg{animation-name:kb1}.hero .sl.k2.on .fg{animation-name:kb2}.hero .sl.k3.on .fg{animation-name:kb3}
+.hero .sl.was .fg{transform:scale(1.04);transition:transform 1.8s ease}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1)}}
+@keyframes kb1{from{transform:scale(1) translateX(-.6%)}to{transform:scale(1.03) translateX(.6%)}}
+@keyframes kb2{from{transform:scale(1.04) translateY(.6%)}to{transform:scale(1) translateY(0)}}
+@keyframes kb3{from{transform:scale(1) translateX(.6%)}to{transform:scale(1.03) translateX(-.6%)}}
+@media(max-width:760px){.hero{height:calc(100svh - 54px);min-height:520px}.hero .sl .fg{object-position:50% 30%}.hero .in{padding-bottom:28px}.hero .cap{width:100%;justify-content:space-between;gap:10px}.hero .dots{gap:3px}.hero .dots button{width:9px}}
+@media(prefers-reduced-motion:reduce){.hero .sl.on .fg{animation:none}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,.45) 0%,rgba(20,14,10,0) 28%,rgba(20,14,10,0) 45%,rgba(20,14,10,.72) 100%)}
 .hero .in{position:absolute;inset:auto 0 0;z-index:2;padding:0 var(--pad) clamp(36px,6vw,72px);display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
 .hero .h-xl{color:#fff;max-width:11ch;margin:0}

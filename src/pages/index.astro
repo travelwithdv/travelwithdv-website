@@ -9,21 +9,26 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const back = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
 const words = ['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen','Twenty'];
 const count = words[tours.length] ?? String(tours.length);
-// [photo, caption, focus on wide screens, focus on phones]
-const slides: [string, string, string, string][] = [
-  ['h-jaisalmer-camel.jpg', 'Leading a camel over the dunes, Jaisalmer', '50% 50%', '30% 50%'],
-  ['h-varanasi-sunrise.jpg', 'Sunrise on the Ganges, Varanasi', '50% 50%', '48% 50%'],
-  ['h-ladakh-monks.jpg', 'Monks above the Indus valley, Ladakh', '50% 50%', '50% 50%'],
-  ['h-kochi-nets.jpg', 'Chinese fishing nets at sunset, Kochi', '50% 50%', '45% 50%'],
-  ['h-jaipur-guards.jpg', 'Palace guards, City Palace, Jaipur', '50% 50%', '52% 50%'],
-  ['h-dyed-cloth.jpg', 'Freshly dyed cloth drying in the sun', '50% 50%', '45% 50%'],
-  ['h-taj-mahal.jpg', 'The Taj Mahal, Agra', '50% 40%', '52% 40%'],
-  ['h-thiksey-mani.jpg', 'Mani stones below Thiksey Monastery, Ladakh', '50% 50%', '62% 50%'],
-  ['h-gangaur-udaipur.jpg', 'Gangaur festival at the ghats, Udaipur', '50% 45%', '46% 45%'],
-  ['h-pushkar-camels.jpg', 'Camels at the water, Pushkar Camel Fair', '50% 40%', '62% 40%'],
-  ['h-jodhpur-blue.jpg', 'A doorway in the blue city, Jodhpur', '50% 50%', '33% 50%'],
-  ['h-young-monk.jpg', 'A young monk on the tea run, Ladakh', '50% 50%', '50% 50%'],
-  ['h-village-portrait.jpg', 'A village portrait, western India', '50% 35%', '50% 35%'],
+// Order cycles face, festival, person, activity, place so it never feels repetitive.
+const slides: [string, string][] = [
+  ['h-village-portrait.jpg', 'A village portrait, western India'],
+  ['h-gangaur-udaipur.jpg', 'Gangaur festival at the ghats, Udaipur'],
+  ['h-jaipur-guards.jpg', 'Palace guards, City Palace, Jaipur'],
+  ['h-dyed-cloth.jpg', 'Freshly dyed cloth drying in the sun'],
+  ['h-varanasi-sunrise.jpg', 'Sunrise on the Ganges, Varanasi'],
+  ['h-women-blue.jpg', 'Friends in a desert village'],
+  ['h-theyyam.jpg', 'Theyyam, North Kerala'],
+  ['h-ladakh-monks.jpg', 'Monks above the Indus valley, Ladakh'],
+  ['h-young-monk.jpg', 'A young monk on the tea run, Ladakh'],
+  ['h-taj-mahal.jpg', 'The Taj Mahal, Agra'],
+  ['h-camel-herder.jpg', 'A herder and his camels'],
+  ['h-pushkar-camels.jpg', 'Camels at the water, Pushkar Camel Fair'],
+  ['h-jodhpur-blue.jpg', 'A doorway in the blue city, Jodhpur'],
+  ['h-jaisalmer-camel.jpg', 'Leading a camel over the dunes, Jaisalmer'],
+  ['h-thiksey-mani.jpg', 'Mani stones below Thiksey Monastery, Ladakh'],
+  ['h-mosque-prayer.jpg', 'Prayer among the pillars, Ahmedabad'],
+  ['h-kochi-nets.jpg', 'Chinese fishing nets at sunset, Kochi'],
+  ['h-camel-rider.jpg', 'Riding the dunes at sunset, Thar Desert'],
 ];
 const nFor = (s: string) => tours.filter((t) => t.tags.includes(s)).length;
 const shown = reviews.filter((r) => r.text);
@@ -31,7 +36,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 ---
 <Base image="/photos/hero.jpg" overlay md="/index.md" schema={[faqSchema]}>
   <section class="hero" aria-label="Introduction">
-    {slides.map(([f, c, d, m], i) => <div class={`sl${i === 0 ? ' on' : ''}`} data-cap={c}><img src={`/photos/${f}`} alt={c} style={`--d:${d};--m:${m}`} fetchpriority={i === 0 ? 'high' : 'low'} decoding="async" /></div>)}
+    {slides.map(([f, c], i) => <div class={`sl k${i % 4}${i === 0 ? ' on' : ''}`} data-cap={c} data-src={`/photos/${f}`}>{i < 2 ? <><img class="bg" src={`/photos/${f}`} alt="" aria-hidden="true" decoding="async" /><img class="fg" src={`/photos/${f}`} alt={c} fetchpriority={i === 0 ? 'high' : 'low'} decoding="async" /></> : <><img class="bg" alt="" aria-hidden="true" decoding="async" /><img class="fg" alt={c} decoding="async" /></>}</div>)}
     <div class="in">
       <div>
         <p class="h-xl" role="presentation">India, seen <em>slowly</em>.</p>
@@ -139,18 +144,24 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
   const sl = [...document.querySelectorAll<HTMLElement>('.hero .sl')];
   const dots = [...document.querySelectorAll<HTMLButtonElement>('#dots button')];
   let si = 0;
-  const ready = (i: number) => { const im = sl[i].querySelector('img')!; return im.complete && im.naturalWidth > 0; };
+  const load = (i: number) => { const x = sl[i % sl.length]; x.querySelectorAll('img').forEach((im) => { if (!im.getAttribute('src')) im.src = x.dataset.src!; }); };
+  const ready = (i: number) => { load(i); const im = sl[i].querySelector<HTMLImageElement>('img.fg')!; return im.complete && im.naturalWidth > 0; };
   const show = (i: number) => {
+    load(i); load(i + 1);
+    sl.forEach((x, k) => x.classList.toggle('was', k === si && k !== i));
     sl.forEach((x, k) => x.classList.toggle('on', k === i)); dots.forEach((x, k) => x.classList.toggle('on', k === i));
     $('cap').textContent = sl[i].dataset.cap!; si = i;
   };
-  dots.forEach((b, i) => b.addEventListener('click', () => show(i)));
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
-    if (document.hidden) return;
-    let n = (si + 1) % sl.length; let tries = 0;
-    while (!ready(n) && tries++ < sl.length) n = (n + 1) % sl.length;
-    if (n !== si) show(n);
-  }, 6500);
+  const auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer = 0;
+  const next = () => {
+    const n = (si + 1) % sl.length;
+    if (document.hidden || !ready(n)) { timer = window.setTimeout(next, 1000); return; }
+    show(n); tick();
+  };
+  const tick = () => { clearTimeout(timer); if (auto) timer = window.setTimeout(next, 6000); };
+  dots.forEach((b, i) => b.addEventListener('click', () => { show(i); tick(); }));
+  load(1); load(2); tick();
 
   // ideas tabs + image peek
   const tabs = [$('t-style'), $('t-season')];
