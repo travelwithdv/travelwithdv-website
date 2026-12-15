@@ -92,7 +92,7 @@ export const slideshows: Record<string, string[]> = {
     'o-market-women-beads.jpg', 'o-women-neck-rings.jpg', 'o-woman-earrings.jpg', 'o-haat-vegetables.jpg', 'o-market-girl.jpg',
     'o-walk-to-haat.jpg', 'o-woman-coin-necklace.jpg', 'o-rice-planting.jpg', 'o-paddy-fields.jpg', 'o-girls-teal-wall.jpg',
     'o-potter-wheel.jpg', 'o-young-woman.jpg', 'o-forest-firewood.jpg', 'o-elder-smoking.jpg', 'o-hide-market.jpg',
-    'o-casting-net.jpg', 'g-tribal-odisha.jpg', 'tribal.jpg', 'o-kolkata-idol-makers.jpg', 'o-kolkata-market-stall.jpg',
+    'o-casting-net.jpg', 'g-tribal-odisha.jpg', 'o-kolkata-idol-makers.jpg', 'o-kolkata-market-stall.jpg',
     'o-kolkata-onion-cart.jpg', 'o-kolkata-market-morning.jpg', 'o-kolkata-temple.jpg',
   ],
   'kolkata-varanasi-nagaland': [...varanasi, 's-varanasi-sadhu.jpg'],
