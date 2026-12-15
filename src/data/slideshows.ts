@@ -78,7 +78,6 @@ const gujarat = ['gujarat-fair.jpg', 'smiles.jpg', 'rann.jpg', 'g-saltpans.jpg']
 export const slideshows: Record<string, string[]> = {
   'north-india-varanasi-tigers-rajasthan': [...varanasi.slice(0, 3), ...rajasthan, 's-udaipur-yatra.jpg', 's-gavri-mask.jpg'],
   'private-rajasthan-tiger-country': [...rajasthan, 'g-safari.jpg', 'camel-fair.jpg', 'g-colonnade.jpg'],
-  'glimpse-of-rajasthan-and-tigers': [...rajasthan, 'g-colonnade.jpg', 's-udaipur-yatra.jpg', 'gavri.jpg', 's-gavri-mask.jpg'],
   'grand-india-delhi-to-kolkata': ['tiger.jpg', 'rajasthan.jpg', 'moustache.jpg', 's-udaipur-yatra.jpg', ...varanasi],
   'karnataka-kerala-hampi-backwaters': kerala,
   'south-india-temples-hills-backwaters': [...kerala, 'drummers.jpg'],
