@@ -107,7 +107,7 @@ export const slideshows: Record<string, string[]> = {
   'karnataka-kerala-hampi-backwaters': kerala,
   'south-india-temples-hills-backwaters': [...kerala, 'drummers.jpg'],
   'deep-south-tamil-nadu-kerala': [...kerala, 'drummers.jpg'],
-  'tamil-nadu-chettinad-kerala-mumbai': ['h-kochi-nets.jpg', ...kerala, 's-kerala-procession.jpg', 'h-theyyam.jpg'],
+  'tamil-nadu-chettinad-kerala-mumbai': ['h-kochi-nets.jpg', ...kerala],
   'south-india-theyyam-elephant-festival': ['theyyam.jpg', 's-theyyam-face.jpg', 'elephant.jpg', 'drummers.jpg', 's-kerala-procession.jpg', 's-kerala-lamps.jpg', 'kathakali.jpg'],
   'spiti-valley-ladakh-kashmir': [...ladakh, 'g-taglangla.jpg', 'g-ladakh.jpg', 'g-monastery.jpg', 'kashmir.jpg'],
   'kashmir-ladakh-photography-tour': ['kashmir.jpg', 'g-brokpa.jpg', ...ladakh],
