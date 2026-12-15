@@ -5,6 +5,8 @@ import Enquire from '../../components/Enquire.astro';
 import Faq from '../../components/Faq.astro';
 import RouteMap from '../../components/RouteMap.astro';
 import LedBy from '../../components/LedBy.astro';
+import Slideshow from '../../components/Slideshow.astro';
+import { slideshows } from '../../data/slideshows';
 import { tours, ends, stopsOf, tourFaqs, type Tour } from '../../data/tours';
 import { focusOf, waLink } from '../../data/site';
 import { styleForTag, destinations, destUrl, posts, postUrl } from '../../data/content';
@@ -56,6 +58,8 @@ const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', it
     <div><b>Style</b><span>{t.tags.join(', ')}</span></div>
     <div><b>Price</b><span>On request, quoted for your dates</span></div>
   </div>
+
+  <Slideshow photos={slideshows[t.slug] ?? []} title={t.title} />
 
   <section class="sec"><div class="wrap tgrid">
     <div>
