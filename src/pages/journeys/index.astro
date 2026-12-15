@@ -3,22 +3,16 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import TourCard from '../../components/TourCard.astro';
 import Enquire from '../../components/Enquire.astro';
-import AllRoutesMap from '../../components/AllRoutesMap.astro';
 import { tours } from '../../data/tours';
 import { styles } from '../../data/content';
 const base = Astro.site;
 const url = (p: string) => (base ? new URL(p, base).href : p);
 const list = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Private journeys in India', itemListElement: tours.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: url(`/journeys/${t.slug}/`), name: t.title })) };
 ---
-<Base title={`Private India Tour Itineraries: ${tours.length} Journeys`} description={`${tours.length} detailed private itineraries across India: Rajasthan and tigers, Varanasi, Ladakh and Spiti, Kerala and Theyyam, Gujarat's tribal fairs and the North East. Day by day, with prices on request.`} schema={[list]} md="/journeys.md">
+<Base title="Private India Tour Itineraries: 14 Journeys" description={`${tours.length} detailed private itineraries across India: Rajasthan and tigers, Varanasi, Ladakh and Spiti, Kerala and Theyyam, Gujarat's tribal fairs and the North East. Day by day, with prices on request.`} schema={[list]} md="/journeys.md">
   <PageHero kicker="Get inspired" title="Journeys" sub="Every itinerary began as a real journey for real travellers. All are private, and all can be reshaped around you." crumbs={[['Journeys', '/journeys/']]}>
     <div class="chiplinks">{styles.map((s) => <a href={`/${s.frontmatter.slug}/`}>{s.frontmatter.title}</a>)}</div>
   </PageHero>
   <section class="sec" style="padding-top:24px"><div class="wrap"><div class="trips">{tours.map((t, i) => <TourCard t={t} i={i} />)}</div></div></section>
-  <section class="sec" style="padding-top:0"><div class="wrap">
-    <span class="hand">On the map</span>
-    <h2 class="h-lg" style="margin:10px 0 28px">Every journey, across India</h2>
-    <AllRoutesMap />
-  </div></section>
   <Enquire />
 </Base>
