@@ -86,7 +86,7 @@ em{font-style:italic}
 .collage .a{left:0;top:0;width:46%;height:72%}
 .collage .b{left:31%;top:18%;width:40%;height:76%;z-index:2;box-shadow:0 30px 60px -30px rgba(43,33,28,.45)}
 .collage .c{right:0;top:6%;width:30%;height:50%}
-.award{display:inline-flex;gap:28px;margin-top:40px;flex-wrap:wrap;justify-content:center;color:var(--muted);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.award{display:flex;width:fit-content;margin:56px auto 0;gap:28px;flex-wrap:wrap;justify-content:center;color:var(--muted);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
 .award b{display:block;font:300 44px/1 var(--serif);color:var(--text);letter-spacing:0;text-transform:none;margin-bottom:6px}
 
 /* regions: expanding panels */
