@@ -5,7 +5,7 @@ export const places: Record<string, [number, number]> = {
   Manvar: [26.4, 72.4], 'Chhatra Sagar (Nimaj)': [26.15, 74.0], Ranakpur: [25.12, 73.47], Kolkata: [22.57, 88.36],
   Mumbai: [19.08, 72.88], Hampi: [15.34, 76.46], Chitradurga: [14.23, 76.4], Chikmagalur: [13.32, 75.77], Belur: [13.16, 75.86],
   Halebid: [13.21, 75.99], Coorg: [12.42, 75.74], Bylakuppe: [12.43, 75.97], Kabini: [11.93, 76.36], Mysore: [12.3, 76.64],
-  Kochi: [9.93, 76.27], Cochin: [9.93, 76.27], 'Kerala backwaters': [9.5, 76.34], backwaters: [9.5, 76.34],
+  Kochi: [9.93, 76.27], Karaikudi: [10.07, 78.78], Thrissur: [10.53, 76.21], Cochin: [9.93, 76.27], 'Kerala backwaters': [9.5, 76.34], backwaters: [9.5, 76.34],
   Shravanabelagola: [12.86, 76.49], Hassan: [13.0, 76.1], Kumarakom: [9.62, 76.43], Periyar: [9.6, 77.16], Madurai: [9.93, 78.12],
   Mahabalipuram: [12.62, 80.19], Kanchipuram: [12.83, 79.7], Chennai: [13.08, 80.27], Pondicherry: [11.94, 79.81], Tanjore: [10.79, 79.14],
   Mararikulam: [9.6, 76.3], Hyderabad: [17.39, 78.49], Bidar: [17.91, 77.52], Gulbarga: [17.33, 76.83], Bijapur: [16.83, 75.71],

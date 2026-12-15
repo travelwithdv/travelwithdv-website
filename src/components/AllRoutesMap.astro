@@ -1,0 +1,47 @@
+---
+// Every journey's route on one map of India, drawn at build time. Coastline and land only, no political borders.
+import { geoMercator, geoPath } from 'd3-geo';
+import { feature } from 'topojson-client';
+import land from 'world-atlas/land-50m.json';
+import { places } from '../data/places';
+import { tours, stopsOf } from '../data/tours';
+const W = 760, H = 820, pad = 24;
+const box = { type: 'MultiPoint', coordinates: [[68, 8], [97.5, 35]] } as any;
+const proj = geoMercator().fitExtent([[pad, pad], [W - pad, H - pad]], box);
+proj.clipExtent([[0, 0], [W, H]]);
+const landD = geoPath(proj)(feature(land as any, (land as any).objects.land) as any) ?? '';
+const pt = (n: string) => { const ll = places[n]; if (!ll) return null; const [x, y] = proj([ll[1], ll[0]])!; return [+x.toFixed(1), +y.toFixed(1)] as [number, number]; };
+const colours = ['#B8401F', '#E39B1B', '#9E2A55', '#2E6F6B', '#5B4B8A', '#7A8B2E', '#C2632B', '#3C6E9E'];
+const routes = tours.map((t, i) => {
+  const ps = stopsOf(t).map(pt).filter(Boolean) as [number, number][];
+  return { t, c: colours[i % colours.length], d: ps.map((p, j) => `${j ? 'L' : 'M'}${p[0]} ${p[1]}`).join(''), s: ps[0] };
+});
+const hubs = ['Delhi', 'Mumbai', 'Kolkata', 'Chennai', 'Udaipur', 'Jaipur', 'Leh', 'Kochi', 'Ahmedabad', 'Varanasi', 'Bhubaneswar', 'Mon'].map((n) => ({ n, p: pt(n)! }));
+---
+<figure class="allmap">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="am-t">
+    <title id="am-t">Map of all {tours.length} Travel with DV journeys across India</title>
+    <rect width={W} height={H} class="sea" />
+    <path d={landD} class="land" />
+    {routes.map((r) => <a href={`/journeys/${r.t.slug}/`} aria-label={r.t.title}><title>{r.t.title}, {r.t.days} days</title><path d={r.d} class="r" style={`stroke:${r.c}`} /></a>)}
+    {hubs.map((h) => <><circle cx={h.p[0]} cy={h.p[1]} r="3.5" class="hub" /><text x={h.p[0] + 7} y={h.p[1] + 4} class="hl">{h.n}</text></>)}
+  </svg>
+  <figcaption>All {tours.length} journeys. Hover or tap a route to see its name, and click to open it. Map is schematic.</figcaption>
+  <ol class="legend">{routes.map((r) => <li><span style={`background:${r.c}`}></span><a href={`/journeys/${r.t.slug}/`}>{r.t.title}</a> <small>{r.t.days} days</small></li>)}</ol>
+</figure>
+<style>
+  .allmap{margin:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+  .allmap svg{width:100%;height:auto;display:block;border:1px solid var(--line);grid-row:span 2}
+  .allmap .sea{fill:#E7EEF0}
+  .allmap .land{fill:var(--cream,#F6F2EA);stroke:#C9BFAE;stroke-width:.8}
+  .allmap .r{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;opacity:.85;transition:stroke-width .15s,opacity .15s}
+  .allmap a:hover .r,.allmap a:focus .r{stroke-width:5;opacity:1}
+  .allmap .hub{fill:var(--ink,#2B211C)}
+  .allmap .hl{font:500 13px var(--sans,sans-serif);fill:var(--ink,#2B211C);paint-order:stroke;stroke:#fff;stroke-width:3px}
+  .allmap figcaption{font-size:13.5px;color:var(--muted);grid-column:2}
+  .allmap .legend{list-style:none;margin:0;padding:0;grid-column:2;grid-row:1}
+  .allmap .legend li{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .allmap .legend span{width:14px;height:4px;border-radius:2px;display:block}
+  .allmap .legend small{color:var(--muted)}
+  @media(max-width:900px){.allmap{grid-template-columns:1fr}.allmap svg{grid-row:auto}.allmap figcaption,.allmap .legend{grid-column:1;grid-row:auto}}
+</style>
