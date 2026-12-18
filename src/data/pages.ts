@@ -5,6 +5,7 @@ import { styles, destinations, posts, isoDate } from './content';
 import { faqGroups } from './faqs';
 import { styleLeader } from './leader';
 import { camp } from './camp';
+import { allGuides, guidePath, UPDATED, placeGuides, placeCategories, type Guide } from './udaipur-guide';
 import { experiences, tourLeader, tourLeaderRajasthan, allExperiences, type Experience } from './experiences';
 
 export interface PageEntry { path: string; md: string; title: string; summary: string; group: string; markdown: () => string; lastmod?: string }
@@ -40,6 +41,8 @@ export const pages = (): PageEntry[] => {
     `# Destinations\n\n${destinations.map((d) => `- [${d.frontmatter.title}](${abs(`/destinations/${d.frontmatter.slug}.md`)}): ${d.frontmatter.description}`).join('\n')}\n` });
   for (const d of destinations) { const f = d.frontmatter; const re = new RegExp(f.match); const ts = tours.filter((t) => re.test(t.route)); list.push({ path: `/destinations/${f.slug}/`, md: `/destinations/${f.slug}.md`, title: `${f.title} travel guide`, summary: f.description, group: 'Destinations', markdown: () =>
     `# ${f.title}\n\n${f.description}\n\nBest time to visit: ${f.bestTime}\n\n${strip(d.rawContent())}\n\n## Journeys that include ${f.title}\n\n${ts.map((t) => `- [${t.title}](${abs(`/journeys/${t.slug}.md`)}): ${t.days} days.`).join('\n')}\n\n## Questions\n\n${faqMd(f.faqs)}\n\n${contact}\n` }); }
+  const guideMd = (g: Guide) => `# ${g.title}\n\nBy Digvijay Singh Jagat (DV), Udaipur. Updated ${UPDATED}.\n\n## ${g.answer[0]}\n\n${g.answer[1]}\n\n## At a glance\n\n${g.facts.map(([k, v]) => `- ${k}: ${v}`).join('\n')}\n\n${g.slug === 'places-to-visit' ? placeCategories.map((c) => `## ${c}\n\n${placeGuides.filter((x) => x.category === c).map((x) => `- [${x.name}](${abs(guidePath(x.slug).replace(/\/$/, '') + '.md')}): ${x.answer[1]}`).join('\n')}`).join('\n\n') + '\n\n' : ''}${g.sections.map((s) => `## ${s.h}\n\n${[...(s.p ?? []), ...(s.list ?? []).map(([b, t]) => `- ${b}: ${t}`)].join(s.list ? '\n' : '\n\n')}`).join('\n\n')}${g.tip ? `\n\n## Local tip\n\n${g.tip}` : ''}\n\n## Questions\n\n${faqMd(g.faqs)}\n\n${contact}\n`;
+  for (const g of allGuides) list.push({ path: guidePath(g.slug), md: guidePath(g.slug).replace(/\/$/, '') + '.md', title: g.title, summary: g.description, group: 'Udaipur guide', lastmod: UPDATED, markdown: () => guideMd(g) });
   list.push({ path: '/journal/', md: '/journal.md', title: 'Journal', summary: 'Practical guides to travelling and photographing India.', group: 'Journal', markdown: () =>
     `# Journal\n\n${posts.map((p) => `- [${p.frontmatter.title}](${abs(`/journal/${p.frontmatter.slug}.md`)}) (${isoDate(p.frontmatter.date)}): ${p.frontmatter.description}`).join('\n')}\n` });
   for (const p of posts) { const f = p.frontmatter; list.push({ path: `/journal/${f.slug}/`, md: `/journal/${f.slug}.md`, title: f.title, summary: f.description, group: 'Journal', lastmod: isoDate(f.date), markdown: () =>

@@ -6,6 +6,7 @@ import Faq from '../../components/Faq.astro';
 import Enquire from '../../components/Enquire.astro';
 import { destinations, posts, postUrl } from '../../data/content';
 import { tours } from '../../data/tours';
+import { planGuides, placeGuides, guidePath } from '../../data/udaipur-guide';
 export function getStaticPaths() {
   return destinations.map((d) => ({ params: { slug: d.frontmatter.slug }, props: { d } }));
 }
@@ -22,6 +23,12 @@ const place = { '@context': 'https://schema.org', '@type': 'TouristDestination',
   <PageHero image={fm.image} kicker={fm.kicker} title={fm.h1 ?? fm.title} sub={`Best time to visit, what to see and private journeys`} crumbs={[['Destinations', '/destinations/'], [fm.title, `/destinations/${fm.slug}/`]]} />
   <div class="facts-row" style="margin-top:28px"><div><b>Best time to visit</b><span>{fm.bestTime}</span></div></div>
   <section class="sec" style="padding-top:clamp(40px,5vw,72px)"><div class="wrap"><article class="prose"><d.Content /></article></div></section>
+  {fm.slug === 'udaipur' && <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="center" style="margin-bottom:36px"><span class="hand">The Udaipur guide</span><h2 class="h-lg">Plan your Udaipur trip</h2><p class="muted" style="max-width:40em;margin:12px auto 0">Written by a tour leader who lives here: what to see, how long to stay, where to eat and when to come.</p></div>
+    <div class="ugrid">{planGuides.map((g) => <a href={guidePath(g.slug)}><b>{g.name}</b><span>{g.answer[0]}</span></a>)}</div>
+    <h3 class="h-md center" style="margin:48px 0 20px">Places to visit</h3>
+    <div class="chiplinks" style="justify-content:center">{placeGuides.map((g) => <a href={guidePath(g.slug)}>{g.name}</a>)}</div>
+  </div></section>}
   {list.length > 0 && <section class="sec" style="padding-top:0"><div class="wrap">
     <div class="center" style="margin-bottom:44px"><span class="hand">Journeys</span><h2 class="h-lg">Journeys that include {fm.title}</h2></div>
     <div class="trips">{list.map((t) => <TourCard t={t} i={tours.indexOf(t)} />)}</div>
@@ -30,3 +37,12 @@ const place = { '@context': 'https://schema.org', '@type': 'TouristDestination',
   <Faq items={fm.faqs} title={`${fm.title}: questions, answered`} />
   <Enquire />
 </Base>
+<style>
+  .ugrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .ugrid a{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border:1px solid var(--line);text-decoration:none;color:inherit}
+  .ugrid a:hover{border-color:var(--sindoor)}
+  .ugrid b{font:400 24px/1.15 var(--serif);color:var(--sindoor)}
+  .ugrid span{font-size:15px;opacity:.8}
+  @media (max-width:900px){.ugrid{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.ugrid{grid-template-columns:1fr}}
+</style>
