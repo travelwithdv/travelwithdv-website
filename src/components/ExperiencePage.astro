@@ -21,6 +21,10 @@ const md = e.path.replace(/\/$/, '') + '.md';
 ---
 <Base title={e.seoTitle} description={e.description} image={img} schema={[schema]} md={md}>
   <PageHero image={e.image} kicker={e.kicker} title={e.title} sub={e.sub} crumbs={crumbs} />
+  {e.answer && <section class="sec center" style="padding-bottom:0"><div class="narrow">
+    <h2 class="h-md" style="margin-bottom:18px">{e.answer[0]}</h2>
+    <p class="lead">{e.answer[1]}</p>
+  </div></section>}
 
   <section class="sec" style="padding-top:clamp(32px,4vw,56px)"><div class="wrap about" style="align-items:start">
     <article class="prose" style="margin:0">

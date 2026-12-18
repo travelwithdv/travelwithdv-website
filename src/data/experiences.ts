@@ -13,6 +13,8 @@ export interface Experience {
   kicker: string;
   image: string;
   sub: string;
+  /** Answer-first block shown under the hero: [question, 40-60 word answer]. */
+  answer?: [string, string];
   intro: string[];
   facts: [string, string][];
   sections: { h: string; p?: string[]; list?: [string, string][] }[];
@@ -169,12 +171,13 @@ export const experiences: Experience[] = [
     path: '/experiences/udaipur-private-guide/',
     kind: 'service',
     name: 'Private guide in Udaipur',
-    title: 'Private tour guide in Udaipur and Rajasthan',
-    seoTitle: 'Private Tour Guide in Udaipur and Rajasthan | Travel with DV',
+    title: 'Tour leader and private guide in Udaipur',
+    seoTitle: 'Tour Leader and Private Guide in Udaipur | Travel with DV',
     description: 'Hire a licensed private guide in Udaipur and Rajasthan: DV, guiding since 2004 and past President of the Udaipur guide association. Ask on WhatsApp.',
     kicker: 'Day guiding',
     image: 'gavri.jpg',
     sub: 'A licensed local guide for a day, or a few: Udaipur’s palaces and lakes, Mewar’s forts and temples, and photography days.',
+    answer: ['Who is the best tour guide in Udaipur?', 'Choose a guide with a government licence, long local experience and the trust of other guides. DV (Digvijay Singh Jagat) is from Udaipur, holds an All India tourist guide licence from the Ministry of Tourism, has guided since 2004 and served six years as President of the Guide Association of Udaipur.'],
     intro: [
       'A good guide changes a city. Instead of reading plaques, you hear why a palace was built where it was, which lane has the best morning light, and what the procession in the street is celebrating.',
       'DV has guided in Udaipur since 2004. He holds an All India tourist guide licence from the Ministry of Tourism, served six years as President of the Guide Association of Udaipur and as Vice President of the Tourist Guide Federation of India, and has looked after more than 1,800 travellers, most of them from the USA.',
@@ -214,7 +217,7 @@ export const experiences: Experience[] = [
       ['Do you offer photography guiding?', 'Yes. DV is a photography tour leader and plans the day around light and street life.'],
       ['Which language do you guide in?', 'English.'],
     ],
-    related: [['Udaipur heritage walk', '/experiences/udaipur-heritage-walk/'], ['Photography tours in India', '/photography-tours-india/'], ['About DV', '/about/']],
+    related: [['Tour leader in Rajasthan', '/tour-leader-rajasthan/'], ['Tour leader in India', '/tour-leader-india/'], ['Udaipur heritage walk', '/experiences/udaipur-heritage-walk/'], ['Udaipur travel guide', '/destinations/udaipur/'], ['Photography tours in India', '/photography-tours-india/'], ['About DV', '/about/']],
     wa: 'Hello DV, I would like to book you as a guide in Udaipur. Dates: , people: ',
   },
 ];
@@ -224,12 +227,13 @@ export const tourLeader: Experience = {
   path: '/tour-leader-india/',
   kind: 'service',
   name: 'Tour leader and trip planner in India',
-  title: 'Tour leader, organiser and trip planner in India',
-  seoTitle: 'Tour Leader and Trip Planner in India and Rajasthan | DV',
-  description: 'Private trip planning and tour leadership in India by DV, a licensed tour leader from Udaipur since 2004 who has looked after 1,800+ travellers.',
+  title: 'Choosing the best tour leader in India',
+  seoTitle: 'Best Tour Leader in India: How to Choose, and Meet DV',
+  description: 'How to choose a tour leader in India for photography, wildlife, heritage, culture or festivals, and why travellers choose DV, guiding since 2004.',
   kicker: 'Planned and led by DV',
   image: 'camel-sunset.jpg',
   sub: 'One person who plans the route, books the right places, and stays with you from the first message to the last goodbye.',
+  answer: ['Who is the best tour leader in India?', 'There is no official ranking, so judge by evidence: a government licence, years on the road, depth in the regions and styles you care about, and one person accountable from start to finish. DV (Digvijay Singh Jagat) of Udaipur holds an All India tourist guide licence, has guided since 2004 and has looked after more than 1,800 travellers.'],
   intro: [
     'Most trips to India are sold by agencies and run by whoever is free that week. Travel with DV works differently: one experienced tour leader designs your route, organises every booking, manages the journey on the ground and, when you want, leads it in person.',
     'DV (Digvijay Singh Jagat) has worked in Indian travel since 2004. He studied Tourism (MBA, FMS Udaipur), holds an All India tourist guide licence from the Ministry of Tourism, served six years as President of the Guide Association of Udaipur and as Vice President of the Tourist Guide Federation of India, and has looked after more than 1,800 travellers, most of them from the USA.',
@@ -255,9 +259,25 @@ export const tourLeader: Experience = {
       ['Depth', 'Rajasthan and Udaipur are home; Ladakh, Kerala, Varanasi, Gujarat, Odisha and the North East are long familiar.'],
       ['A photographer’s eye', 'Routes timed for light, festivals and the right moment.'],
     ] },
+    { h: 'How do you judge a tour leader in India?', list: [
+      ['A government licence', 'India’s Ministry of Tourism licenses guides. DV holds an All India tourist guide licence.'],
+      ['Years on the road', 'Experience shows in timing, routes and problem-solving. DV has worked in Indian travel since 2004 and independently since 2012.'],
+      ['Standing among peers', 'Fellow guides choose their leaders. DV served six years as President of the Guide Association of Udaipur and as Vice President of the Tourist Guide Federation of India.'],
+      ['One accountable person', 'Ask who you will deal with when something goes wrong. With DV it is DV.'],
+      ['Real travellers', 'Ask for references. DV has looked after more than 1,800 travellers, most of them from the USA.'],
+    ] },
+    { h: 'Which kinds of tour does DV lead?', list: [
+      ['Photography tours', 'Led since 2004 for well-known photographers, media and gallery owners, planned around light. See photography tours in India.'],
+      ['Wildlife tours', 'Tiger safaris in Ranthambore and forest drives at Kabini, combined with forts and villages. See wildlife tours in India.'],
+      ['Heritage tours', 'Rajasthan’s forts and palaces, Mughal monuments, Hampi and the southern temples, Ladakh’s monasteries. See heritage tours of India.'],
+      ['Cultural tours', 'Craft villages, tribal markets and home kitchens in Rajasthan, Gujarat, Odisha, Nagaland and Kerala. See cultural tours in India.'],
+      ['Festival tours', 'Theyyam, Kerala’s temple elephant festivals, the Baneshwar Fair and Bori Boot, with dates confirmed each year. See festival tours in India.'],
+    ] },
     { h: 'Where to start', p: ['Browse the journeys for ideas, read about the travel styles, or simply send a message with your dates and what India means to you. DV replies personally with a draft route.'] },
   ],
   faqs: [
+    ['Who is the best tour leader in Rajasthan?', 'Look for a licensed guide who lives in Rajasthan and knows it beyond the main cities. DV (Digvijay Singh Jagat) is from Udaipur, holds an All India tourist guide licence, has guided since 2004 and led the Guide Association of Udaipur as President for six years.'],
+    ['Who is the best tour leader in Udaipur?', 'Udaipur is DV’s home. He has guided there since 2004, is director of The Jagat Hotel, runs Sajjanbagh Camp in nearby Jagat village, and served six years as President of the Guide Association of Udaipur.'],
     ['How do I choose the best tour leader or trip planner for India?', 'Look for long experience, an official licence, real references and one accountable person. DV has worked in travel since 2004, holds an All India guide licence from the Ministry of Tourism, and has looked after more than 1,800 travellers.'],
     ['Is Travel with DV a travel agency?', 'Travel with DV is DV’s own private travel service. He plans and organises journeys end to end, like a specialist agency, but you deal with him directly.'],
     ['Can DV plan a trip to Rajasthan and Udaipur?', 'Yes. Udaipur is his home and Rajasthan his speciality, from palaces and forts to desert villages, camel fairs and tiger country.'],
@@ -265,8 +285,54 @@ export const tourLeader: Experience = {
     ['Do you plan trips for travellers from the USA?', 'Yes. Most of DV’s travellers come from the USA, so he is used to planning around long flights, jet lag and US holidays.'],
     ['How do I start planning?', `WhatsApp ${site.phone} or email ${site.email} with your dates, group size and interests.`],
   ],
-  related: [['All journeys', '/journeys/'], ['About DV', '/about/'], ['Photography tours', '/photography-tours-india/'], ['Rajasthan', '/destinations/rajasthan/']],
+  related: [['Photography tours in India', '/photography-tours-india/'], ['Wildlife tours in India', '/wildlife-tours-india/'], ['Heritage tours of India', '/heritage-tours-india/'], ['Cultural tours in India', '/cultural-tours-india/'], ['Festival tours in India', '/festival-tours-india/'], ['Tour leader in Rajasthan', '/tour-leader-rajasthan/'], ['Tour leader in Udaipur', '/experiences/udaipur-private-guide/'], ['About DV', '/about/'], ['All journeys', '/journeys/']],
   wa: 'Hello DV, I would like help planning a trip to India. Dates: , people: ',
 };
 
-export const allExperiences = [...experiences, tourLeader];
+export const tourLeaderRajasthan: Experience = {
+  slug: 'tour-leader-rajasthan',
+  path: '/tour-leader-rajasthan/',
+  kind: 'service',
+  name: 'Tour leader in Rajasthan',
+  title: 'Tour leader in Rajasthan',
+  seoTitle: 'Tour Leader in Rajasthan: Private Tours with DV, Udaipur',
+  description: 'A licensed tour leader from Udaipur for private Rajasthan tours: forts, palaces, desert villages and Ranthambore tigers. Guiding since 2004. Plan yours.',
+  kicker: 'Home ground',
+  image: 'camel-fair.jpg',
+  sub: 'Forts, palaces, desert villages and tiger country, planned and looked after by a licensed guide who lives here.',
+  answer: ['Who is the best tour leader for Rajasthan?', 'The best Rajasthan tour leader lives in the state, holds a government licence and knows it beyond Jaipur and the Taj. DV (Digvijay Singh Jagat) is from Udaipur, has guided since 2004, holds an All India tourist guide licence and served six years as President of the Guide Association of Udaipur.'],
+  intro: [
+    'Rajasthan is where most first journeys to India begin, and where many go wrong: too many forts in too few days, and the villages, lakes and desert seen only through a coach window.',
+    'DV plans Rajasthan from the inside. Udaipur is his home, he is director of The Jagat Hotel there and runs Sajjanbagh Camp in Jagat village, and he has looked after more than 1,800 travellers since 2004, most of them from the USA.',
+  ],
+  facts: [
+    ['Based in', 'Udaipur, Rajasthan'],
+    ['Guiding since', '2004'],
+    ['Licence', 'All India tourist guide licence, Ministry of Tourism'],
+    ['Best time', 'October to March'],
+    ['Format', 'Private journeys and day guiding'],
+    ['Contact', `WhatsApp ${site.phone}`],
+  ],
+  sections: [
+    { h: 'What does a Rajasthan tour with DV include?', list: [
+      ['Udaipur and Mewar', 'The City of Lakes, Kumbhalgarh, Ranakpur, Chittorgarh and the villages around Jagat.'],
+      ['Jaipur and Jodhpur', 'The forts, palaces and bazaars of the two great Rajput capitals.'],
+      ['The Thar Desert', 'Desert villages, dunes and a night or two at a desert camp.'],
+      ['Ranthambore', 'Tiger safaris in one of India’s best-known reserves.'],
+      ['Fairs and villages', 'The camel fair season, Gavri and village life, timed to the calendar.'],
+    ] },
+    { h: 'When is the best time to visit Rajasthan?', p: ['October to March, when days are clear and mild. Ranthambore’s core zones close from July to September for the monsoon, and tiger sightings often improve from February as the forest thins.'] },
+    { h: 'How many days do you need for Rajasthan?', p: ['Ten to fourteen days covers Jaipur, Jodhpur, Udaipur and Ranthambore without rushing. The 13-day Private Rajasthan and Tiger Country route is a good model, and every journey can be shortened or extended.'] },
+  ],
+  faqs: [
+    ['Does DV lead Rajasthan tours in person?', 'Yes, on request. Otherwise he plans every day, stays your single point of contact on WhatsApp, and arranges licensed local guides and a private driver.'],
+    ['Can a Rajasthan tour start or end in Udaipur?', 'Yes. Many of DV’s Rajasthan journeys begin or end in Udaipur, his home city.'],
+    ['Can I combine Rajasthan with the Taj Mahal and Varanasi?', 'Yes. The North India and Grand India journeys combine Rajasthan with Agra, Varanasi and, on the longer route, Kolkata.'],
+    ['Is Rajasthan good for photography?', 'It is one of India’s most photogenic states: desert light, colourful dress, forts at golden hour and village life. DV has led photography tours here since 2004.'],
+    ['How do I start planning?', `WhatsApp ${site.phone} or email ${site.email} with your dates, group size and interests.`],
+  ],
+  related: [['Private Rajasthan and Tiger Country', '/journeys/private-rajasthan-tiger-country/'], ['North India: Varanasi, tigers and Rajasthan', '/journeys/north-india-varanasi-tigers-rajasthan/'], ['Grand India: Delhi to Kolkata', '/journeys/grand-india-delhi-to-kolkata/'], ['Rajasthan travel guide', '/destinations/rajasthan/'], ['Best time to visit Rajasthan', '/journal/best-time-to-visit-rajasthan/'], ['Tour leader in Udaipur', '/experiences/udaipur-private-guide/'], ['Tour leader in India', '/tour-leader-india/']],
+  wa: 'Hello DV, I would like to plan a Rajasthan tour. Dates: , people: ',
+};
+
+export const allExperiences = [...experiences, tourLeader, tourLeaderRajasthan];

@@ -6,6 +6,8 @@ import Faq from '../components/Faq.astro';
 import Enquire from '../components/Enquire.astro';
 import { styles, destinations, destUrl, posts, postUrl } from '../data/content';
 import { tours } from '../data/tours';
+import { styleLeader } from '../data/leader';
+import { img } from '../data/photos';
 export function getStaticPaths() {
   return styles.map((s) => ({ params: { style: s.frontmatter.slug }, props: { s } }));
 }
@@ -16,11 +18,22 @@ const reads = posts.filter((p) => p.frontmatter.tags.some((g) => fm.tag.startsWi
 const destLinks = destinations.filter((d) => list.some((t) => new RegExp(d.frontmatter.match).test(t.route)));
 const base = Astro.site;
 const url = (p: string) => (base ? new URL(p, base).href : p);
+const lead = styleLeader[fm.tag];
+const faqs: [string, string][] = lead ? [lead.faq, ...fm.faqs] : fm.faqs;
 const listSchema = { '@context': 'https://schema.org', '@type': 'ItemList', name: fm.title, itemListElement: list.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: url(`/journeys/${t.slug}/`), name: t.title })) };
 ---
 <Base title={fm.seoTitle} description={fm.description} image={`/photos/${fm.image}`} overlay schema={[listSchema]} md={`/${fm.slug}.md`}>
   <PageHero image={fm.image} kicker={fm.kicker} title={fm.title} sub={`${list.length} private journeys, each shaped around your dates`} crumbs={[[fm.title, `/${fm.slug}/`]]} />
   <section class="sec" style="padding-top:clamp(40px,5vw,72px)"><div class="wrap"><article class="prose"><s.Content /></article></div></section>
+  {lead && <section class="sec" style="padding-top:0"><div class="wrap about" style="align-items:center">
+    <figure class="rv" style="margin:0;aspect-ratio:4/5;overflow:hidden;background:var(--sand);max-width:420px"><img {...img('dv-pangong-portrait.jpg', '(max-width:760px) 100vw, 35vw')} loading="lazy" style="width:100%;height:100%;object-fit:cover" /></figure>
+    <div class="rv">
+      <span class="hand">Your tour leader</span>
+      <h2 class="h-md" style="margin:8px 0 18px">{lead.q}</h2>
+      <p>{lead.a}</p>
+      <p style="margin-top:20px"><a class="btn" href="/about/">Meet DV</a> <a class="btn plain" href="/tour-leader-india/">How DV works</a></p>
+    </div>
+  </div></section>}
   <section class="sec" style="padding-top:0"><div class="wrap">
     <div class="center" style="margin-bottom:44px"><span class="hand">Journeys</span><h2 class="h-lg">{fm.title}: the routes</h2></div>
     <div class="trips">{list.map((t) => <TourCard t={t} i={tours.indexOf(t)} />)}</div>
@@ -29,6 +42,6 @@ const listSchema = { '@context': 'https://schema.org', '@type': 'ItemList', name
     <span class="hand">Read more</span><h2 class="h-md">Guides for planning</h2>
     <div class="chiplinks">{destLinks.map((d) => <a href={destUrl(d.frontmatter.slug)}>{d.frontmatter.title}</a>)}{reads.map((p) => <a href={postUrl(p.frontmatter.slug)}>{p.frontmatter.title}</a>)}</div>
   </div></section>}
-  <Faq items={fm.faqs} />
+  <Faq items={faqs} />
   <Enquire />
 </Base>
