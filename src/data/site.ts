@@ -95,12 +95,10 @@ export const styles: [string, string][] = [
   ['Fairs and festivals', 'Pushkar, Holi, Diwali and regional melas, with the right vantage point and the right guide.'],
 ];
 
+// Only photos not already shown elsewhere on the home page.
 export const gallery: [string, string][] = [
-  ['hero.jpg', 'Sunrise on the Ganges, Varanasi'], ['theyyam.jpg', 'Theyyam ritual, Kerala'], ['tiger.jpg', 'Tiger at a waterhole, Ranthambore'],
-  ['ladakh.jpg', 'Monks above the Indus valley, Ladakh'], ['elephant.jpg', 'Elephant festival, Kerala'], ['kumbh.jpg', 'Sadhu at the Kumbh Mela'],
-  ['rajasthan.jpg', 'Rajasthani portrait'], ['aarti.jpg', 'Evening aarti on the ghats'], ['gujarat-fair.jpg', 'Tribal fair, Gujarat'],
-  ['pangong.jpg', 'Pangong Lake, Ladakh'], ['kathakali.jpg', 'Kathakali dancers, Kerala'], ['camel-fair.jpg', 'Camel fair, Rajasthan'],
-  ['rann.jpg', 'Salt pans of the Rann of Kutch'], ['thiksey.jpg', 'Thiksey monastery, Ladakh'], ['fishing.jpg', 'Casting nets at dawn'],
+  ['kumbh.jpg', 'Sadhu at the Kumbh Mela'], ['rajasthan.jpg', 'Rajasthani portrait'], ['gavri.jpg', 'Gavri performers near Udaipur'],
+  ['camel-fair.jpg', 'Camel fair, Rajasthan'], ['thiksey.jpg', 'Thiksey monastery, Ladakh'], ['varanasi-sadhu.jpg', 'Sadhu on the ghats, Varanasi'],
 ];
 
 export const faqs: [string, string][] = [
