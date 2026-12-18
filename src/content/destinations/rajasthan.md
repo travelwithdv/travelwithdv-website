@@ -33,3 +33,5 @@ The winter light, the colour of turbans and saris, the camel fair season and the
 ## How DV plans a Rajasthan journey
 
 Distances are long, so the order of stops matters. DV builds routes that avoid backtracking, adds a rural or desert night between cities to slow the pace, and chooses hotels with character over chain comfort.
+
+Want to know who will plan it? Read about DV as a [tour leader in Rajasthan](/tour-leader-rajasthan/), or book him as a [private guide in Udaipur](/experiences/udaipur-private-guide/).

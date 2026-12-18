@@ -55,3 +55,5 @@ The simplest test is the first conversation. If your tour leader asks more quest
 ## Ready to start?
 
 Tell DV what kind of journey you have in mind on the enquiry form or on WhatsApp. You will get a reply from DV, not a sales desk.
+
+For how DV measures up against these questions, and the kinds of journey he leads, see [choosing the best tour leader in India](/tour-leader-india/) and [tour leader in Rajasthan](/tour-leader-rajasthan/).

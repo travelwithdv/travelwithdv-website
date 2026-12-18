@@ -58,6 +58,12 @@ export const founderSchema = (u: (p: string) => string) => ({
   name: founder.name,
   alternateName: founder.short,
   jobTitle: 'Founder and tour leader',
+  hasOccupation: {
+    '@type': 'Occupation',
+    name: 'Tour leader and licensed tourist guide',
+    occupationLocation: [{ '@type': 'City', name: 'Udaipur' }, { '@type': 'State', name: 'Rajasthan' }, { '@type': 'Country', name: 'India' }],
+    skills: 'Photography tours, wildlife safaris, heritage tours, cultural and tribal tours, festival tours, trip planning',
+  },
   description: `${founder.name} (${founder.short}) is a tour leader from Udaipur, India. He has guided since 2004, led photography tours across India, and has looked after more than ${founder.clients} travellers, most of them from the USA.`,
   url: u('/about/'),
   image: u('/photos/dv-portrait.jpg'),
@@ -84,7 +90,7 @@ export const founderSchema = (u: (p: string) => string) => ({
     { '@id': u('/#organization') },
     { '@type': 'Hotel', name: 'The Jagat Hotel', url: founder.hotel, address: { '@type': 'PostalAddress', addressLocality: 'Udaipur', addressRegion: 'Rajasthan', addressCountry: 'IN' } },
   ],
-  knowsAbout: ['Photography tours in India', 'Street and people photography', 'Wildlife safaris', 'Heritage tours of Rajasthan', 'Udaipur', 'Cultural and tribal India', 'Indian festivals', 'Trekking and camping'],
+  knowsAbout: ['Photography tours in India', 'Street and people photography', 'Wildlife safaris', 'Tiger safaris in Ranthambore', 'Heritage tours of Rajasthan', 'Udaipur', 'Rajasthan', 'Cultural and tribal India', 'Indian fairs and festivals', 'Trekking and camping', 'Tour leading and trip planning in India'],
 });
 
 export const styles: [string, string][] = [
