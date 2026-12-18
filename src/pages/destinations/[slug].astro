@@ -8,12 +8,13 @@ import { destinations, posts, postUrl } from '../../data/content';
 import { tours } from '../../data/tours';
 import { udaipurSet, setPath } from '../../data/udaipur-guide';
 import { rajasthanSet } from '../../data/rajasthan-guide';
+import { regionSets } from '../../data/regions-guide';
 export function getStaticPaths() {
   return destinations.map((d) => ({ params: { slug: d.frontmatter.slug }, props: { d } }));
 }
 const { d } = Astro.props as { d: (typeof destinations)[number] };
 const fm = d.frontmatter;
-const gset = fm.slug === 'udaipur' ? udaipurSet : fm.slug === 'rajasthan' ? rajasthanSet : undefined;
+const gset = [udaipurSet, rajasthanSet, ...regionSets].find((x) => x.key === fm.slug);
 const re = new RegExp(fm.match);
 const list = tours.filter((t) => re.test(t.route));
 const reads = posts.filter((p) => p.frontmatter.related.some((s) => list.some((t) => t.slug === s)));
@@ -26,9 +27,9 @@ const place = { '@context': 'https://schema.org', '@type': 'TouristDestination',
   <div class="facts-row" style="margin-top:28px"><div><b>Best time to visit</b><span>{fm.bestTime}</span></div></div>
   <section class="sec" style="padding-top:clamp(40px,5vw,72px)"><div class="wrap"><article class="prose"><d.Content /></article></div></section>
   {gset && <section class="sec" style="padding-top:0"><div class="wrap">
-    <div class="center" style="margin-bottom:36px"><span class="hand">The {gset.name} guide</span><h2 class="h-lg">Plan your {gset.name} trip</h2><p class="muted" style="max-width:40em;margin:12px auto 0">{gset.type === 'City' ? 'Written by a tour leader who lives here: what to see, how long to stay, where to eat and when to come.' : 'Written by a tour leader from Udaipur: where to go, how long to stay, how to get around and when to come.'}</p></div>
+    <div class="center" style="margin-bottom:36px"><span class="hand">The {gset.name} guide</span><h2 class="h-lg">Plan your {gset.name} trip</h2><p class="muted" style="max-width:40em;margin:12px auto 0">{gset.key === 'udaipur' ? 'Written by a tour leader who lives here: what to see, how long to stay, where to eat and when to come.' : 'Written by a tour leader from Udaipur who leads journeys here: where to go, how long to stay and when to come.'}</p></div>
     <div class="ugrid">{gset.plan.map((g) => <a href={setPath(gset, g.slug)}><b>{g.name}</b><span>{g.answer[0]}</span></a>)}</div>
-    <h3 class="h-md center" style="margin:48px 0 20px">{gset.type === 'City' ? 'Places to visit' : 'Cities and sights'}</h3>
+    <h3 class="h-md center" style="margin:48px 0 20px">{gset.key === 'rajasthan' ? 'Cities and sights' : 'Places to visit'}</h3>
     <div class="chiplinks" style="justify-content:center">{gset.places.map((g) => <a href={setPath(gset, g.slug)}>{g.name}</a>)}</div>
   </div></section>}
   {list.length > 0 && <section class="sec" style="padding-top:0"><div class="wrap">

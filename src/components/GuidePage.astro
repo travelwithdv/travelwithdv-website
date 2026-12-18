@@ -21,10 +21,11 @@ const words = [g.answer[1], ...g.sections.flatMap((s) => [...(s.p ?? []), ...(s.
 const author = { '@type': 'Person', '@id': url('/about/#dv'), name: 'Digvijay Singh Jagat', alternateName: 'DV', jobTitle: 'Tour leader', url: url('/about/') };
 const article = { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.description, image: url(`/photos/${g.image}`), dateModified: UPDATED, datePublished: UPDATED, author, publisher: { '@id': url('/#organization') }, mainEntityOfPage: url(path), wordCount: words, about: { '@type': set.type, name: set.name } };
 const attraction = g.kind === 'place' ? { '@context': 'https://schema.org', '@type': 'TouristAttraction', name: g.name, description: g.answer[1], url: url(path), image: url(`/photos/${g.image}`), ...(g.geo ? { geo: { '@type': 'GeoCoordinates', latitude: g.geo[0], longitude: g.geo[1] } } : {}), containedInPlace: set.type === 'City' ? { '@type': 'City', name: set.name, containedInPlace: { '@type': 'State', name: 'Rajasthan' } } : { '@type': 'State', name: set.name, containedInPlace: { '@type': 'Country', name: 'India' } } } : null;
-const isHub = g.slug === 'places-to-visit';
+const hubG = set.plan[0];
+const isHub = g.slug === hubG.slug;
 const list = isHub ? { '@context': 'https://schema.org', '@type': 'ItemList', name: g.name, itemListElement: placeGuides.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: url(guidePath(x.slug)), name: x.name })) } : null;
 const schema = [article, attraction, list].filter(Boolean) as object[];
-const crumbs: [string, string][] = [['Destinations', '/destinations/'], [set.name, guideBase], ...(g.kind === 'place' ? [['Places to visit', guidePath('places-to-visit')] as [string, string]] : []), [g.name, path]];
+const crumbs: [string, string][] = [['Destinations', '/destinations/'], [set.name, guideBase], ...(g.kind === 'place' ? [[hubG.name.replace(/ in .*$/, ''), guidePath(hubG.slug)] as [string, string]] : []), [g.name, path]];
 const others = [...planGuides, ...placeGuides].filter((x) => x.slug !== g.slug);
 ---
 <Base title={g.seoTitle} description={g.description} image={`/photos/${g.image}`} type="article" schema={schema} md={path.replace(/\/$/, '') + '.md'}>
