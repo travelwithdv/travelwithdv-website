@@ -1,0 +1,10 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+import { rajGuides, rajasthanSet } from '../../../data/rajasthan-guide';
+import type { Guide } from '../../../data/udaipur-guide';
+export function getStaticPaths() {
+  return rajGuides.map((g) => ({ params: { guide: g.slug }, props: { g } }));
+}
+const { g } = Astro.props as { g: Guide };
+---
+<GuidePage g={g} set={rajasthanSet} />

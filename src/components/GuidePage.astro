@@ -6,20 +6,25 @@ import Faq from './Faq.astro';
 import { waLink } from '../data/site';
 import { waIcon } from './wa-icon';
 import { niceDate } from '../data/content';
-import { type Guide, UPDATED, guideBase, guidePath, guideWa, planGuides, placeGuides, placeCategories } from '../data/udaipur-guide';
-interface Props { g: Guide }
-const { g } = Astro.props;
+import TourCard from './TourCard.astro';
+import { tours } from '../data/tours';
+import { type Guide, type GuideSet, UPDATED, guideWa, setPath } from '../data/udaipur-guide';
+interface Props { g: Guide; set: GuideSet }
+const { g, set } = Astro.props;
+const guidePath = (slug: string) => setPath(set, slug);
+const { plan: planGuides, places: placeGuides, categories: placeCategories, base: guideBase, extra = [] } = set;
+const trips = g.journeys ? tours.filter((t) => new RegExp(g.journeys!).test(t.route)) : [];
 const base = Astro.site;
 const url = (x: string) => (base ? new URL(x, base).href : x);
 const path = guidePath(g.slug);
 const words = [g.answer[1], ...g.sections.flatMap((s) => [...(s.p ?? []), ...(s.list ?? []).map(([a, b]) => `${a} ${b}`)]), g.tip ?? '', ...g.faqs.flat()].join(' ').split(/\s+/).length;
 const author = { '@type': 'Person', '@id': url('/about/#dv'), name: 'Digvijay Singh Jagat', alternateName: 'DV', jobTitle: 'Tour leader', url: url('/about/') };
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.description, image: url(`/photos/${g.image}`), dateModified: UPDATED, datePublished: UPDATED, author, publisher: { '@id': url('/#organization') }, mainEntityOfPage: url(path), wordCount: words, about: { '@type': 'City', name: 'Udaipur' } };
-const attraction = g.kind === 'place' ? { '@context': 'https://schema.org', '@type': 'TouristAttraction', name: g.name, description: g.answer[1], url: url(path), image: url(`/photos/${g.image}`), ...(g.geo ? { geo: { '@type': 'GeoCoordinates', latitude: g.geo[0], longitude: g.geo[1] } } : {}), containedInPlace: { '@type': 'City', name: 'Udaipur', containedInPlace: { '@type': 'State', name: 'Rajasthan' } } } : null;
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.description, image: url(`/photos/${g.image}`), dateModified: UPDATED, datePublished: UPDATED, author, publisher: { '@id': url('/#organization') }, mainEntityOfPage: url(path), wordCount: words, about: { '@type': set.type, name: set.name } };
+const attraction = g.kind === 'place' ? { '@context': 'https://schema.org', '@type': 'TouristAttraction', name: g.name, description: g.answer[1], url: url(path), image: url(`/photos/${g.image}`), ...(g.geo ? { geo: { '@type': 'GeoCoordinates', latitude: g.geo[0], longitude: g.geo[1] } } : {}), containedInPlace: set.type === 'City' ? { '@type': 'City', name: set.name, containedInPlace: { '@type': 'State', name: 'Rajasthan' } } : { '@type': 'State', name: set.name, containedInPlace: { '@type': 'Country', name: 'India' } } } : null;
 const isHub = g.slug === 'places-to-visit';
 const list = isHub ? { '@context': 'https://schema.org', '@type': 'ItemList', name: g.name, itemListElement: placeGuides.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: url(guidePath(x.slug)), name: x.name })) } : null;
 const schema = [article, attraction, list].filter(Boolean) as object[];
-const crumbs: [string, string][] = [['Destinations', '/destinations/'], ['Udaipur', guideBase], ...(g.kind === 'place' ? [['Places to visit', guidePath('places-to-visit')] as [string, string]] : []), [g.name, path]];
+const crumbs: [string, string][] = [['Destinations', '/destinations/'], [set.name, guideBase], ...(g.kind === 'place' ? [['Places to visit', guidePath('places-to-visit')] as [string, string]] : []), [g.name, path]];
 const others = [...planGuides, ...placeGuides].filter((x) => x.slug !== g.slug);
 ---
 <Base title={g.seoTitle} description={g.description} image={`/photos/${g.image}`} type="article" schema={schema} md={path.replace(/\/$/, '') + '.md'}>
@@ -34,9 +39,9 @@ const others = [...planGuides, ...placeGuides].filter((x) => x.slug !== g.slug);
 
   <section class="sec" style="padding-top:clamp(32px,4vw,56px)"><div class="wrap gwrap">
     <div class="prose" style="margin:0">
-      {isHub && placeCategories.map((c) => <>
-        <h2>{c}</h2>
-        <div class="gcards">{placeGuides.filter((x) => x.category === c).map((x) => <a class="gcard" href={guidePath(x.slug)}><b>{x.name}</b><span>{x.sub}</span><em>{x.facts.find(([k]) => k === 'Time needed' || k === 'Distance')?.join(': ')}</em></a>)}</div>
+      {isHub && placeCategories.map((cat) => <>
+        <h2>{cat}</h2>
+        <div class="gcards">{placeGuides.filter((x) => x.category === cat).map((x) => <a class="gcard" href={guidePath(x.slug)}><b>{x.name}</b><span>{x.sub}</span><em>{x.facts.find(([k]) => k === 'Time needed' || k === 'Distance' || k === 'Days needed')?.join(': ')}</em></a>)}{extra.filter(([c]) => c === cat).map(([, n, u, line]) => <a class="gcard" href={u}><b>{n}</b><span>{line}</span><em>In the Udaipur guide</em></a>)}</div>
       </>)}
       {g.sections.map((s) => <>
         <h2>{s.h}</h2>
@@ -44,7 +49,7 @@ const others = [...planGuides, ...placeGuides].filter((x) => x.slug !== g.slug);
         {s.list && <ul>{s.list.map(([b, t]) => <li><strong>{b}.</strong> {t}</li>)}</ul>}
       </>)}
       {g.tip && <aside class="gtip"><span class="hand">Local tip</span><p>{g.tip}</p></aside>}
-      <p><a class="btn wabtn" href={waLink(guideWa(g))} target="_blank" rel="noopener"><Fragment set:html={waIcon} />Ask DV about Udaipur</a></p>
+      <p><a class="btn wabtn" href={waLink(guideWa(g, set.name))} target="_blank" rel="noopener"><Fragment set:html={waIcon} />Ask DV about {set.name}</a></p>
     </div>
     <aside class="gfacts">
       <h2 class="h-md">At a glance</h2>
@@ -58,10 +63,15 @@ const others = [...planGuides, ...placeGuides].filter((x) => x.slug !== g.slug);
     <div class="chiplinks">{g.related.map(([n, u]) => <a href={u}>{n}</a>)}</div>
   </div></section>
 
+  {trips.length > 0 && <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="center" style="margin-bottom:36px"><span class="hand">Travel it with DV</span><h2 class="h-lg">Journeys that include {g.name}</h2></div>
+    <div class="trips">{trips.map((t) => <TourCard t={t} i={tours.indexOf(t)} />)}</div>
+  </div></section>}
+
   <Faq items={g.faqs} title={`${g.name}: questions, answered`} />
 
   <section class="sec" style="padding-top:clamp(40px,5vw,72px)"><div class="wrap">
-    <div class="center" style="margin-bottom:28px"><span class="hand">Udaipur guide</span><h2 class="h-md">More from the Udaipur guide</h2></div>
+    <div class="center" style="margin-bottom:28px"><span class="hand">{set.name} guide</span><h2 class="h-md">More from the {set.name} guide</h2></div>
     <div class="gmore">
       <div><b>Plan your trip</b>{others.filter((x) => x.kind === 'guide').map((x) => <a href={guidePath(x.slug)}>{x.name}</a>)}</div>
       <div><b>Places to visit</b>{others.filter((x) => x.kind === 'place').map((x) => <a href={guidePath(x.slug)}>{x.name}</a>)}</div>
