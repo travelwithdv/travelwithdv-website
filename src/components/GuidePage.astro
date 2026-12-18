@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import Enquire from './Enquire.astro';
+import Faq from './Faq.astro';
+import { waLink } from '../data/site';
+import { waIcon } from './wa-icon';
+import { niceDate } from '../data/content';
+import { type Guide, UPDATED, guideBase, guidePath, guideWa, planGuides, placeGuides, placeCategories } from '../data/udaipur-guide';
+interface Props { g: Guide }
+const { g } = Astro.props;
+const base = Astro.site;
+const url = (x: string) => (base ? new URL(x, base).href : x);
+const path = guidePath(g.slug);
+const words = [g.answer[1], ...g.sections.flatMap((s) => [...(s.p ?? []), ...(s.list ?? []).map(([a, b]) => `${a} ${b}`)]), g.tip ?? '', ...g.faqs.flat()].join(' ').split(/\s+/).length;
+const author = { '@type': 'Person', '@id': url('/about/#dv'), name: 'Digvijay Singh Jagat', alternateName: 'DV', jobTitle: 'Tour leader', url: url('/about/') };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.description, image: url(`/photos/${g.image}`), dateModified: UPDATED, datePublished: UPDATED, author, publisher: { '@id': url('/#organization') }, mainEntityOfPage: url(path), wordCount: words, about: { '@type': 'City', name: 'Udaipur' } };
+const attraction = g.kind === 'place' ? { '@context': 'https://schema.org', '@type': 'TouristAttraction', name: g.name, description: g.answer[1], url: url(path), image: url(`/photos/${g.image}`), ...(g.geo ? { geo: { '@type': 'GeoCoordinates', latitude: g.geo[0], longitude: g.geo[1] } } : {}), containedInPlace: { '@type': 'City', name: 'Udaipur', containedInPlace: { '@type': 'State', name: 'Rajasthan' } } } : null;
+const isHub = g.slug === 'places-to-visit';
+const list = isHub ? { '@context': 'https://schema.org', '@type': 'ItemList', name: g.name, itemListElement: placeGuides.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: url(guidePath(x.slug)), name: x.name })) } : null;
+const schema = [article, attraction, list].filter(Boolean) as object[];
+const crumbs: [string, string][] = [['Destinations', '/destinations/'], ['Udaipur', guideBase], ...(g.kind === 'place' ? [['Places to visit', guidePath('places-to-visit')] as [string, string]] : []), [g.name, path]];
+const others = [...planGuides, ...placeGuides].filter((x) => x.slug !== g.slug);
+---
+<Base title={g.seoTitle} description={g.description} image={`/photos/${g.image}`} type="article" schema={schema} md={path.replace(/\/$/, '') + '.md'}>
+  <PageHero image={g.image} kicker={g.kicker} title={g.title} sub={g.sub} crumbs={crumbs}>
+    <div class="byline"><span style="display:inline-flex;align-items:center;gap:8px"><img src="/photos/dv-portrait-sm.webp" alt="Digvijay Singh Jagat (DV)" width="28" height="28" style="width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 15%" />By <a href="/about/" style="color:inherit">Digvijay Singh Jagat (DV)</a>, Udaipur</span><span>·</span><span>Updated <time datetime={UPDATED}>{niceDate(UPDATED)}</time></span></div>
+  </PageHero>
+
+  <section class="sec center" style="padding-bottom:0"><div class="narrow">
+    <h2 class="h-md" style="margin-bottom:18px">{g.answer[0]}</h2>
+    <p class="lead">{g.answer[1]}</p>
+  </div></section>
+
+  <section class="sec" style="padding-top:clamp(32px,4vw,56px)"><div class="wrap gwrap">
+    <div class="prose" style="margin:0">
+      {isHub && placeCategories.map((c) => <>
+        <h2>{c}</h2>
+        <div class="gcards">{placeGuides.filter((x) => x.category === c).map((x) => <a class="gcard" href={guidePath(x.slug)}><b>{x.name}</b><span>{x.sub}</span><em>{x.facts.find(([k]) => k === 'Time needed' || k === 'Distance')?.join(': ')}</em></a>)}</div>
+      </>)}
+      {g.sections.map((s) => <>
+        <h2>{s.h}</h2>
+        {s.p?.map((t) => <p>{t}</p>)}
+        {s.list && <ul>{s.list.map(([b, t]) => <li><strong>{b}.</strong> {t}</li>)}</ul>}
+      </>)}
+      {g.tip && <aside class="gtip"><span class="hand">Local tip</span><p>{g.tip}</p></aside>}
+      <p><a class="btn wabtn" href={waLink(guideWa(g))} target="_blank" rel="noopener"><Fragment set:html={waIcon} />Ask DV about Udaipur</a></p>
+    </div>
+    <aside class="gfacts">
+      <h2 class="h-md">At a glance</h2>
+      <dl>{g.facts.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+      <p class="muted" style="font-size:14px;margin:0">Distances and times are approximate. Fees and opening hours change, so check on the day.</p>
+    </aside>
+  </div></section>
+
+  <section class="sec center" style="padding-top:0"><div class="wrap">
+    <span class="hand">Keep exploring</span><h2 class="h-md">Related pages</h2>
+    <div class="chiplinks">{g.related.map(([n, u]) => <a href={u}>{n}</a>)}</div>
+  </div></section>
+
+  <Faq items={g.faqs} title={`${g.name}: questions, answered`} />
+
+  <section class="sec" style="padding-top:clamp(40px,5vw,72px)"><div class="wrap">
+    <div class="center" style="margin-bottom:28px"><span class="hand">Udaipur guide</span><h2 class="h-md">More from the Udaipur guide</h2></div>
+    <div class="gmore">
+      <div><b>Plan your trip</b>{others.filter((x) => x.kind === 'guide').map((x) => <a href={guidePath(x.slug)}>{x.name}</a>)}</div>
+      <div><b>Places to visit</b>{others.filter((x) => x.kind === 'place').map((x) => <a href={guidePath(x.slug)}>{x.name}</a>)}</div>
+    </div>
+  </div></section>
+  <Enquire />
+</Base>
+<style>
+  .gwrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(28px,4vw,64px);align-items:start}
+  .gfacts{background:var(--sand,#ECE4D4);padding:28px;position:sticky;top:96px}
+  .gfacts dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:16px 0}
+  .gfacts dt{font-weight:600}
+  .gfacts dd{margin:0}
+  .gtip{border-left:3px solid var(--marigold,#E39B1B);padding:6px 0 6px 22px;margin:40px 0}
+  .gtip p{margin:6px 0 0;font-style:italic}
+  .gcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 12px}
+  .prose .gcard{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border:1px solid var(--line);text-decoration:none;color:inherit;font-size:15.5px;line-height:1.55}
+  .prose .gcard:hover{border-color:var(--sindoor)}
+  .gcard b{font:400 24px/1.15 var(--serif);color:var(--sindoor)}
+  .gcard em{font-style:normal;font-size:13.5px;opacity:.75}
+  .gmore{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:900px;margin:0 auto}
+  .gmore div{display:flex;flex-direction:column;gap:6px}
+  .gmore b{font-weight:600;margin-bottom:6px}
+  .gmore a{color:inherit;text-underline-offset:3px}
+  @media (max-width:900px){.gwrap{grid-template-columns:1fr}.gfacts{position:static;order:-1}.gcards,.gmore{grid-template-columns:1fr}}
+</style>
