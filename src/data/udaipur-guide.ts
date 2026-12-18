@@ -4,7 +4,7 @@
 import { site } from './site';
 
 export type Section = { h: string; p?: string[]; list?: [string, string][] };
-export type PlaceCategory = 'Palaces and forts' | 'Lakes and ghats' | 'Temples' | 'Gardens, crafts and old city' | 'Day trips';
+export type PlaceCategory = string;
 
 export interface Guide {
   slug: string;
@@ -27,7 +27,14 @@ export interface Guide {
   related: [string, string][];
   /** Coordinates for TouristAttraction schema (places only, approximate). */
   geo?: [number, number];
+  /** City or town the place is in, when it differs from the guide's region. */
+  where?: string;
+  /** Regex matched against journey routes, to list journeys that include this place. */
+  journeys?: string;
 }
+
+export interface GuideSet { key: string; name: string; base: string; type: 'City' | 'State'; plan: Guide[]; places: Guide[]; categories: string[]; /** Extra hub entries that live in another guide: [category, name, url, line]. */ extra?: [string, string, string, string][] }
+export const setPath = (set: GuideSet, slug: string) => `${set.base}${slug}/`;
 
 export const UPDATED = '2026-12-18';
 export const guideBase = '/destinations/udaipur/';
@@ -48,7 +55,7 @@ const hub: [string, string] = ['Udaipur travel guide', guideBase];
 
 export const placeGuides: Guide[] = [
   {
-    slug: 'city-palace', kind: 'place', category: 'Palaces and forts', geo: [24.5764, 73.6835],
+    slug: 'city-palace', kind: 'place', journeys: 'Udaipur', category: 'Palaces and forts', geo: [24.5764, 73.6835],
     name: 'City Palace',
     title: 'City Palace, Udaipur: a local guide’s visit',
     seoTitle: 'City Palace Udaipur: History, What to See, Tips',
@@ -82,7 +89,7 @@ export const placeGuides: Guide[] = [
     related: [walk, ['Lake Pichola', p('lake-pichola')], ['Jagdish Temple', p('jagdish-temple')], itin],
   },
   {
-    slug: 'lake-pichola', kind: 'place', category: 'Lakes and ghats', geo: [24.572, 73.679],
+    slug: 'lake-pichola', kind: 'place', journeys: 'Udaipur', category: 'Lakes and ghats', geo: [24.572, 73.679],
     name: 'Lake Pichola',
     title: 'Lake Pichola, Udaipur: boats, islands and views',
     seoTitle: 'Lake Pichola Udaipur: Boat Ride, Islands and Views',
@@ -408,7 +415,7 @@ export const placeGuides: Guide[] = [
     related: [['Eklingji and Nagda', p('eklingji-and-nagda')], ['Kumbhalgarh Fort', p('kumbhalgarh-fort')], trips, ['Heritage tours in India', '/heritage-tours-india/']],
   },
   {
-    slug: 'kumbhalgarh-fort', kind: 'place', category: 'Day trips', geo: [25.1486, 73.5868],
+    slug: 'kumbhalgarh-fort', kind: 'place', journeys: 'Kumbhalgarh|Ranakpur', category: 'Day trips', geo: [25.1486, 73.5868],
     name: 'Kumbhalgarh Fort',
     title: 'Kumbhalgarh Fort: the great wall of Mewar',
     seoTitle: 'Kumbhalgarh Fort from Udaipur: Guide and Day Trip',
@@ -439,7 +446,7 @@ export const placeGuides: Guide[] = [
     related: [['Ranakpur Jain Temple', p('ranakpur-jain-temple')], trips, ['Rajasthan travel guide', '/destinations/rajasthan/'], ['Heritage tours in India', '/heritage-tours-india/']],
   },
   {
-    slug: 'ranakpur-jain-temple', kind: 'place', category: 'Day trips', geo: [25.1162, 73.4729],
+    slug: 'ranakpur-jain-temple', kind: 'place', journeys: 'Ranakpur', category: 'Day trips', geo: [25.1162, 73.4729],
     name: 'Ranakpur Jain Temple',
     title: 'Ranakpur Jain Temple: a forest of marble pillars',
     seoTitle: 'Ranakpur Jain Temple from Udaipur: Visiting Guide',
@@ -829,5 +836,6 @@ export const planGuides: Guide[] = [
 
 export const allGuides = [...planGuides, ...placeGuides];
 export const placeCategories: PlaceCategory[] = ['Palaces and forts', 'Lakes and ghats', 'Temples', 'Gardens, crafts and old city', 'Day trips'];
-export const guideWa = (g: Guide) => `Hello DV, I am reading your ${g.name} guide and would like help planning Udaipur. Dates: , people: `;
+export const guideWa = (g: Guide, where = 'Udaipur') => `Hello DV, I am reading your ${g.name} guide and would like help planning ${where}. Dates: , people: `;
+export const udaipurSet: GuideSet = { key: 'udaipur', name: 'Udaipur', base: guideBase, type: 'City', plan: planGuides, places: placeGuides, categories: placeCategories };
 export const guideContact = `Email ${site.email} or WhatsApp ${site.phone}`;
