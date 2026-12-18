@@ -1,4 +1,5 @@
 ---
+import { img, thumb, img as photo } from '../data/photos';
 import Base from '../layouts/Base.astro';
 import TourCard from '../components/TourCard.astro';
 import Enquire from '../components/Enquire.astro';
@@ -21,9 +22,9 @@ const nFor = (s: string) => tours.filter((t) => t.tags.includes(s)).length;
 const shown = reviews.filter((r) => r.text);
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 ---
-<Base image="/photos/hero.jpg" overlay md="/index.md" schema={[faqSchema]}>
+<Base description="Private photography, wildlife, heritage and cultural tours in India, planned and led by DV, a Udaipur tour leader with 22 years on the road. Plan yours." image="/photos/hero.jpg" overlay md="/index.md" schema={[faqSchema]}>
   <section class="hero" aria-label="Introduction">
-    {slides.map(([f, c, d, m], i) => <div class={`sl${i === 0 ? ' on' : ''}`} data-cap={c}><img src={`/photos/${f}`} alt={c} style={`--d:${d};--m:${m}`} fetchpriority={i === 0 ? 'high' : 'low'} decoding="async" /></div>)}
+    {slides.map(([f, c, d, m], i) => <div class={`sl${i === 0 ? ' on' : ''}`} data-cap={c}><img {...{ ...img(f, '100vw'), alt: c }} style={`--d:${d};--m:${m}`} fetchpriority={i === 0 ? 'high' : 'low'} decoding="async" /></div>)}
     <div class="in">
       <div>
         <p class="h-xl" role="presentation">India, seen <em>slowly</em>.</p>
@@ -37,17 +38,12 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
     <span class="hand rv">Private journeys across India</span>
     <p class="statement rv">We plan personal, unhurried journeys for curious travellers: the right season, the right light, and the time to look twice. Every route is built around you, and led by someone who knows the road.</p>
     <a class="btn rv" href="/about/">Meet DV <span class="ar" set:html={arrow} /></a>
-    <div class="collage" aria-hidden="true">
-      <figure class="a rv"><img src="/photos/thiksey.jpg" alt="" loading="lazy" /></figure>
-      <figure class="b rv"><img src="/photos/rajasthan.jpg" alt="" loading="lazy" /></figure>
-      <figure class="c rv"><img src="/photos/kathakali.jpg" alt="" loading="lazy" /></figure>
-    </div>
     <div class="award rv"><div><b>22</b>years on the road</div><div><b>{tours.length}</b>ready routes</div><div><b>1</b>accountable leader</div></div>
   </div></section>
 
   <section class="dark" id="regions" aria-label="Destinations">
     <div class="regions">
-      {regions.map(([name, img, line, slug]) => <a class="reg" href={`/destinations/${slug}/`}><img src={`/photos/${img}`} alt="" loading="lazy" /><span>{name}</span><small>{line}</small></a>)}
+      {regions.map(([name, im, line, slug]) => <a class="reg" href={`/destinations/${slug}/`}><img {...photo(im, '(max-width:760px) 100vw, 20vw', `${name}`)} loading="lazy" /><span>{name}</span><small>{line}</small></a>)}
     </div>
   </section>
 
@@ -59,16 +55,16 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
       <button type="button" role="tab" id="t-season" aria-selected="false" aria-controls="p-season">By season</button>
     </div>
     <ul class="ideas" id="p-style" role="tabpanel" aria-labelledby="t-style">
-      {styles.map(([s]) => <li><a href={`/${styleForTag(s)?.frontmatter.slug}/`} data-img={`/photos/${styleImages[s]}`}>{s}<small>{nFor(s)} journeys</small></a></li>)}
+      {styles.map(([s]) => <li><a href={`/${styleForTag(s)?.frontmatter.slug}/`} data-img={thumb(styleImages[s])}>{s}<small>{nFor(s)} journeys</small></a></li>)}
     </ul>
     <ul class="ideas" id="p-season" role="tabpanel" aria-labelledby="t-season" hidden>
-      {seasons.map(([when, what, slug, img]) => <li><a href={`/journeys/${slug}/`} data-img={`/photos/${img}`}>{what}<small>{when}</small></a></li>)}
+      {seasons.map(([when, what, slug, img]) => <li><a href={`/journeys/${slug}/`} data-img={thumb(img)}>{what}<small>{when}</small></a></li>)}
     </ul>
     <div class="peek" id="peek" aria-hidden="true"></div>
   </div></section>
 
   <section class="sec dark" id="about"><div class="wrap about">
-    <figure class="rv"><img src="/photos/dv-pangong-portrait.jpg" alt="Digvijay Singh Jagat (DV), founder of Travel with DV" loading="lazy" /></figure>
+    <figure class="rv"><img {...img('dv-pangong-portrait.jpg', '(max-width:760px) 100vw, 45vw')} loading="lazy" /></figure>
     <div class="rv">
       <span class="hand">Be our guest</span>
       <h2 class="h-lg">Twenty-two years of knowing which room faces the sunrise.</h2>
@@ -106,14 +102,14 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
       <h2 class="h-lg rv" style="margin-bottom:clamp(36px,5vw,64px)">Through DV's lens</h2>
     </div>
     <div class="gal" id="gal" tabindex="0" aria-label="Photographs by DV">
-      {gallery.map(([f, c]) => <figure><img src={`/photos/${f}`} alt={c} loading="lazy" decoding="async" data-fallback /><figcaption>{c}</figcaption></figure>)}
+      {gallery.map(([f, c]) => <figure><img {...img(f, '(max-width:760px) 85vw, 40vw')} loading="lazy" decoding="async" data-fallback /><figcaption>{c}</figcaption></figure>)}
     </div>
     <div class="arrows"><button type="button" id="prev" aria-label="Previous photographs" set:html={back} /><button type="button" id="next" aria-label="Next photographs" set:html={arrow} /></div>
   </section>
 
   <section class="sec" id="journal" style="padding-top:0"><div class="wrap">
     <div class="center" style="margin-bottom:44px"><span class="hand rv">From the journal</span><h2 class="h-lg rv">Guides from the road</h2></div>
-    <div class="cards3">{posts.slice(0, 3).map((p) => <a class="pcard rv" href={postUrl(p.frontmatter.slug)}><figure><img src={`/photos/${p.frontmatter.image}`} alt="" loading="lazy" /></figure><small>{niceDate(p.frontmatter.date)}</small><h3>{p.frontmatter.title}</h3><p>{p.frontmatter.description}</p></a>)}</div>
+    <div class="cards3">{posts.slice(0, 3).map((p) => <a class="pcard rv" href={postUrl(p.frontmatter.slug)}><figure><img {...img(p.frontmatter.image, '(max-width:760px) 100vw, 33vw')} loading="lazy" /></figure><small>{niceDate(p.frontmatter.date)}</small><h3>{p.frontmatter.title}</h3><p>{p.frontmatter.description}</p></a>)}</div>
     <div class="center" style="margin-top:40px"><a class="btn" href="/journal/">All guides <span class="ar" set:html={arrow} /></a></div>
   </div></section>
 

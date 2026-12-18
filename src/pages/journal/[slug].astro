@@ -14,11 +14,11 @@ const rel = tours.filter((t) => fm.related.includes(t.slug));
 const words = p.rawContent().split(/\s+/).length;
 const base = Astro.site;
 const url = (x: string) => (base ? new URL(x, base).href : x);
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: fm.title, description: fm.description, image: url(`/photos/${fm.image}`), datePublished: isoDate(fm.date), dateModified: isoDate(fm.date), author: { '@type': 'Person', '@id': url('/about/#dv'), name: 'DV', url: url('/about/') }, publisher: { '@id': url('/#organization') }, mainEntityOfPage: url(`/journal/${fm.slug}/`), wordCount: words, keywords: fm.tags.join(', ') };
+const article = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: fm.title, description: fm.description, image: url(`/photos/${fm.image}`), datePublished: isoDate(fm.date), dateModified: isoDate(fm.date), author: { '@type': 'Person', '@id': url('/about/#dv'), name: 'Digvijay Singh Jagat', alternateName: 'DV', jobTitle: 'Tour leader', url: url('/about/') }, publisher: { '@id': url('/#organization') }, mainEntityOfPage: url(`/journal/${fm.slug}/`), wordCount: words, keywords: fm.tags.join(', ') };
 ---
 <Base title={fm.title} description={fm.description} image={`/photos/${fm.image}`} overlay type="article" schema={[article]} md={`/journal/${fm.slug}.md`}>
   <PageHero image={fm.image} kicker="From the journal" title={fm.title} crumbs={[['Journal', '/journal/'], [fm.title, `/journal/${fm.slug}/`]]}>
-    <div class="byline"><span style="display:inline-flex;align-items:center;gap:8px"><img src="/photos/dv-portrait.jpg" alt="" width="28" height="28" style="width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 15%" />By <a href="/about/" style="color:inherit">Digvijay Singh Jagat (DV)</a></span><span>·</span><time datetime={isoDate(fm.date)}>{niceDate(fm.date)}</time><span>·</span><span>{Math.max(3, Math.round(words / 220))} min read</span></div>
+    <div class="byline"><span style="display:inline-flex;align-items:center;gap:8px"><img src="/photos/dv-portrait-sm.webp" alt="Digvijay Singh Jagat (DV)" width="28" height="28" style="width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 15%" />By <a href="/about/" style="color:inherit">Digvijay Singh Jagat (DV)</a></span><span>·</span><time datetime={isoDate(fm.date)}>{niceDate(fm.date)}</time><span>·</span><span>{Math.max(3, Math.round(words / 220))} min read</span></div>
   </PageHero>
   <section class="sec" style="padding-top:clamp(40px,5vw,72px)"><div class="wrap"><article class="prose"><p.Content /></article></div></section>
   {rel.length > 0 && <section class="sec" style="background:var(--sand)"><div class="wrap">

@@ -2,8 +2,8 @@
 slug: cultural-tours-india
 tag: Culture
 title: "Cultural tours in India"
-seoTitle: "Cultural Tours in India, Villages, Crafts and Tribal Life"
-description: "Private cultural tours in India to craft villages, tribal markets, home kitchens and living traditions in Rajasthan, Gujarat, Odisha, Nagaland and Kerala. Planned by DV."
+seoTitle: "Cultural Tours in India: Villages, Crafts, Tribal Life"
+description: "Private cultural tours in India: craft villages, tribal markets, home kitchens and living traditions in Rajasthan, Gujarat, Odisha, Nagaland and Kerala."
 kicker: "People, crafts and living traditions"
 image: gavri.jpg
 faqs:

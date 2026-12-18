@@ -1,20 +1,25 @@
 ---
+import { img } from '../../data/photos';
 import Base from '../../layouts/Base.astro';
 import TourCard from '../../components/TourCard.astro';
 import Enquire from '../../components/Enquire.astro';
 import Faq from '../../components/Faq.astro';
-import { tours, ends, stopsOf, tourFaqs, type Tour } from '../../data/tours';
+import { tours, ends, stopsOf, tourFaqs, summaryOf, type Tour } from '../../data/tours';
 import { focusOf, waLink } from '../../data/site';
-import { styleForTag, destinations, destUrl, posts, postUrl } from '../../data/content';
+import { styleForTag, destinations, destUrl, posts, postUrl, niceDate } from '../../data/content';
 export function getStaticPaths() {
   return tours.map((t) => ({ params: { slug: t.slug }, props: { t } }));
 }
 const { t } = Astro.props as { t: Tour };
-const others = tours.filter((o) => o.slug !== t.slug && o.tags.some((g) => t.tags.includes(g))).slice(0, 3);
+// Related journeys: those sharing a style, starting after this one in the list, so links spread across every journey.
+const pos = tours.indexOf(t);
+const others = [...tours.slice(pos + 1), ...tours.slice(0, pos)].filter((o) => o.tags.some((g) => t.tags.includes(g))).slice(0, 3);
 const idx = (o: Tour) => tours.indexOf(o);
 const pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-6-5.3-6-11a6 6 0 0 1 12 0c0 5.7-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg>';
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const stops = stopsOf(t);
+const h1 = t.h1.charAt(0).toUpperCase() + t.h1.slice(1);
+const summary = summaryOf(t);
 const faqs = tourFaqs(t);
 const styleLinks = t.tags.map(styleForTag).filter(Boolean);
 const destLinks = destinations.filter((d) => new RegExp(d.frontmatter.match).test(t.route));
@@ -22,30 +27,31 @@ const reads = posts.filter((p) => p.frontmatter.related?.includes(t.slug));
 const base = Astro.site;
 const url = (p: string) => (base ? new URL(p, base).href : p);
 const trip = {
-  '@context': 'https://schema.org', '@type': 'TouristTrip', name: t.title,
-  description: t.intro.join(' '), url: url(`/journeys/${t.slug}/`), image: t.image ? url(`/photos/${t.image}`) : undefined,
+  '@context': 'https://schema.org', '@type': 'TouristTrip', name: h1,
+  description: `${summary} ${t.intro.join(' ')}`, dateModified: t.updated, url: url(`/journeys/${t.slug}/`), image: t.image ? url(`/photos/${t.image}`) : undefined,
   touristType: t.tags, provider: { '@id': url('/#organization') },
   itinerary: { '@type': 'ItemList', numberOfItems: t.itinerary.length, itemListElement: t.itinerary.map(([d, place, text], i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'TouristAttraction', name: `Day ${d}: ${place}`, description: text } })) },
 };
 const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Journeys', '/journeys/'], [t.title, `/journeys/${t.slug}/`]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: url(u) })) };
 ---
-<Base title={`${t.title}, ${t.days}-Day Private Tour`} description={`${t.days}-day private journey from ${ends(t).replace(' to ', ' to ')} via ${stops.slice(1, 4).join(', ')}. Day-by-day itinerary, best time to go and FAQs. ${t.intro[0]}`} image={t.image ? `/photos/${t.image}` : undefined} overlay schema={[trip, crumbs]} md={`/journeys/${t.slug}.md`}>
+<Base title={t.seoTitle} description={t.description} image={t.image ? `/photos/${t.image}` : undefined} overlay schema={[trip, crumbs]} md={`/journeys/${t.slug}.md`}>
   <section class="thero">
-    {t.image && <img src={`/photos/${t.image}`} style={`--m:${focusOf(t.image)}`} alt="" fetchpriority="high" data-fallback />}
+    {t.image && <img {...img(t.image, '100vw', h1)} style={`--m:${focusOf(t.image)}`} fetchpriority="high" data-fallback />}
     <div class="in">
       <span class="loc"><Fragment set:html={pin} />{ends(t)}</span>
-      <h1>{t.title}</h1>
+      <h1>{h1}</h1>
       <p class="meta">{t.days} days · {t.tags.join(' · ')} · Price on request</p>
       <a class="btn light" href="#enquire">Ask about this journey <span class="ar" set:html={arrow} /></a>
     </div>
   </section>
 
-  <div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/journeys/">Journeys</a> / <span>{t.title}</span></nav></div>
+  <div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/journeys/">Journeys</a> / <span>{t.title}</span></nav><p class="updated">Last updated <time datetime={t.updated}>{niceDate(t.updated)}</time></p></div>
 
   <section class="sec" style="padding-top:clamp(48px,6vw,80px)"><div class="wrap">
     <div class="center"><span class="hand rv">The journey</span></div>
-    <p class="lead rv">{t.intro[0]}</p>
-    <div class="intro2 rv">{t.intro.slice(1).map((p) => <p>{p}</p>)}</div>
+    <h2 class="h-md center rv" style="margin:14px auto 28px;max-width:22em">{`What is the ${t.title} journey?`}</h2>
+    <p class="lead rv">{summary}</p>
+    <div class="intro2 rv">{t.intro.map((p) => <p>{p}</p>)}</div>
   </div></section>
 
   <div class="facts-row rv">
@@ -58,7 +64,7 @@ const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', it
   <section class="sec"><div class="wrap tgrid">
     <div>
       <span class="hand">Day by day</span>
-      <h2 class="h-md">Your route, at a glance</h2>
+      <h2 class="h-md">{`What is the ${t.keyword} itinerary, day by day?`}</h2>
       <ol class="days">
         {t.itinerary.map(([d, place, text]) => <li class="rv"><span class="n"><small>Day</small>{d}</span><div><h3 class="dayh">{place}</h3><p>{text}</p></div></li>)}
       </ol>
@@ -77,7 +83,7 @@ const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', it
     </aside>
   </div></section>
 
-  <Faq items={faqs} title={`About the ${t.title} journey`} />
+  <Faq items={faqs} title={`Questions about the ${t.keyword}`} />
 
   <section class="sec center"><div class="wrap">
     <span class="hand">Explore further</span>

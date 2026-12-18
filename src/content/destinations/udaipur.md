@@ -2,7 +2,8 @@
 slug: udaipur
 title: "Udaipur"
 seoTitle: "Udaipur Tours and Travel Guide, the City of Lakes"
-description: "Plan Udaipur, Rajasthan's City of Lakes, with DV. What to see, the best time to visit, photography spots and private journeys that include Udaipur, Ranakpur and the Mewar countryside."
+h1: "Udaipur tours and travel guide"
+description: "Udaipur travel guide from a local tour leader: what to see in the City of Lakes, the best time to visit, photo spots, walks, camping and private tours."
 kicker: "The City of Lakes"
 image: rajasthan.jpg
 match: "Udaipur|Ranakpur"

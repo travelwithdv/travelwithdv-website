@@ -2,8 +2,8 @@
 slug: heritage-tours-india
 tag: Heritage
 title: "Heritage tours in India"
-seoTitle: "Heritage Tours of India, Forts, Palaces and Temples"
-description: "Private heritage tours of India through Rajasthan's forts and palaces, Mughal monuments, the temples of Hampi and the south, and Buddhist monasteries in Ladakh. Designed by DV."
+seoTitle: "Heritage Tours of India: Forts, Palaces, Temples"
+description: "Private heritage tours of India: Rajasthan's forts and palaces, Mughal monuments, Hampi and the southern temples, and Ladakh's monasteries. See routes."
 kicker: "Forts, temples and palaces"
 image: thiksey.jpg
 faqs:

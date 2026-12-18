@@ -1,5 +1,5 @@
 export interface Tour {
-  order: number; slug: string; title: string; route: string; days: number; bestTime: string;
+  order: number; slug: string; title: string; seoTitle: string; h1: string; keyword: string; description: string; updated: string; route: string; days: number; bestTime: string;
   tags: string[]; image: string; intro: string[]; itinerary: [string, string, string][]; includes: string[];
 }
 const mods = import.meta.glob<{ default: Tour }>('./tours/*.json', { eager: true });
@@ -28,4 +28,15 @@ export const tourFaqs = (t: Tour): [string, string][] => {
   if (t.tags.includes('Wildlife')) q.push(['How likely am I to see a tiger?', `Sightings can never be guaranteed in a wild reserve, but safaris are booked in the zones and seasons with the best recent records, and more drives mean better odds. Your naturalist will also show you the forest's birds, deer, leopards and crocodiles.`]);
   q.push(['Can I travel from outside India and still book easily?', `Yes. You can plan everything by email or WhatsApp from anywhere in the world, DV can suggest the best international arrival city for the route, and many nationalities can apply for an Indian e-Visa online before travelling.`]);
   return q;
+};
+
+/** A 40-60 word direct answer for the top of a journey page: what, where, how long, when, who. */
+export const summaryOf = (t: Tour) => {
+  const s = stopsOf(t);
+  const mid = s.slice(1, -1);
+  const pick = mid.length > 4 ? [mid[0], mid[Math.floor(mid.length / 3)], mid[Math.floor((2 * mid.length) / 3)], mid[mid.length - 1]] : mid;
+  const via = pick.length > 1 ? `${pick.slice(0, -1).join(', ')} and ${pick[pick.length - 1]}` : pick.join('');
+  const when = t.bestTime.split('. ')[0].replace(/\.$/, '');
+  const kw = t.keyword;
+  return `This ${t.days}-day private ${kw} runs from ${s[0]} to ${s[s.length - 1]}${via ? `, by way of ${via}` : ''}. Best time to go: ${when}. DV (Digvijay Singh Jagat), a licensed tour leader from Udaipur, plans every day and quotes the price for your dates.`;
 };

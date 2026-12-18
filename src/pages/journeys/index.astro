@@ -9,8 +9,8 @@ const base = Astro.site;
 const url = (p: string) => (base ? new URL(p, base).href : p);
 const list = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Private journeys in India', itemListElement: tours.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: url(`/journeys/${t.slug}/`), name: t.title })) };
 ---
-<Base title="Private India Tour Itineraries: 14 Journeys" description={`${tours.length} detailed private itineraries across India: Rajasthan and tigers, Varanasi, Ladakh and Spiti, Kerala and Theyyam, Gujarat's tribal fairs and the North East. Day by day, with prices on request.`} schema={[list]} md="/journeys.md">
-  <PageHero kicker="Get inspired" title="Journeys" sub="Every itinerary began as a real journey for real travellers. All are private, and all can be reshaped around you." crumbs={[['Journeys', '/journeys/']]}>
+<Base title={`Private India Tour Itineraries: ${tours.length} Journeys`} description={`${tours.length} private India tour itineraries, day by day: Rajasthan and tigers, Varanasi, Ladakh and Spiti, Kerala and Theyyam, Gujarat and the North East.`} schema={[list]} md="/journeys.md">
+  <PageHero kicker="Get inspired" title="Private India tour itineraries" sub="Every itinerary began as a real journey for real travellers. All are private, and all can be reshaped around you." crumbs={[['Journeys', '/journeys/']]}>
     <div class="chiplinks">{styles.map((s) => <a href={`/${s.frontmatter.slug}/`}>{s.frontmatter.title}</a>)}</div>
   </PageHero>
   <section class="sec" style="padding-top:24px"><div class="wrap"><div class="trips">{tours.map((t, i) => <TourCard t={t} i={i} />)}</div></div></section>

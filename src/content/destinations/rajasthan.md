@@ -2,7 +2,8 @@
 slug: rajasthan
 title: "Rajasthan"
 seoTitle: "Rajasthan Tours, Private Journeys with a Local Tour Leader"
-description: "Private Rajasthan tours through Jaipur, Jodhpur, Udaipur, the Thar Desert and Ranthambore's tiger country. Best time to visit, what to see and routes planned by DV."
+h1: "Rajasthan tours and travel guide"
+description: "Private Rajasthan tours to Jaipur, Jodhpur, Udaipur, the Thar Desert and Ranthambore's tigers, planned by a Udaipur tour leader. Best time and routes."
 kicker: "The land of kings"
 image: camel-sunset.jpg
 match: "Jaipur|Jodhpur|Udaipur|Ranthambore|Thar|Manvar|Dungarpur|Abhaneri"

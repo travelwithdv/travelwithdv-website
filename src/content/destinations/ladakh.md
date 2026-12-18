@@ -2,7 +2,8 @@
 slug: ladakh
 title: "Ladakh and Spiti"
 seoTitle: "Ladakh and Spiti Tours, Photography in the Indian Himalaya"
-description: "Private Ladakh and Spiti Valley tours across high passes, Buddhist monasteries and mountain lakes, with time to acclimatise. Best time to visit and photography routes by DV."
+h1: "Ladakh and Spiti tours"
+description: "Private Ladakh and Spiti Valley tours over high passes to monasteries and mountain lakes, with time to acclimatise. Best months and photography routes."
 kicker: "The high Himalaya"
 image: pangong.jpg
 match: "Leh|Ladakh|Spiti|Kaza|Srinagar"

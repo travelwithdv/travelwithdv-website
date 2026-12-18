@@ -1,4 +1,5 @@
 ---
+import { img, thumb } from '../data/photos';
 import type { Tour } from '../data/tours';
 import { ends } from '../data/tours';
 import { focusOf } from '../data/site';
@@ -8,7 +9,7 @@ const pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 ---
 <article class="trip rv" data-i={i} data-tags={t.tags.join('|')} data-text={`${t.title} ${t.route} ${t.tags.join(' ')}`.toLowerCase()}>
-  {t.image && <img src={`/photos/${t.image}`} style={`--m:${focusOf(t.image)}`} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" data-fallback />}
+  {t.image && <img {...img(t.image, '(max-width:760px) 100vw, 50vw', t.title)} style={`--m:${focusOf(t.image)}`} loading={eager ? 'eager' : 'lazy'} decoding="async" data-fallback />}
   <span class="loc"><Fragment set:html={pin} />{ends(t)}</span>
   <h3>{t.title}</h3>
   <span class="meta">{t.days} days · {t.tags[0]} · Price on request</span>

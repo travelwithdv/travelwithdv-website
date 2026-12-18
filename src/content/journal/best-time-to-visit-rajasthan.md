@@ -1,7 +1,7 @@
 ---
 slug: best-time-to-visit-rajasthan
 title: "The best time to visit Rajasthan, month by month"
-description: "When to visit Rajasthan for weather, festivals, tigers and photography. A month-by-month guide to Jaipur, Jodhpur, Udaipur, the Thar Desert and Ranthambore."
+description: "When to visit Rajasthan for weather, festivals, tigers and photography. A month-by-month guide to Jaipur, Jodhpur, Udaipur, the Thar and Ranthambore."
 date: 2026-12-14
 image: camel-fair.jpg
 tags: [Rajasthan, Planning, Photography]

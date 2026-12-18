@@ -2,7 +2,7 @@ import type { MarkdownInstance } from 'astro';
 
 export type QA = [string, string];
 export interface StyleFm { slug: string; tag: string; title: string; seoTitle: string; description: string; kicker: string; image: string; faqs: QA[] }
-export interface DestFm { slug: string; title: string; seoTitle: string; description: string; kicker: string; image: string; match: string; bestTime: string; faqs: QA[] }
+export interface DestFm { slug: string; title: string; seoTitle: string; h1?: string; description: string; kicker: string; image: string; match: string; bestTime: string; faqs: QA[] }
 export interface PostFm { slug: string; title: string; description: string; date: string | Date; image: string; tags: string[]; related: string[] }
 
 const load = <T extends Record<string, any>>(mods: Record<string, MarkdownInstance<T>>) => Object.values(mods);

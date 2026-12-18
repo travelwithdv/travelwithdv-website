@@ -1,13 +1,14 @@
 ---
+import { img } from '../../data/photos';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Enquire from '../../components/Enquire.astro';
 import { destinations, destUrl } from '../../data/content';
 ---
-<Base title="India Destinations: Travel Guides and Private Journeys" description="Travel guides to Rajasthan, Udaipur, Ladakh and Spiti, Kerala and South India, Varanasi and Gujarat, with the best time to visit and private journeys planned by DV." md="/destinations.md">
-  <PageHero kicker="Where to go" title="Destinations" sub="Honest guides to the regions DV knows best, with the best time to visit and the journeys that include them." crumbs={[['Destinations', '/destinations/']]} />
+<Base title="India Destinations: Travel Guides and Private Journeys" description="Travel guides to Rajasthan, Udaipur, Ladakh and Spiti, Kerala, Varanasi and Gujarat, with the best time to visit and private journeys planned by DV." md="/destinations.md">
+  <PageHero kicker="Where to go" title="India travel destinations" sub="Honest guides to the regions DV knows best, with the best time to visit and the journeys that include them." crumbs={[['Destinations', '/destinations/']]} />
   <section class="sec" style="padding-top:24px"><div class="wrap cards3">
-    {destinations.map((d) => <a class="pcard rv" href={destUrl(d.frontmatter.slug)}><figure><img src={`/photos/${d.frontmatter.image}`} alt={d.frontmatter.title} loading="lazy" /></figure><small>{d.frontmatter.kicker}</small><h3>{d.frontmatter.title}</h3><p>{d.frontmatter.description}</p></a>)}
+    {destinations.map((d) => <a class="pcard rv" href={destUrl(d.frontmatter.slug)}><figure><img {...img(d.frontmatter.image, '(max-width:760px) 100vw, 33vw', `${d.frontmatter.title} travel guide`)} loading="lazy" /></figure><small>{d.frontmatter.kicker}</small><h3>{d.frontmatter.title}</h3><p>{d.frontmatter.description}</p></a>)}
   </div></section>
   <Enquire />
 </Base>

@@ -1,4 +1,5 @@
 ---
+import { img, thumb } from '../data/photos';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Enquire from '../components/Enquire.astro';
@@ -25,7 +26,7 @@ const faqs: [string, string][] = [
   <PageHero image="dv-mural.jpg" kicker="Meet the founder" title="Digvijay Singh Jagat, known as DV" sub={`Tour leader from Udaipur. Guiding since 2004, and host to more than ${founder.clients} travellers from around the world.`} crumbs={[['About DV', '/about/']]} />
 
   <section class="sec" style="padding-top:clamp(32px,4vw,56px)"><div class="wrap about" style="align-items:start">
-    <figure class="rv" style="margin:0;aspect-ratio:4/5;overflow:hidden;background:var(--sand)"><img src={`/photos/${founder.photo}`} alt="Digvijay Singh Jagat (DV), tour leader from Udaipur, at Pangong Tso in Ladakh" style="width:100%;height:100%;object-fit:cover" /></figure>
+    <figure class="rv" style="margin:0;aspect-ratio:4/5;overflow:hidden;background:var(--sand)"><img {...img(founder.photo, '(max-width:760px) 100vw, 40vw')} style="width:100%;height:100%;object-fit:cover" /></figure>
     <article class="prose" style="margin:0">
       <p>Most people who travel with DV first know him as a voice on WhatsApp, answering a question about the best week for the camel fair or whether a tiger safari fits between two cities. By the end of the journey he is usually the person they recommend to their friends.</p>
 
@@ -82,7 +83,7 @@ const faqs: [string, string][] = [
     <span class="hand">On the road</span>
     <h2 class="h-lg" style="margin:10px 0 12px">DV in the field</h2>
     <p class="muted" style="max-width:40em;margin-bottom:28px">Saints and sadhus, tribal villages, Himalayan passes and desert herders: twenty-two years of the people and places DV brings travellers to meet.</p>
-    <div class="roadgal">{founder.road.map(([f, c]) => <figure class="rv"><img src={`/photos/${f}`} alt={`DV (Digvijay Singh Jagat): ${c}`} loading="lazy" width="1000" height="1250" /><figcaption>{c}</figcaption></figure>)}</div>
+    <div class="roadgal">{founder.road.map(([f, c]) => <figure class="rv"><img {...img(f, '(max-width:760px) 50vw, 25vw')} loading="lazy" /><figcaption>{c}</figcaption></figure>)}</div>
   </div></section>
 
   <Faq items={faqs} title="About DV" kicker="In brief" />

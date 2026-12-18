@@ -2,8 +2,8 @@
 slug: photography-tours-india
 tag: Photography
 title: "Photography tours in India"
-seoTitle: "Photography Tours in India, Private and Led by DV"
-description: "Private photography tours in India planned around the light, from Varanasi's ghats and Rajasthan's deserts to Ladakh and Kerala's Theyyam. Designed by photographer and tour leader DV."
+seoTitle: "India Photography Tours, Private and Led by DV"
+description: "Private photography tours in India planned around the light: Varanasi's ghats, Rajasthan's deserts, Ladakh and Theyyam, led by a photo tour leader."
 kicker: "Travel with a camera"
 image: kumbh.jpg
 faqs:

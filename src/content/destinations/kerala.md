@@ -1,8 +1,9 @@
 ---
 slug: kerala
 title: "Kerala and South India"
-seoTitle: "Kerala and South India Tours, Theyyam, Backwaters and Temples"
-description: "Private Kerala and South India tours for Theyyam, temple elephant festivals, backwater houseboats, tea hills and the temples of Karnataka and Tamil Nadu. Planned by DV."
+seoTitle: "Kerala and South India Tours: Theyyam and Backwaters"
+h1: "Kerala and South India tours"
+description: "Private Kerala and South India tours for Theyyam, temple elephant festivals, backwater houseboats, tea hills and Tamil Nadu's temples. Planned by DV."
 kicker: "Backwaters, temples and Theyyam"
 image: elephant.jpg
 match: "Kochi|Cochin|Kerala|Munnar|Kannur|Periyar|Kumarakom|Madurai|Hampi|Mysore"
