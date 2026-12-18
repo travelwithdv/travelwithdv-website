@@ -13,6 +13,7 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
   <form class="form" id="form" data-email={site.email} data-wa={site.whatsapp}>
     <label>Your name<input id="f-name" required autocomplete="name" /></label>
     <label>Email<input id="f-email" type="email" required autocomplete="email" /></label>
+    <label>WhatsApp number (optional)<input id="f-wa" type="tel" autocomplete="tel" placeholder="With country code, e.g. +1 555 123 4567" /></label>
     <label>Journey of interest<select id="f-route">
       <option value="">Not sure yet</option>
       {tours.map((t) => <option selected={t.title === route}>{t.title}</option>)}
@@ -32,7 +33,7 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     e.preventDefault();
     const to = form.dataset.email!;
     const viaWa = ((e as SubmitEvent).submitter as HTMLButtonElement | null)?.value === 'wa';
-    const body = `Name: ${v('f-name')}\nEmail: ${v('f-email')}\nJourney: ${v('f-route') || 'Not sure yet'}\nTravellers: ${v('f-people')}\nDates: ${v('f-dates')}\nInterest: ${v('f-style') || 'A mix'}\n\n${v('f-msg')}`;
+    const body = `Name: ${v('f-name')}\nEmail: ${v('f-email')}\nWhatsApp: ${v('f-wa') || '-'}\nJourney: ${v('f-route') || 'Not sure yet'}\nTravellers: ${v('f-people')}\nDates: ${v('f-dates')}\nInterest: ${v('f-style') || 'A mix'}\n\n${v('f-msg')}`;
     if (viaWa) { window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent('Hello DV, a journey enquiry:\n\n' + body)}`, '_blank', 'noopener'); return; }
     const href = `mailto:${to}?subject=${encodeURIComponent('Journey enquiry from ' + v('f-name'))}&body=${encodeURIComponent(body)}`;
     const out = document.getElementById('out')!;

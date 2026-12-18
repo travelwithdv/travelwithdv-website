@@ -8,7 +8,7 @@ export const camp = {
   name: 'Sajjanbagh Camp',
   title: 'Sajjanbagh Camp, Jagat: a countryside camp near Udaipur',
   seoTitle: 'Sajjanbagh Camp, Jagat: Camping near Udaipur with DV',
-  description: 'Camping near Udaipur at Sajjanbagh Camp in Jagat village, an hour from the city: tents or open-air cots, a bonfire dinner, a sunrise farm walk, hosted by DV.',
+  description: 'Camping near Udaipur at Sajjanbagh Camp in Jagat village, an hour from the city: tents or open-air cots, a bonfire dinner and a sunrise farm walk.',
   location: 'Jagat village, Udaipur district, Rajasthan',
   maps: 'https://www.google.com/maps/search/?api=1&query=Sajjanbagh%20Camp%2C%20Jagat%2C%20Udaipur%2C%20Rajasthan',
   source: 'https://shadesofudaipur.com/camping-in-udaipur.html',

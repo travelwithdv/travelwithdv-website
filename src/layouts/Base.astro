@@ -2,12 +2,14 @@
 import '../styles/global.css';
 import { site, waLink, org, founder } from '../data/site';
 import { waIcon, igIcon, fbIcon } from '../components/wa-icon';
-interface Props { title?: string; description?: string; image?: string; overlay?: boolean; type?: 'website' | 'article'; schema?: object[]; md?: string }
-const { title, description = site.description, image = '/photos/hero.jpg', overlay = false, type = 'website', schema = [], md } = Astro.props;
+interface Props { title?: string; description?: string; image?: string; overlay?: boolean; type?: 'website' | 'article'; schema?: object[]; md?: string; noindex?: boolean }
+const { title, description = site.description, image = '/photos/hero.jpg', overlay = false, type = 'website', schema = [], md, noindex = false } = Astro.props;
 const suffix = ` | ${site.name}`;
-const full = title ? (title.includes(site.name) || title.length + suffix.length > 66 ? title : title + suffix) : 'Travel with DV: Private Photography and Heritage Tours in India';
-const clip = (d: string, n = 158) => (d.length <= n ? d : d.slice(0, d.lastIndexOf(' ', n - 1)).replace(/[,;:.]$/, '') + '.');
-const desc = clip(description);
+const full = title ? (title.includes(site.name) || title.length + suffix.length > 60 ? title : title + suffix) : 'India Photography and Wildlife Tours | Travel with DV';
+// Titles should be 60 characters or fewer and descriptions 155 or fewer; the build warns about any page that is not.
+if (full.length > 60) console.warn(`[seo] title is ${full.length} chars on ${Astro.url.pathname}`);
+if (description.length > 155) console.warn(`[seo] description is ${description.length} chars on ${Astro.url.pathname}`);
+const desc = description;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 ---
@@ -20,7 +22,7 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
   <meta name="description" content={desc} />
   <meta name="theme-color" content="#2B211C" />
   {canonical && <link rel="canonical" href={canonical} />}
-  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'} />
   <meta property="og:type" content={type} />
   <meta property="og:site_name" content={site.name} />
   {canonical && <meta property="og:url" content={canonical} />}

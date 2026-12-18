@@ -2,8 +2,8 @@
 slug: wildlife-tours-india
 tag: Wildlife
 title: "Wildlife tours in India"
-seoTitle: "Wildlife and Tiger Safari Tours in India, Private Journeys"
-description: "Private wildlife tours in India with tiger safaris in Ranthambore and wildlife in Kabini, combined with forts, villages and culture. Planned by tour leader DV."
+seoTitle: "Wildlife and Tiger Safari Tours in India | Travel with DV"
+description: "Private wildlife tours in India: tiger safaris in Ranthambore and Kabini's forests, combined with forts, villages and culture. Planned by DV."
 kicker: "Tiger country and beyond"
 image: tiger.jpg
 faqs:

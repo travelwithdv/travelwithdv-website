@@ -1,7 +1,7 @@
 ---
 slug: how-to-choose-a-tour-leader-in-india
 title: "How to choose a tour leader in India"
-description: "What separates a good tour leader in India from a ticket seller. Ten questions to ask before you book a private photography, cultural, heritage or wildlife journey."
+description: "What separates a good tour leader in India from a ticket seller: ten questions to ask before you book a private photography, cultural or wildlife trip."
 date: 2026-12-14
 image: moustache.jpg
 tags: [Planning, Photography, Culture]

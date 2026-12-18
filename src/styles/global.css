@@ -287,3 +287,4 @@ em{font-style:italic}
 .byline{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;color:#ffffffd9;font-size:14.5px}
 .phero .byline{color:var(--muted)}
 .ftr .fgrid a{overflow-wrap:anywhere}
+.updated{font-size:13px;color:var(--muted);margin:6px 0 0;letter-spacing:.02em}

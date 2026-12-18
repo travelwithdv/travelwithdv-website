@@ -2,7 +2,8 @@
 slug: gujarat
 title: "Gujarat"
 seoTitle: "Gujarat Tours, Crafts, Tribal Fairs and the Rann of Kutch"
-description: "Private Gujarat tours to craft villages, tribal markets, the Baneshwar Fair, step wells, the Little Rann of Kutch and Dholavira. Best time and routes by DV."
+h1: "Gujarat tours: crafts, tribal fairs and the Rann of Kutch"
+description: "Private Gujarat tours to craft villages, tribal markets, the Baneshwar Fair, step wells, the Little Rann of Kutch and Dholavira. Best time and routes."
 kicker: "Crafts, salt and step wells"
 image: rann.jpg
 match: "Ahmedabad|Bhuj|Kutch|Patan|Dholavira|Champaner"

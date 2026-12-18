@@ -2,7 +2,8 @@
 slug: varanasi
 title: "Varanasi"
 seoTitle: "Varanasi Tours, the Ghats, the Ganges and the Evening Aarti"
-description: "Private Varanasi tours with a dawn boat on the Ganges, the evening aarti, the old city lanes and Sarnath. Photography tips and journeys that include Varanasi, by DV."
+h1: "Varanasi tours and travel guide"
+description: "Private Varanasi tours: a dawn boat on the Ganges, the evening aarti, the old city lanes and Sarnath, with photography tips and journeys that include it."
 kicker: "The city of light"
 image: aarti.jpg
 match: "Varanasi"

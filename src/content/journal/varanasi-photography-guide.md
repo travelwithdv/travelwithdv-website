@@ -1,7 +1,7 @@
 ---
 slug: varanasi-photography-guide
 title: "Photographing Varanasi, the ghats from dawn to aarti"
-description: "A practical guide to photographing Varanasi: the best ghats and times, the dawn boat, the evening aarti, the old city lanes, and the etiquette that matters most."
+description: "How to photograph Varanasi: the best ghats and times, the dawn boat, the evening aarti, the old city lanes and the etiquette that matters most."
 date: 2026-12-14
 image: hero.jpg
 tags: [Varanasi, Photography, Culture]

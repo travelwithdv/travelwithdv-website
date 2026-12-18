@@ -2,8 +2,8 @@
 slug: festival-tours-india
 tag: Fairs and festivals
 title: "Festival tours in India"
-seoTitle: "India Festival Tours, Fairs and Festivals Planned by DV"
-description: "Private journeys timed to India's fairs and festivals, including Theyyam and temple elephant festivals in Kerala, the Baneshwar Fair, Bori Boot in Arunachal and the camel fair season in Rajasthan."
+seoTitle: "India Fairs and Festival Tours | Travel with DV"
+description: "Private festival tours in India timed to Theyyam, Kerala's elephant festivals, the Baneshwar Fair, Bori Boot and Rajasthan's camel fairs. Plan yours."
 kicker: "Fairs, melas and festivals"
 image: gujarat-fair.jpg
 faqs:
